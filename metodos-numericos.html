@@ -23,7 +23,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1108,9 +1127,40 @@ R_{\mathrm{impl}}&amp;=-\,r_nh_n\,(I_c+I_r+I_\sigma).
 <div style="text-align:justify">
 <p>Una de las técnicas más rigurosas es el uso de variables de control. Supongamos que existe una variable aleatoria <span class="math inline">\(Y\)</span> correlacionada con <span class="math inline">\(f(X)\)</span> cuyo valor esperado <span class="math inline">\(\mu_Y = \mathbb{E}[Y]\)</span> es conocida analíticamente. Definimos un nuevo estimador: <span class="math display">\[\hat{I}_{CV}(c) = \hat{I}_N - c(\hat{Y}_N - \mu_Y),\]</span> donde <span class="math inline">\(\hat{Y}_N = \frac{1}{N}\sum Y_i\)</span> y <span class="math inline">\(c\)</span> es una constante. Este estimador sigue siendo insesgado para cualquier <span class="math inline">\(c \in \mathbb{R}\)</span>. La varianza de este nuevo estimador es: <span class="math display">\[\mathbb{V}[\hat{I}_{CV}(c)] = \mathbb{V}[\hat{I}_N] + c^2 \mathbb{V}[\hat{Y}_N] - 2c \text{Cov}(\hat{I}_N, \hat{Y}_N).\]</span></p>
 <p>Minimizando esta expresión respecto a <span class="math inline">\(c\)</span>, obtenemos el coeficiente óptimo: <span class="math display">\[c^* = \frac{\text{Cov}(f(X), Y)}{\mathbb{V}(Y)}.\]</span> Sustituyendo <span class="math inline">\(c^*\)</span>, se demuestra que la varianza se reduce en un factor de <span class="math inline">\((1 - \rho^2)\)</span>, donde <span class="math inline">\(\rho\)</span> es el coeficiente de correlación entre <span class="math inline">\(f(X)\)</span> e <span class="math inline">\(Y\)</span>. Si existe una alta correlación, la eficiencia del método mejora drásticamente.</p>
+<div id="def-vc-media-determinista" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.1</strong></span> (Trayectoria y factores de propagación). Se define la trayectoria <span class="math inline">\(\bar x=(\bar x_n)_{n=0}^{N}\)</span> del esquema como la solución de la recursión sin ruido <span id="eq-vc-xbar"><span class="math display">\[
+\bar x_0=\mathbb E[U_0],\qquad \bar x_{n+1}=a_n\,\bar x_n+b_n,\quad n=0,\dots,N-1,
+\tag{5.43}\]</span></span> y los factores de propagación <span class="math inline">\(g_n\)</span>, que transportan hasta <span class="math inline">\(t_N\)</span> una perturbación introducida en el paso <span class="math inline">\(n\)</span>: <span id="eq-vc-pesos"><span class="math display">\[
+g_n^{\text{Mil}}=\prod_{k=n+1}^{N-1}(1+r_k\Delta t),\qquad g_n^{\text{SI}}=\prod_{k=n}^{N-1}(1-r_k\Delta t)^{-1}.
+\tag{5.44}\]</span></span></p>
+</div>
+<div id="lem-vc-media-exacta" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lema 5.8</strong></span> (Media exacta del esquema). Las hipótesis (H2), (H3) y (H5) de la Sección 5.4.1, para ambos esquemas se cumple <span class="math inline">\(\mathbb E[U_n]=\bar x_n\)</span> para todo <span class="math inline">\(n=0,\dots,N\)</span>. En particular, <span class="math inline">\(\mathbb E[U_N]=\bar x_N\)</span>.</p>
+</div>
+<div id="def-vc-controles" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.2</strong></span> (Variables de control del modelo). Se definen las variables de control <span id="eq-vc-controles"><span class="math display">\[
+Y_J=-\sum_{n=0}^{N-1}g_n\,\Delta\tilde J_n,\qquad Y_W=\sum_{n=0}^{N-1}g_n\,\sigma_n\,\bar x_n\,\Delta W_n,
+\tag{5.45}\]</span></span> con <span class="math inline">\(g_n\)</span> dado por la <a href="#eq-vc-pesos" class="quarto-xref">Ecuación&nbsp;<span>5.44</span></a> del esquema correspondiente, y el vector <span class="math inline">\(\mathbf Y=(Y_J,Y_W)^{\top}\)</span>.</p>
+</div>
+<div id="def-vc-estimador-media" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.3</strong></span> (Estimador de la media con variables de control). Sean <span class="math inline">\(U_N^{(j)}\)</span> y <span class="math inline">\(\mathbf Y^{(j)}\)</span>, <span class="math inline">\(j=1,\dots,N_{\text{sim}}\)</span>, las realizaciones de las trayectorias simuladas. El estimador de <span class="math inline">\(\mathbb E[U_N]\)</span> con variables de control es <span id="eq-vc-estimador"><span class="math display">\[\hat\mu_{CV}=\frac{1}{N_{\text{sim}}}\sum_{j=1}^{N_{\text{sim}}}\Big(U_N^{(j)}-\hat{\mathbf b}^{\top}\mathbf Y^{(j)}\Big),\qquad
+\hat{\mathbf b}=\hat\Sigma_{\mathbf Y\mathbf Y}^{-1}\,\hat\Sigma_{\mathbf Y U},
+\tag{5.46}\]</span></span> donde <span class="math inline">\(\hat\Sigma_{\mathbf Y\mathbf Y}\)</span> es la matriz de covarianzas muestral de <span class="math inline">\(\mathbf Y\)</span> y <span class="math inline">\(\hat\Sigma_{\mathbf YU}\)</span> el vector de covarianzas muestrales entre <span class="math inline">\(\mathbf Y\)</span> y <span class="math inline">\(U_N\)</span>.</p>
+</div>
+<div id="def-vc-cuantiles" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.4</strong></span> (Cuantiles con variables de control). Para estimar la mediana y los percentiles se corrige la función de distribución empírica <span class="citation" data-cites="hesterberg1998">(<a href="references.html#ref-hesterberg1998" role="doc-biblioref">Hesterberg y Nelson 1998</a>)</span>: <span id="eq-vc-cdf"><span class="math display">\[
+\hat F_{CV}(x)=\frac{1}{N_{\text{sim}}}\sum_{j=1}^{N_{\text{sim}}}\mathbf 1\{U_N^{(j)}\le x\}-\hat{\mathbf b}(x)^{\top}\,\bar{\mathbf Y},
+\tag{5.47}\]</span></span></p>
+<p>donde <span class="math inline">\(\hat{\mathbf b}(x)\)</span> es el coeficiente de la regresión de <span class="math inline">\(\mathbf 1\{U_N\le x\}\)</span> sobre <span class="math inline">\(\mathbf Y\)</span> y <span class="math inline">\(\bar{\mathbf Y}\)</span> la media muestral de los controles. Tras imponer monotonía, el cuantil de nivel <span class="math inline">\(p\)</span> se estima como <span class="math inline">\(\hat q_{CV}(p)=\inf\{x:\hat F_{CV}(x)\ge p\}\)</span>.</p>
+</div>
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-hesterberg1998" class="csl-entry" role="listitem">
+Hesterberg, Tim C., y Barry L. Nelson. 1998. <span>«Control Variates for Probability and Quantile Estimation»</span>. <em>Management Science</em> 44 (9): 1295-312.
+</div>
+</div>
 </section>
 </section>
 </section>
