@@ -514,11 +514,12 @@ window.Quarto = {
 <section id="sec-Primas_ajustadas" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="sec-Primas_ajustadas"><span class="header-section-number">6.1.1</span> Función de Primas Ajustadas por Inflación: <span class="math inline">\(c(t)\)</span>.</h3>
 <div style="text-align:justify">
-<p>La prima mensual por póliza para enero de 2024 se calcula a partir de una prima base de <span class="math inline">\(850.00\)</span> MXN, ajustada por la inflación mensual del INPC y por un recargo mensual <span class="math inline">\(\delta\)</span> que refleja el margen de seguridad de la aseguradora. El ajuste se realiza mediante capitalización continua: <span id="eq-primas-poliza"><span class="math display">\[
+<p>La prima mensual por póliza para enero de 2024 se calcula a partir de una prima base de <span class="math inline">\(850.00\)</span> MXN, ajustada por la inflación mensual observada del INPC y por un recargo mensual <span class="math inline">\(\delta\)</span> que refleja el margen de seguridad de la aseguradora. El ajuste se realiza mediante capitalización continua: <span id="eq-primas-poliza"><span class="math display">\[
 p_k=p_0 \exp\Big(\sum_{i=1}^{k}(\pi_i+\delta)\Big),\qquad p_0=850.00\ \text{MXN},\quad \delta=0.0015,
-\tag{6.1}\]</span></span> donde <span class="math inline">\(\pi_i\)</span> es la tasa de inflación mensual reportada por el INEGI. La prima total mensual de la cartera, expresada en dólares, es <span id="eq-primas-totales"><span class="math display">\[
+\tag{6.1}\]</span></span> donde <span class="math inline">\(\pi_i\)</span> es la variación mensual del INPC publicada por el INEGI <span class="citation" data-cites="inegi2024inpc">(<a href="references.html#ref-inegi2024inpc" role="doc-biblioref">INEGI 2024</a>)</span> para enero de 2024 a diciembre de 2025. La prima total mensual de la cartera, expresada en dólares, es <span id="eq-primas-totales"><span class="math display">\[
 c_k=\frac{N_{\text{pólizas}}\;p_k}{e_{\text{MXN/USD}}},\qquad N_{\text{pólizas}}=6{,}800,\quad e_{\text{MXN/USD}}=18.5,
 \tag{6.2}\]</span></span> y la tasa anual empleada en la simulación es <span class="math inline">\(c(t)=12\,c_k\)</span>, interpolada linealmente entre meses.</p>
+<p>El número de pólizas <span class="math inline">\(N_{\text{pólizas}}=6{,}800\)</span> corresponde a una aseguradora mediana del ramo de vivienda. De acuerdo con la CNSF, en 2024 había 462,953 riesgos asegurados contra terremoto en la Ciudad de México <span class="citation" data-cites="cnsf2024asegurados">(<a href="references.html#ref-cnsf2024asegurados" role="doc-biblioref">Comisión Nacional de Seguros y Fianzas 2024a</a>)</span>, de los cuales el 68.4 % corresponde a vivienda <span class="citation" data-cites="cnsf2024sesaterremoto">(<a href="references.html#ref-cnsf2024sesaterremoto" role="doc-biblioref">Comisión Nacional de Seguros y Fianzas 2024b</a>)</span>; la cartera modelada representa así cerca del 2.1 % de las viviendas aseguradas contra terremoto en la CDMX (1.5 % del total de riesgos asegurados) y el 1.1 % de las ubicaciones de vivienda con cobertura hidrometeorológica <span class="citation" data-cites="cnsf2024sesahidro">(<a href="references.html#ref-cnsf2024sesahidro" role="doc-biblioref">Comisión Nacional de Seguros y Fianzas 2025</a>)</span>. Se mantiene constante durante el periodo de estudio.</p>
 </div>
 <section id="datos-de-inflación-mensual" class="level4" data-number="6.1.1.1">
 <h4 data-number="6.1.1.1" class="anchored" data-anchor-id="datos-de-inflación-mensual"><span class="header-section-number">6.1.1.1</span> Datos de Inflación Mensual</h4>
@@ -528,112 +529,152 @@ c_k=\frac{N_{\text{pólizas}}\;p_k}{e_{\text{MXN/USD}}},\qquad N_{\text{pólizas
 <div id="tbl-inflacion" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inflacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;6.1: Tasas de inflación mensual en México (variación porcentual del INPC Enero 2024- Diciembre 2025).
+Tabla&nbsp;6.1: Inflación mensual observada del INPC <span class="math inline">\(\pi_k\)</span>, prima mensual por póliza <span class="math inline">\(p_k\)</span> y prima mensual de la cartera <span class="math inline">\(c_k\)</span> (enero 2024 – diciembre 2025).
 </figcaption>
 <div aria-describedby="tbl-inflacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;">Mes</th>
-<th style="text-align: center;">Prima mensual ajustada (MXN)</th>
+<th style="text-align: left;">Mes</th>
+<th style="text-align: right;"><span class="math inline">\(\pi_k\)</span> (%)</th>
+<th style="text-align: right;"><span class="math inline">\(p_k\)</span> (MXN)</th>
+<th style="text-align: right;"><span class="math inline">\(c_k\)</span> (USD)</th>
+<th style="text-align: left;">Mes</th>
+<th style="text-align: right;"><span class="math inline">\(\pi_k\)</span> (%)</th>
+<th style="text-align: right;"><span class="math inline">\(p_k\)</span> (MXN)</th>
+<th style="text-align: right;"><span class="math inline">\(c_k\)</span> (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">Ene 2024</td>
-<td style="text-align: center;">855.71</td>
+<td style="text-align: left;">Ene 2024</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">858.89</td>
+<td style="text-align: right;">315,699</td>
+<td style="text-align: left;">Ene 2025</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">906.00</td>
+<td style="text-align: right;">333,015</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Feb 2024</td>
-<td style="text-align: center;">860.26</td>
+<td style="text-align: left;">Feb 2024</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">860.95</td>
+<td style="text-align: right;">316,457</td>
+<td style="text-align: left;">Feb 2025</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">909.90</td>
+<td style="text-align: right;">334,450</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Mar 2024</td>
-<td style="text-align: center;">864.83</td>
+<td style="text-align: left;">Mar 2024</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">864.75</td>
+<td style="text-align: right;">317,853</td>
+<td style="text-align: left;">Mar 2025</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">914.10</td>
+<td style="text-align: right;">335,992</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Abr 2024</td>
-<td style="text-align: center;">869.69</td>
+<td style="text-align: left;">Abr 2024</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">867.78</td>
+<td style="text-align: right;">318,967</td>
+<td style="text-align: left;">Abr 2025</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">918.49</td>
+<td style="text-align: right;">337,609</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">May 2024</td>
-<td style="text-align: center;">874.92</td>
+<td style="text-align: left;">May 2024</td>
+<td style="text-align: right;">-0.19</td>
+<td style="text-align: right;">867.43</td>
+<td style="text-align: right;">318,840</td>
+<td style="text-align: left;">May 2025</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">922.45</td>
+<td style="text-align: right;">339,064</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Jun 2024</td>
-<td style="text-align: center;">880.54</td>
+<td style="text-align: left;">Jun 2024</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">872.04</td>
+<td style="text-align: right;">320,534</td>
+<td style="text-align: left;">Jun 2025</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">926.43</td>
+<td style="text-align: right;">340,525</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Jul 2024</td>
-<td style="text-align: center;">886.73</td>
+<td style="text-align: left;">Jul 2024</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">882.57</td>
+<td style="text-align: right;">324,404</td>
+<td style="text-align: left;">Jul 2025</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">930.33</td>
+<td style="text-align: right;">341,958</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Ago 2024</td>
-<td style="text-align: center;">893.49</td>
+<td style="text-align: left;">Ago 2024</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">883.98</td>
+<td style="text-align: right;">324,923</td>
+<td style="text-align: left;">Ago 2025</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">932.28</td>
+<td style="text-align: right;">342,677</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Sep 2024</td>
-<td style="text-align: center;">900.04</td>
+<td style="text-align: left;">Sep 2024</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">885.75</td>
+<td style="text-align: right;">325,573</td>
+<td style="text-align: left;">Sep 2025</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">935.83</td>
+<td style="text-align: right;">343,982</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Oct 2024</td>
-<td style="text-align: center;">905.63</td>
+<td style="text-align: left;">Oct 2024</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">891.97</td>
+<td style="text-align: right;">327,861</td>
+<td style="text-align: left;">Oct 2025</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">940.62</td>
+<td style="text-align: right;">345,740</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">Nov 2024</td>
-<td style="text-align: center;">910.81</td>
+<td style="text-align: left;">Nov 2024</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">897.25</td>
+<td style="text-align: right;">329,801</td>
+<td style="text-align: left;">Nov 2025</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: right;">948.27</td>
+<td style="text-align: right;">348,552</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Dic 2024</td>
-<td style="text-align: center;">915.74</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Ene 2025</td>
-<td style="text-align: center;">920.33</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Feb 2025</td>
-<td style="text-align: center;">926.34</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Mar 2025</td>
-<td style="text-align: center;">931.16</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Abr 2025</td>
-<td style="text-align: center;">936.30</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">May 2025</td>
-<td style="text-align: center;">941.84</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Jun 2025</td>
-<td style="text-align: center;">947.79</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Jul 2025</td>
-<td style="text-align: center;">954.26</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Ago 2025</td>
-<td style="text-align: center;">961.35</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Sep 2025</td>
-<td style="text-align: center;">968.20</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Oct 2025</td>
-<td style="text-align: center;">974.12</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Nov 2025</td>
-<td style="text-align: center;">979.59</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Dic 2025</td>
-<td style="text-align: center;">984.80</td>
+<td style="text-align: left;">Dic 2024</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">902.02</td>
+<td style="text-align: right;">331,553</td>
+<td style="text-align: left;">Dic 2025</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">952.35</td>
+<td style="text-align: right;">350,054</td>
 </tr>
 </tbody>
 </table>
@@ -641,286 +682,486 @@ Tabla&nbsp;6.1: Tasas de inflación mensual en México (variación porcentual de
 </figure>
 </div>
 <div style="text-align:justify">
-<p>Aplicando <span class="quarto-unresolved-ref">?eq-ajuste_inflacion</span>, las primas mensuales ajustadas evolucionan de <span class="math inline">\(283.00\)</span> en enero 2024 a <span class="math inline">\(315.01\)</span> en diciembre 2025, representando un incremento acumulado del <span class="math inline">\(11.3\%\)</span>, consistente con la inflación proyectada</p>
+<p>Aplicando <a href="#eq-primas-poliza" class="quarto-xref">Ecuación&nbsp;<span>6.1</span></a>, las primas mensuales ajustadas evolucionan de <span class="math inline">\(858.89\)</span> en enero 2024 a <span class="math inline">\(952.35\)</span> MXN en diciembre 2025, representando un incremento acumulado del <span class="math inline">\(12.0\%\)</span>: <span class="math inline">\(8.1\%\)</span> de inflación observada y <span class="math inline">\(3.7\%\)</span> del recargo <span class="math inline">\(\delta\)</span> en 24 meses. La prima de la cartera pasa de USD <span class="math inline">\(315{,}699\)</span> a USD <span class="math inline">\(350{,}054\)</span> mensuales.</p>
 </div>
 </section>
 </section>
 <section id="sec-inversion_mensual" class="level3" data-number="6.1.2">
 <h3 data-number="6.1.2" class="anchored" data-anchor-id="sec-inversion_mensual"><span class="header-section-number">6.1.2</span> Modelado de la tasa de inversión: <span class="math inline">\(r(t)\)</span>.</h3>
 <div style="text-align:justify">
-<p>Las aseguradoras mexicanas mantienen carteras conservadoras con asignación aproximada de <span class="math inline">\(70\%\)</span> en instrumentos locales (CETES, Mbonos) y <span class="math inline">\(30\%\)</span> en activos globales (<span class="citation" data-cites="cnsf2024panorama">(<a href="references.html#ref-cnsf2024panorama" role="doc-biblioref">CNSF 2024</a>)</span>). Siguiendo el marco regulatorio de la CNSF y la estructura conservadora de las carteras aseguradoras mexicanas (informe anual CNSF), modelamos <span class="math inline">\(r(t)\)</span> como combinación convexa ponderada:</p>
-<p><span id="eq-tasa_inversion"><span class="math display">\[r(t) = \rho \cdot r_{\text{CETES}}(t) + (1-\rho) \cdot r_{\text{USD}}(t) \tag{6.3}\]</span></span></p>
+<p>Las aseguradoras mexicanas mantienen carteras conservadoras con asignación aproximada de <span class="math inline">\(70\%\)</span> en instrumentos locales (CETES, Mbonos) y <span class="math inline">\(30\%\)</span> en activos globales (<span class="citation" data-cites="cnsf2024panorama">(<a href="references.html#ref-cnsf2024panorama" role="doc-biblioref">CNSF 2024</a>)</span>). La tasa de rendimiento neta de la cartera se modela como la combinación convexa <span id="eq-tasa_inversion"><span class="math display">\[ r(t) = w_l\, r_{\text{CETES}}(t) + w_g\, r_{\text{UST}}(t) - \kappa,\qquad w_l=0.70,\quad w_g=0.30,\quad \kappa=0.015, \tag{6.3}\]</span></span> donde:</p>
 <ul>
-<li><p><span class="math inline">\(r_{\text{CETES}}(t)\)</span> la tasa de CETES a 28 días mensualizada,</p></li>
-<li><p><span class="math inline">\(r_{\text{USD}}(t)\)</span> el rendimiento de bonos del Tesoro de EE.UU.,</p></li>
-<li><p><span class="math inline">\(\rho = 0.75\)</span> refleja la asignación típica de carteras <span class="math inline">\((70-80\%)\)</span> en activos locales según CNSF)</p></li>
+<li><p><span class="math inline">\(r_{\text{CETES}}(t)\)</span> es la tasa anual de los CETES a 28 días, promedio mensual de las subastas semanales (Banco de México, serie SF43936 <span class="citation" data-cites="banxico_cetes28">(<a href="references.html#ref-banxico_cetes28" role="doc-biblioref">Banco de México 2025</a>)</span>);</p></li>
+<li><p><span class="math inline">\(r_{\text{UST}}(t)\)</span> es el rendimiento anual del bono del Tesoro de EE.UU. a 10 años, promedio mensual (serie GS10 <span class="citation" data-cites="fred_gs10">(<a href="references.html#ref-fred_gs10" role="doc-biblioref">Board of Governors of the Federal Reserve System 2025</a>)</span>);</p></li>
+<li><p><span class="math inline">\(\kappa=1.5\)</span> puntos porcentuales anuales descuenta costos operativos y fiscales.</p></li>
 </ul>
-<p>Para el periodo 2024-2025, con tasas de Banxico estables en <span class="math inline">\(11.0\%\)</span> anual y bonos USD en <span class="math inline">\(4.8\%\)</span> anual:</p>
-<p><span class="math display">\[r(t) = 0.75 \cdot \frac{0.110}{12} + 0.25 \cdot \frac{0.048}{12} = 0.007875 \text{ mensual} \quad (9.45\% \text{ anual})\]</span></p>
-<p>Este valor se ajusta a <span class="math inline">\(0.78\%\)</span> mensual para incorporar costos operativos y fiscales (<span class="math inline">\(1.5\)</span> p.p. anuales), resultando en un rendimiento neto anual de <span class="math inline">\(8.9\%\)</span>.</p>
-</div>
-</section>
-<section id="sec-volatilidad_inversiones" class="level3" data-number="6.1.3">
-<h3 data-number="6.1.3" class="anchored" data-anchor-id="sec-volatilidad_inversiones"><span class="header-section-number">6.1.3</span> Modelado de la volatilidad de Inversiones <span class="math inline">\(\sigma(t)\)</span>.</h3>
-<section id="combinación-convexa-de-volatilidades" class="level4" data-number="6.1.3.1">
-<h4 data-number="6.1.3.1" class="anchored" data-anchor-id="combinación-convexa-de-volatilidades"><span class="header-section-number">6.1.3.1</span> Combinación Convexa de Volatilidades</h4>
-<div style="text-align:justify">
-<p>La volatilidad total se estima como combinación ponderada de componentes globales y locales:</p>
-<p><span id="eq-volatilidad"><span class="math display">\[\sigma(t)F = w_g \cdot \sigma_g(t) + w_l \cdot \sigma_l, \tag{6.4}\]</span></span></p>
-<p>Los informes anuales de la CNSF sobre la composición de las inversiones del sector asegurador en México indican que, en promedio, las compañías mantienen:</p>
-<ul>
-<li><p><span class="math inline">\(30\%\)</span> de sus inversiones en instrumentos del extranjero.</p></li>
-<li><p><span class="math inline">\(70\%\)</span> en instrumentos del mercado nacional.</p></li>
-</ul>
-<p>Dado que no hay datos mensuales oficiales públicos, se asume una asignación constante durante el periodo, basada en el último informe disponible (2023) con <span class="math inline">\(w_g = 0\cdot30\)</span>, <span class="math inline">\(w_l = 0\cdot70\)</span>.</p>
-<p>La componente local <span class="math inline">\(\sigma_l(t)\)</span> respecta a la Volatilidad de CETES a 28 días que es el activo de referencia para las inversiones conservadoras en México, estimada mediante desviación estándar móvil de 30 días de las tasas diarias de Banxico:</p>
-<p><span class="math display">\[\sigma_l(t) = 0.05\% \text{ mensual (constante)}\]</span></p>
-<p>Mientras que la componente global <span class="math inline">\(\sigma_g(t)\)</span> es dada por la Volatilidad del índice ILS (Artemis.bm), calculada como desviación estándar móvil de <span class="math inline">\(3\)</span> meses de los rendimientos mensuales. Presenta estacionalidad marcada por la temporada de huracanes (junio-noviembre):</p>
-<div id="tbl-volatilidad_global" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>Los pesos <span class="math inline">\(w_l,w_g\)</span> son los mismos que se usan para la volatilidad en <a href="#sec-volatilidad_inversiones" class="quarto-xref"><span>Sección 6.1.3</span></a>, de modo que <span class="math inline">\(r(t)\)</span> y <span class="math inline">\(\sigma(t)\)</span> describen la misma cartera. La tasa mensual es <span class="math inline">\(r_k=r(t_k)/12\)</span>, y en la simulación se usa <span class="math inline">\(r(t)=12\,r_k\)</span>, interpolada linealmente entre meses.</p>
+<div id="tbl-tasa_inversion" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-volatilidad_global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;6.2: Tasas de volatilidad mensual en el mercado global, <span class="math inline">\(\sigma_g(t)\)</span> (Enero 2024- Diciembre 2025).
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tasa_inversion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;6.2: Tasa de CETES a 28 días, rendimiento del bono del Tesoro a 10 años y tasa neta de inversión de la cartera (enero 2024 – diciembre 2025).
 </figcaption>
-<div aria-describedby="tbl-volatilidad_global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Mes</th>
-<th style="text-align: center;">Volatilidad global <span class="math inline">\(\sigma_g(t)\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">Ene 2024</td>
-<td style="text-align: center;">0.08%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Feb 2024</td>
-<td style="text-align: center;">0.09%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Mar 2024</td>
-<td style="text-align: center;">0.10%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Abr 2024</td>
-<td style="text-align: center;">0.11%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">May 2024</td>
-<td style="text-align: center;">0.12%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Jun 2024</td>
-<td style="text-align: center;">0.15%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Jul 2024</td>
-<td style="text-align: center;">0.18%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Ago 2024</td>
-<td style="text-align: center;">0.35%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Sep 2024</td>
-<td style="text-align: center;">0.30%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Oct 2024</td>
-<td style="text-align: center;">0.25%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Nov 2024</td>
-<td style="text-align: center;">0.20%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Dic 2024</td>
-<td style="text-align: center;">0.18%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Ene 2025</td>
-<td style="text-align: center;">0.16%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Feb 2025</td>
-<td style="text-align: center;">0.14%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Mar 2025</td>
-<td style="text-align: center;">0.13%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Abr 2025</td>
-<td style="text-align: center;">0.14%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">May 2025</td>
-<td style="text-align: center;">0.16%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Jun 2025</td>
-<td style="text-align: center;">0.20%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Jul 2025</td>
-<td style="text-align: center;">0.25%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Ago 2025</td>
-<td style="text-align: center;">0.22%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Sep 2025</td>
-<td style="text-align: center;">0.28%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Oct 2025</td>
-<td style="text-align: center;">0.24%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Nov-25</td>
-<td style="text-align: center;">0.20%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">Dic 2025</td>
-<td style="text-align: center;">0.18%</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="tbl-volatilidad_total" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-volatilidad_total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabla&nbsp;6.3: Volatilidad mensual de las inversiones <span class="math inline">\(\sigma(t)\)</span> empleada en la simulación (enero 2024–diciembre 2025).
-</figcaption>
-<div aria-describedby="tbl-volatilidad_total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-tasa_inversion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Mes</th>
-<th style="text-align: right;"><span class="math inline">\(\sigma_k\)</span> (% mensual)</th>
-<th style="text-align: right;"><span class="math inline">\(\sqrt{12} \sigma_k\)</span> (% anual)</th>
+<th style="text-align: right;">CETES (%)</th>
+<th style="text-align: right;">GS10 (%)</th>
+<th style="text-align: right;"><span class="math inline">\(r\)</span> neta (% anual)</th>
+<th style="text-align: right;"><span class="math inline">\(r_k\)</span> (% mensual)</th>
 <th style="text-align: left;">Mes</th>
-<th style="text-align: right;"><span class="math inline">\(\sigma_k\)</span> (% mensual)</th>
-<th style="text-align: right;"><span class="math inline">\(\sqrt{12} \sigma_k\)</span> (% anual)</th>
+<th style="text-align: right;">CETES (%)</th>
+<th style="text-align: right;">GS10 (%)</th>
+<th style="text-align: right;"><span class="math inline">\(r\)</span> neta (% anual)</th>
+<th style="text-align: right;"><span class="math inline">\(r_k\)</span> (% mensual)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Ene 2024</td>
-<td style="text-align: right;">0.44</td>
-<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">11.29</td>
+<td style="text-align: right;">4.06</td>
+<td style="text-align: right;">7.62</td>
+<td style="text-align: right;">0.6351</td>
 <td style="text-align: left;">Ene 2025</td>
-<td style="text-align: right;">0.65</td>
-<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">4.63</td>
+<td style="text-align: right;">6.79</td>
+<td style="text-align: right;">0.5662</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Feb 2024</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">1.63</td>
+<td style="text-align: right;">11.05</td>
+<td style="text-align: right;">4.21</td>
+<td style="text-align: right;">7.50</td>
+<td style="text-align: right;">0.6250</td>
 <td style="text-align: left;">Feb 2025</td>
-<td style="text-align: right;">0.60</td>
-<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">9.45</td>
+<td style="text-align: right;">4.45</td>
+<td style="text-align: right;">6.45</td>
+<td style="text-align: right;">0.5376</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Mar 2024</td>
-<td style="text-align: right;">0.50</td>
-<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">11.02</td>
+<td style="text-align: right;">4.21</td>
+<td style="text-align: right;">7.48</td>
+<td style="text-align: right;">0.6229</td>
 <td style="text-align: left;">Mar 2025</td>
-<td style="text-align: right;">0.58</td>
-<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">9.10</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">6.16</td>
+<td style="text-align: right;">0.5130</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Abr 2024</td>
-<td style="text-align: right;">0.53</td>
-<td style="text-align: right;">1.84</td>
+<td style="text-align: right;">10.97</td>
+<td style="text-align: right;">4.54</td>
+<td style="text-align: right;">7.54</td>
+<td style="text-align: right;">0.6284</td>
 <td style="text-align: left;">Abr 2025</td>
-<td style="text-align: right;">0.60</td>
-<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">8.81</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">5.95</td>
+<td style="text-align: right;">0.4959</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">May 2024</td>
-<td style="text-align: right;">0.59</td>
-<td style="text-align: right;">2.04</td>
+<td style="text-align: right;">10.99</td>
+<td style="text-align: right;">4.48</td>
+<td style="text-align: right;">7.54</td>
+<td style="text-align: right;">0.6282</td>
 <td style="text-align: left;">May 2025</td>
-<td style="text-align: right;">0.65</td>
-<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">4.42</td>
+<td style="text-align: right;">5.64</td>
+<td style="text-align: right;">0.4700</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Jun 2024</td>
-<td style="text-align: right;">0.74</td>
-<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">10.97</td>
+<td style="text-align: right;">4.31</td>
+<td style="text-align: right;">7.47</td>
+<td style="text-align: right;">0.6225</td>
 <td style="text-align: left;">Jun 2025</td>
-<td style="text-align: right;">0.74</td>
-<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">8.09</td>
+<td style="text-align: right;">4.38</td>
+<td style="text-align: right;">5.47</td>
+<td style="text-align: right;">0.4561</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Jul 2024</td>
-<td style="text-align: right;">0.89</td>
-<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">10.92</td>
+<td style="text-align: right;">4.25</td>
+<td style="text-align: right;">7.42</td>
+<td style="text-align: right;">0.6182</td>
 <td style="text-align: left;">Jul 2025</td>
-<td style="text-align: right;">0.89</td>
-<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">7.67</td>
+<td style="text-align: right;">4.39</td>
+<td style="text-align: right;">5.18</td>
+<td style="text-align: right;">0.4319</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Ago 2024</td>
-<td style="text-align: right;">1.34</td>
-<td style="text-align: right;">4.64</td>
+<td style="text-align: right;">10.76</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">7.19</td>
+<td style="text-align: right;">0.5992</td>
 <td style="text-align: left;">Ago 2025</td>
-<td style="text-align: right;">0.82</td>
-<td style="text-align: right;">2.84</td>
+<td style="text-align: right;">7.39</td>
+<td style="text-align: right;">4.26</td>
+<td style="text-align: right;">4.95</td>
+<td style="text-align: right;">0.4124</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sep 2024</td>
-<td style="text-align: right;">1.19</td>
-<td style="text-align: right;">4.12</td>
+<td style="text-align: right;">10.44</td>
+<td style="text-align: right;">3.72</td>
+<td style="text-align: right;">6.92</td>
+<td style="text-align: right;">0.5769</td>
 <td style="text-align: left;">Sep 2025</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">3.29</td>
+<td style="text-align: right;">7.29</td>
+<td style="text-align: right;">4.12</td>
+<td style="text-align: right;">4.84</td>
+<td style="text-align: right;">0.4031</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Oct 2024</td>
-<td style="text-align: right;">0.98</td>
-<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">10.24</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;">6.90</td>
+<td style="text-align: right;">0.5750</td>
 <td style="text-align: left;">Oct 2025</td>
-<td style="text-align: right;">0.86</td>
-<td style="text-align: right;">2.98</td>
+<td style="text-align: right;">7.25</td>
+<td style="text-align: right;">4.06</td>
+<td style="text-align: right;">4.79</td>
+<td style="text-align: right;">0.3995</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Nov 2024</td>
-<td style="text-align: right;">0.74</td>
-<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">10.05</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">6.84</td>
+<td style="text-align: right;">0.5702</td>
 <td style="text-align: left;">Nov 2025</td>
-<td style="text-align: right;">0.74</td>
-<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">7.19</td>
+<td style="text-align: right;">4.09</td>
+<td style="text-align: right;">4.76</td>
+<td style="text-align: right;">0.3965</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Dic 2024</td>
-<td style="text-align: right;">0.68</td>
-<td style="text-align: right;">2.36</td>
+<td style="text-align: right;">9.85</td>
+<td style="text-align: right;">4.39</td>
+<td style="text-align: right;">6.71</td>
+<td style="text-align: right;">0.5592</td>
 <td style="text-align: left;">Dic 2025</td>
-<td style="text-align: right;">0.68</td>
-<td style="text-align: right;">2.36</td>
+<td style="text-align: right;">7.16</td>
+<td style="text-align: right;">4.14</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">0.3962</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>La volatilidad mensual promedio es <span class="math inline">\(\bar\sigma=0.74\%\)</span>, equivalente a <span class="math inline">\(2.58\%\)</span> anual, con un máximo de <span class="math inline">\(1.34\%\)</span> mensual (<span class="math inline">\(4.64\%\)</span> anual) en agosto de 2024, en plena temporada de huracanes. La tasa anual empleada en la simulación es <span class="math inline">\(\sigma(t)=\sqrt{12} \sigma_k\)</span>, interpolada linealmente entre meses.</p>
+<p>La tasa neta desciende de <span class="math inline">\(7.62\%\)</span> anual (<span class="math inline">\(0.635\%\)</span> mensual) en enero de 2024 a <span class="math inline">\(4.75\%\)</span> anual (<span class="math inline">\(0.396\%\)</span> mensual) en diciembre de 2025, reflejando el ciclo de recortes de Banxico.</p>
 </div>
 </section>
+<section id="sec-volatilidad_inversiones" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="sec-volatilidad_inversiones"><span class="header-section-number">6.1.3</span> Modelado de la volatilidad de Inversiones <span class="math inline">\(\sigma(t)\)</span>.</h3>
+<div style="text-align:justify">
+<p>La volatilidad total se estima como combinación convexa de la volatilidad de rendimiento de los activos locales y globales, con los mismos pesos de <a href="#eq-tasa_inversion" class="quarto-xref">Ecuación&nbsp;<span>6.3</span></a>: <span id="eq-volatilidad"><span class="math display">\[
+\sigma(t) = w_g\, \sigma_g(t) + w_l\, \sigma_l(t),\qquad w_g=0.30,\quad w_l=0.70.
+\tag{6.4}\]</span></span></p>
+<p>Los informes anuales de la CNSF sobre la composición de las inversiones del sector asegurador en México indican que, en promedio, las compañías mantienen:</p>
+<ul>
+<li><p><span class="math inline">\(30\%\)</span> de sus inversiones en instrumentos del extranjero.</p></li>
+<li><p><span class="math inline">\(70\%\)</span> en instrumentos del mercado nacional.</p></li>
+</ul>
+<p>la volatilidad del rendimiento de cada bono se obtiene con su duración modificada <span class="math inline">\(D\)</span>, mediante la aproximación de primer orden <span class="math inline">\(\Delta P/P\approx -D\,\Delta y\)</span>.</p>
+<p><strong>Componente local.</strong> Para los CETES a 28 días (bono cupón cero, convención de 360 días: <span id="eq-volatilidad_local"><span class="math display">\[
+\sigma_l(t_k)=D_{28}\,\sqrt{\tfrac{52}{12}}\;\mathrm{sd}\big(\Delta y^{\text{CETES}}_{\text{sem}}\big),\qquad D_{28}=\frac{28/360}{1+y\,28/360}\approx0.077,
+\tag{6.5}\]</span></span> donde la desviación estándar se calcula sobre los cambios semanales de la tasa de subasta en una ventana móvil de tres meses, y <span class="math inline">\(\sqrt{52/12}\)</span> lleva la escala semanal a mensual.</p>
+<p><strong>Componente global.</strong> Para el bono del Tesoro a 10 años (cupón semestral a la par): <span id="eq-volatilidad_global"><span class="math display">\[
+\sigma_g(t_k)=D_{10}\;\mathrm{sd}\big(\Delta \mathrm{GS10}_{\text{mens}}\big),\qquad D_{10}=\frac{1-(1+y/2)^{-20}}{y}\approx8.1,
+\tag{6.6}\]</span></span> con la desviación estándar de los cambios mensuales en una ventana móvil de tres meses (meses <span class="math inline">\(k-2,k-1,k\)</span>).</p>
+<div id="prp-cota-volatilidad" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 6.1 (Cota de la volatilidad de la cartera)</strong></span> Sean <span class="math inline">\(R_g,R_l\)</span> los rendimientos de los activos global y local, con desviaciones <span class="math inline">\(\sigma_g,\sigma_l\)</span> y correlación <span class="math inline">\(\rho\in[-1,1]\)</span>, y sea <span class="math inline">\(\sigma_p\)</span> la desviación del rendimiento de la cartera <span class="math inline">\(w_gR_g+w_lR_l\)</span>, con <span class="math inline">\(w_g,w_l\ge0\)</span> y <span class="math inline">\(w_g+w_l=1\)</span>. Entonces <span class="math display">\[
+\sigma_p\le w_g\sigma_g+w_l\sigma_l\le\max(\sigma_g,\sigma_l).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Demostración</em>. </span><span class="math inline">\(\sigma_p^2=w_g^2\sigma_g^2+w_l^2\sigma_l^2+2\rho\, w_gw_l\sigma_g\sigma_l\le(w_g\sigma_g+w_l\sigma_l)^2\)</span>, porque <span class="math inline">\(\rho\le1\)</span>. La segunda desigualdad se cumple porque una combinación convexa no excede a su mayor término.</p>
+</div>
+<div style="text-align:justify">
+<p>La <a href="#eq-volatilidad" class="quarto-xref">Ecuación&nbsp;<span>6.4</span></a> corresponde al caso <span class="math inline">\(\rho=1\)</span>, es decir, es la cota superior de <span class="math inline">\(\sigma_p\)</span> y, por tanto, una elección conservadora. La <a href="#tbl-volatilidad_total" class="quarto-xref">Tabla&nbsp;<span>6.3</span></a> presenta las tres volatilidades y verifica la cota mes a mes.</p>
+</div>
+<div id="tbl-volatilidad_total" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-volatilidad_total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;6.3: Volatilidad global <span class="math inline">\(\sigma_g\)</span>, local <span class="math inline">\(\sigma_l\)</span> y de la cartera <span class="math inline">\(\sigma_k\)</span> (en % mensual), con la verificación de la cota de <a href="#prp-cota-volatilidad" class="quarto-xref">Proposición&nbsp;<span>6.1</span></a> (enero 2024 – diciembre 2025). En enero y febrero de 2024, <span class="math inline">\(\sigma_l\)</span> toma el valor de la primera ventana completa (enero–marzo).
+</figcaption>
+<div aria-describedby="tbl-volatilidad_total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mes</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_g\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_l\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma_k\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\max(\sigma_g,\sigma_l)\)</span></th>
+<th style="text-align: right;">Holgura</th>
+<th style="text-align: right;"><span class="math inline">\(\sqrt{12}\,\sigma_k\)</span> (% anual)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ene 2024</td>
+<td style="text-align: right;">2.153</td>
+<td style="text-align: right;">0.0147</td>
+<td style="text-align: right;">0.6561</td>
+<td style="text-align: right;">2.153</td>
+<td style="text-align: right;">1.497</td>
+<td style="text-align: right;">2.27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Feb 2024</td>
+<td style="text-align: right;">2.723</td>
+<td style="text-align: right;">0.0147</td>
+<td style="text-align: right;">0.8273</td>
+<td style="text-align: right;">2.723</td>
+<td style="text-align: right;">1.896</td>
+<td style="text-align: right;">2.87</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mar 2024</td>
+<td style="text-align: right;">0.629</td>
+<td style="text-align: right;">0.0147</td>
+<td style="text-align: right;">0.1989</td>
+<td style="text-align: right;">0.629</td>
+<td style="text-align: right;">0.430</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Abr 2024</td>
+<td style="text-align: right;">1.316</td>
+<td style="text-align: right;">0.0158</td>
+<td style="text-align: right;">0.4059</td>
+<td style="text-align: right;">1.316</td>
+<td style="text-align: right;">0.910</td>
+<td style="text-align: right;">1.41</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">May 2024</td>
+<td style="text-align: right;">1.678</td>
+<td style="text-align: right;">0.0159</td>
+<td style="text-align: right;">0.5144</td>
+<td style="text-align: right;">1.678</td>
+<td style="text-align: right;">1.163</td>
+<td style="text-align: right;">1.78</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jun 2024</td>
+<td style="text-align: right;">2.116</td>
+<td style="text-align: right;">0.0103</td>
+<td style="text-align: right;">0.6421</td>
+<td style="text-align: right;">2.116</td>
+<td style="text-align: right;">1.474</td>
+<td style="text-align: right;">2.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jul 2024</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.0119</td>
+<td style="text-align: right;">0.1622</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.351</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ago 2024</td>
+<td style="text-align: right;">1.338</td>
+<td style="text-align: right;">0.0146</td>
+<td style="text-align: right;">0.4115</td>
+<td style="text-align: right;">1.338</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">1.43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sep 2024</td>
+<td style="text-align: right;">1.368</td>
+<td style="text-align: right;">0.0154</td>
+<td style="text-align: right;">0.4210</td>
+<td style="text-align: right;">1.368</td>
+<td style="text-align: right;">0.947</td>
+<td style="text-align: right;">1.46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oct 2024</td>
+<td style="text-align: right;">3.171</td>
+<td style="text-align: right;">0.0122</td>
+<td style="text-align: right;">0.9599</td>
+<td style="text-align: right;">3.171</td>
+<td style="text-align: right;">2.211</td>
+<td style="text-align: right;">3.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nov 2024</td>
+<td style="text-align: right;">2.233</td>
+<td style="text-align: right;">0.0075</td>
+<td style="text-align: right;">0.6752</td>
+<td style="text-align: right;">2.233</td>
+<td style="text-align: right;">1.558</td>
+<td style="text-align: right;">2.34</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dic 2024</td>
+<td style="text-align: right;">1.427</td>
+<td style="text-align: right;">0.0088</td>
+<td style="text-align: right;">0.4343</td>
+<td style="text-align: right;">1.427</td>
+<td style="text-align: right;">0.993</td>
+<td style="text-align: right;">1.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ene 2025</td>
+<td style="text-align: right;">1.011</td>
+<td style="text-align: right;">0.0200</td>
+<td style="text-align: right;">0.3172</td>
+<td style="text-align: right;">1.011</td>
+<td style="text-align: right;">0.693</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Feb 2025</td>
+<td style="text-align: right;">1.680</td>
+<td style="text-align: right;">0.0252</td>
+<td style="text-align: right;">0.5217</td>
+<td style="text-align: right;">1.680</td>
+<td style="text-align: right;">1.158</td>
+<td style="text-align: right;">1.81</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mar 2025</td>
+<td style="text-align: right;">1.933</td>
+<td style="text-align: right;">0.0269</td>
+<td style="text-align: right;">0.5988</td>
+<td style="text-align: right;">1.933</td>
+<td style="text-align: right;">1.334</td>
+<td style="text-align: right;">2.07</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Abr 2025</td>
+<td style="text-align: right;">0.816</td>
+<td style="text-align: right;">0.0242</td>
+<td style="text-align: right;">0.2618</td>
+<td style="text-align: right;">0.816</td>
+<td style="text-align: right;">0.554</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">May 2025</td>
+<td style="text-align: right;">1.244</td>
+<td style="text-align: right;">0.0210</td>
+<td style="text-align: right;">0.3879</td>
+<td style="text-align: right;">1.244</td>
+<td style="text-align: right;">0.856</td>
+<td style="text-align: right;">1.34</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jun 2025</td>
+<td style="text-align: right;">0.759</td>
+<td style="text-align: right;">0.0202</td>
+<td style="text-align: right;">0.2417</td>
+<td style="text-align: right;">0.759</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">0.84</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jul 2025</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.0204</td>
+<td style="text-align: right;">0.2380</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.508</td>
+<td style="text-align: right;">0.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ago 2025</td>
+<td style="text-align: right;">0.573</td>
+<td style="text-align: right;">0.0197</td>
+<td style="text-align: right;">0.1856</td>
+<td style="text-align: right;">0.573</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sep 2025</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">0.0199</td>
+<td style="text-align: right;">0.2184</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">0.463</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oct 2025</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;">0.0215</td>
+<td style="text-align: right;">0.1216</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nov 2025</td>
+<td style="text-align: right;">0.692</td>
+<td style="text-align: right;">0.0272</td>
+<td style="text-align: right;">0.2268</td>
+<td style="text-align: right;">0.692</td>
+<td style="text-align: right;">0.466</td>
+<td style="text-align: right;">0.79</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dic 2025</td>
+<td style="text-align: right;">0.476</td>
+<td style="text-align: right;">0.0271</td>
+<td style="text-align: right;">0.1617</td>
+<td style="text-align: right;">0.476</td>
+<td style="text-align: right;">0.314</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La volatilidad mensual promedio es <span class="math inline">\(\bar\sigma=0.408\%\)</span>, equivalente a <span class="math inline">\(1.41\%\)</span> anual, con un máximo de <span class="math inline">\(0.960\%\)</span> mensual (<span class="math inline">\(3.33\%\)</span> anual) en octubre de 2024. La tasa anual empleada en la simulación es <span class="math inline">\(\sigma(t)=\sqrt{12}\,\sigma_k\)</span>, interpolada linealmente entre meses. Para el pronóstico de enero de 2026 se conserva el último valor observado, <span class="math inline">\(\sigma_{\text{ene}}=0.162\%\)</span> mensual.</p>
+</div>
 </section>
 <section id="sec-funcion_costos_met_sis" class="level3" data-number="6.1.4">
 <h3 data-number="6.1.4" class="anchored"><span class="header-section-number">6.1.4</span> Función de Costos de Saltos: Eventos Meteorológicos y Sísmicos.</h3>
@@ -931,8 +1172,6 @@ Tabla&nbsp;6.3: Volatilidad mensual de las inversiones <span class="math inline"
 </div>
 <section id="estimación-de-la-intensidad-de-siniestro." class="level4" data-number="6.1.4.1">
 <h4 data-number="6.1.4.1" class="anchored" data-anchor-id="estimación-de-la-intensidad-de-siniestro."><span class="header-section-number">6.1.4.1</span> Estimación de la Intensidad de Siniestro.</h4>
-<section id="componente-hidrometeorológico" class="level5" data-number="6.1.4.1.1">
-<h5 data-number="6.1.4.1.1" class="anchored" data-anchor-id="componente-hidrometeorológico"><span class="header-section-number">6.1.4.1.1</span> Componente Hidrometeorológico</h5>
 <div style="text-align:justify">
 <p>La intensidad mensual <span class="math inline">\(\lambda_{\text{meteo}}(m)\)</span> para el mes <span class="math inline">\(m\in\{1,\dots,12\}\)</span> está dada por</p>
 <p><span class="math display">\[\lambda_{\text{meteo}}(m)=\frac{\lambda_{\text{meteo}}^{\text{anual}}}{12}\cdot\phi(m),\]</span></p>
@@ -1012,42 +1251,35 @@ Dic: $0.12M
 Λ anual esperado: $3.36M</code></pre>
 </div>
 </div>
-</section>
-<section id="componente-sísmico" class="level5" data-number="6.1.4.1.2">
-<h5 data-number="6.1.4.1.2" class="anchored" data-anchor-id="componente-sísmico"><span class="header-section-number">6.1.4.1.2</span> Componente Sísmico</h5>
 <div style="text-align:justify">
 <p>Para sismos se utiliza <span class="math inline">\(\lambda_{\text{sismo}}=0.15\)</span> eventos/año (un evento cada <span class="math inline">\(\approx6.7\)</span> años), derivado del catálogo del Servicio Sismológico Nacional (SSN <span class="citation" data-cites="ssn_catalogo">Servicio Sismológico Nacional (SSN), Instituto de Geofísica, UNAM (<a href="references.html#ref-ssn_catalogo" role="doc-biblioref">2024</a>)</span>) para eventos de magnitud <span class="math inline">\(M_w\ge6.0\)</span> con epicentro a menos de <span class="math inline">\(300\)</span> km de la CDMX que generan siniestralidad asegurada. Dado que la ocurrencia de sismos no presenta estacionalidad estadísticamente significativa (<span class="math inline">\(p\)</span>-valor <span class="math inline">\(&gt;0.15\)</span> en la prueba de Kolmogorov–Smirnov de uniformidad mensual), se mantiene intensidad constante:</p>
 <p><span class="math display">\[\lambda_{\text{sismo}}(m)=\frac{\lambda_{\text{sismo}}}{12}=0.0125\ \text{eventos/mes}.\]</span></p>
 </div>
-</section>
 </section>
 <section id="estimación-de-la-distribución-de-severidad." class="level4" data-number="6.1.4.2">
 <h4 data-number="6.1.4.2" class="anchored"><span class="header-section-number">6.1.4.2</span> Estimación de la Distribución de Severidad.</h4>
 <div style="text-align:justify">
 <p>Las severidades se modelan con distribuciones lognormales: respetan la positividad sin necesidad de truncar, son la familia habitual para montos de siniestro y capturan la cola derecha de las pérdidas catastróficas, a diferencia de una normal truncada (con la misma media y coeficiente de variación, <span class="math inline">\(\mathbb P(Y&gt;5\ \text{millones})\)</span> es <span class="math inline">\(0.70 \%\)</span> bajo la lognormal y <span class="math inline">\(0.01 \%\)</span> bajo una normal truncada).</p>
 </div>
-<section id="severidad-meteorológica" class="level5" data-number="6.1.4.2.1">
-<h5 data-number="6.1.4.2.1" class="anchored" data-anchor-id="severidad-meteorológica"><span class="header-section-number">6.1.4.2.1</span> Severidad meteorológica</h5>
 <div style="text-align:justify">
 <p><span class="math display">\[\ln Y_{\text{meteo}}\sim\mathcal N(\mu,\sigma^2)\ \text{condicionada a}\ Y_{\text{meteo}}&gt;u,\qquad u=100{,}000\ \text{USD},\]</span></p>
 <p>con <span class="math inline">\(\hat\mu=12.5\)</span> (IC<span class="math inline">\(_{95\%}\)</span>: <span class="math inline">\([12.3,12.7]\)</span>) y <span class="math inline">\(\hat\sigma=1.0\)</span> (IC<span class="math inline">\(_{95\%}\)</span>: <span class="math inline">\([0.92,1.08]\)</span>), estimados por máxima verosimilitud a partir de las <span class="math inline">\(1{,}247\)</span> reclamaciones hidrometeorológicas del FES 2024 para la CDMX, en escala logarítmica. La condición <span class="math inline">\(Y&gt;u\)</span> es la misma que define los eventos contados por <span class="math inline">\(\lambda_{\text{meteo}}\)</span>, de modo que intensidad y severidad describen la misma población de siniestros. Con <span class="math inline">\(\alpha=(\ln u-\mu)/\sigma=-0.987\)</span> y <span class="math inline">\(\Phi\)</span> la función de distribución normal estándar:</p>
 <p><span class="math display">\[\mathbb E[Y_{\text{meteo}}]=e^{\mu+\sigma^2/2}\frac{1-\Phi(\alpha-\sigma)}{1-\Phi(\alpha)}\approx\text{USD }515{,}435 .\]</span></p>
 <p>La mediana de la distribución condicionada es de USD <span class="math inline">\(329{,}127\)</span> y <span class="math inline">\(\mathbb P(Y&gt;u)=83.8 \%\)</span> para la lognormal sin condicionar.</p>
 </div>
-</section>
-<section id="severidad-sísmica." class="level5" data-number="6.1.4.2.2">
-<h5 data-number="6.1.4.2.2" class="anchored"><span class="header-section-number">6.1.4.2.2</span> Severidad sísmica.</h5>
 <div style="text-align:justify">
 <p><span class="math display">\[\ln Y_{\text{sismo}}\sim\mathcal N(\mu_s,\sigma_s^2),\qquad \mu_s=\ln(\mathbb E[Y])-\tfrac12\sigma_s^2,\quad\sigma_s=\sqrt{\ln(1+\mathrm{CV}^2)} .\]</span></p>
 <p>Se calibra por ajuste de momentos con media <span class="math inline">\(\mathbb E[Y_{\text{sismo}}]=\text{USD }1{,}750{,}000\)</span> y coeficiente de variación <span class="math inline">\(\mathrm{CV}=0.50\)</span>, consistente con la dispersión observada en eventos catastróficos (sismo de 2017: reclamaciones entre USD <span class="math inline">\(0.8\)</span> y <span class="math inline">\(3.2\)</span> millones). Resultan <span class="math inline">\(\mu_s=14.2636\)</span>, <span class="math inline">\(\sigma_s=0.4724\)</span>, mediana <span class="math inline">\(\text{USD }1{,}565{,}248\)</span> y <span class="math inline">\(\mathbb P(Y&gt;5\ \text{millones})=0.70 \%\)</span>.</p>
 <p>Con estos parámetros, el costo esperado anual de siniestros es</p>
-<p><span class="math display">\[\bar\Lambda=\lambda_{\text{meteo}} \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \mathbb E[Y_{\text{sismo}}]=6.0\times515{,}435+0.15\times1{,}750{,}000\approx\text{USD }3.355\ \text{millones},\]</span></p>
-<p>(USD <span class="math inline">\(3.093\)</span> millones meteorológicos y <span class="math inline">\(0.263\)</span> millones sísmicos), frente a primas medias de USD <span class="math inline">\(4.06\)</span> millones/año: una razón siniestros/prima esperada de <span class="math inline">\(82.6 \%\)</span>, de modo que se cumple la condición de ganancia neta <span class="math inline">\(\bar c&gt;\bar\Lambda\)</span>. La desviación estándar anual del proceso compensado <span class="math inline">\(\tilde J\)</span> es de <span class="math inline">\(\approx\)</span> USD <span class="math inline">\(2.09\)</span> millones.</p>
+<p><span class="math display">\[
+\bar\Lambda=\lambda_{\text{meteo}} \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \mathbb E[Y_{\text{sismo}}]=6.0\times515{,}435+0.15\times1{,}750{,}000\approx\text{USD }3.355\ \text{millones},
+\]</span></p>
+<p>(USD <span class="math inline">\(3.093\)</span> millones meteorológicos y <span class="math inline">\(0.263\)</span> millones sísmicos), frente a primas medias de USD <span class="math inline">\(3.98\)</span> millones/año (<a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a>): una razón siniestros/prima esperada de <span class="math inline">\(84.2\%\)</span>, de modo que se cumple la condición de ganancia neta <span class="math inline">\(\bar c&gt;\bar\Lambda\)</span>. La desviación estándar anual del proceso compensado <span class="math inline">\(\tilde J\)</span> es de <span class="math inline">\(\approx\)</span> USD <span class="math inline">\(2.09\)</span> millones.</p>
 <section id="sec-severidad" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="sec-severidad"><span class="header-section-number">6.2</span> .</h2>
 <p>Puesto que los saltos que salen de la reserva son exactamente los siniestros agrgados como se presenta en <a href="#sec-funcion_costos_met_sis" class="quarto-xref"><span>Sección 6.1.4</span></a> se tiene <span class="math inline">\(J_T\)</span> de la siguiente manera: <span id="eq-J_t"><span class="math display">\[
 J_t =  S(t) = S_{\text{meteo}}(t) + S_{\text{sismo}}(t) = \sum_{i=1}^{N_{\text{meteo}}(t)} Y_i^{\text{meteo}} + \sum_{j=1}^{N_{\text{sismo}}(t)} Y_j^{\text{sismo}}, \quad J_0 = 0.
-\tag{6.5}\]</span></span></p>
+\tag{6.7}\]</span></span></p>
 <p>donde <span class="math inline">\(N_{\text{meteo}}(t)\)</span> y <span class="math inline">\(N_{\text{sismo}}(t)\)</span> son procesos de conteo de Poisson independientes, con intensidades <span class="math inline">\(\lambda_{\text{meteo}}(t)\)</span> (no homogénea) y <span class="math inline">\(\lambda_{\text{sismo}}\)</span> y <span class="math inline">\({Y_i^{\text{meteo}}}\)</span>, <span class="math inline">\({Y_j^{\text{sismo}}}\)</span> son sucesiones i.i.d. de severidades, independientes entre sí y de los procesos de conteo, con distribuciones <span class="math inline">\(F_{\text{meteo}}\)</span> y <span class="math inline">\(F_{\text{sismo}}\)</span> respectivamente.</p>
 <p>al incorporar simultáneamente el tiempo y el monto del siniestro, se introducen dos medidas aleatorias de Poisson.</p>
 <p>Sea</p>
@@ -1160,7 +1392,7 @@ F_t^{\mathrm{sismo}}(dy)
 <p>Consideramos el proceso de reservas bajo el modelo extendido de Cramér–Lundberg con inversión estocástica y saltos en forma diferencial estocástica compensada:</p>
 <p><span id="eq-proce_reser_c_l_e"><span class="math display">\[
 dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{\text{meteo}}]-\lambda_{\text{sismo}} \ \mathbb E[Y_{\text{sismo}}]}_{\mu(t,X_{t^-})}\Big]dt+\underbrace{\sigma(t)X_{t^-}}_{\sigma(t,X_{t^-})} \ dW_t-d\tilde J_t,
-\tag{6.6}\]</span></span></p>
+\tag{6.8}\]</span></span></p>
 <p>donde <span class="math inline">\(\tilde J_t=J_t-\int_0^t\big[\lambda_{\text{meteo}}(s) \ \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \ \mathbb E[Y_{\text{sismo}}]\big]ds\)</span> es el proceso de siniestros agregados compensado (<a href="#sec-severidad" class="quarto-xref"><span>Sección 6.2</span></a>), <span class="math inline">\(d\tilde J_t=\int y \ \tilde N_{\text{meteo}}(dt,dy)+\int y \ \tilde N_{\text{sismo}}(dt,dy)\)</span>. Como las severidades son independientes del estado, el valor esperado <span class="math inline">\(\mathbb E[Y]\)</span> son constantes y no condicionales a <span class="math inline">\(\mathcal F_t\)</span>.</p>
 <p>La compensación separa el costo esperado de los siniestros, <span class="math display">\[\Lambda(t)=\lambda_{\text{meteo}}(t)\mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}}\mathbb E[Y_{\text{sismo}}],\]</span></p>
 <p>que se carga en la deriva, de su innovación de media cero, <span class="math inline">\(d\tilde J_t\)</span>.</p>
@@ -1173,7 +1405,6 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <p>El pseudocódigo siguiente está pensado para ser puente conceptual entre la teoría y la implementación, y se enfoca en la versión compensada (es decir, usando el proceso de salto compensado (<a href="fundamentos_estocasticos.html#def-med_alea_poisson" class="quarto-xref">Definición&nbsp;<span>3.10</span></a>) <span class="math inline">\(\tilde{N} = N_t - \lambda t\)</span>) para garantizar que el término de salto tenga esperanza cero y sea adecuado para esquemas numéricos estables.</p>
 </section>
 </div>
-</section>
 </section>
 </section>
 <section id="pseudocódigo-esquema-de-milstein-compensado-para-ede-con-difusión-y-salto." class="level3" data-number="6.4.1">
@@ -1223,7 +1454,7 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(c_{\text{mens}}[k], r_{\text{mens}}[k], \sigma_{\text{mens}}[k]\)</span></td>
-<td style="text-align: left;">Parámetros mensuales, <span class="math inline">\(k=0,\dots,23\)</span> (Secciones 8.1.1–8.1.3)</td>
+<td style="text-align: left;">Parámetros mensuales, <span class="math inline">\(k=0,\dots,23\)</span> (<a href="#sec-Primas_ajustadas" class="quarto-xref"><span>Sección 6.1.1</span></a>, <a href="#sec-inversion_mensual" class="quarto-xref"><span>Sección 6.1.2</span></a> y <a href="#sec-volatilidad_inversiones" class="quarto-xref"><span>Sección 6.1.3</span></a>; <a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a>, <a href="#tbl-tasa_inversion" class="quarto-xref">Tabla&nbsp;<span>6.2</span></a> y <a href="#tbl-volatilidad_total" class="quarto-xref">Tabla&nbsp;<span>6.3</span></a>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -1386,7 +1617,7 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(c(t), r(t), \sigma(t)\)</span></td>
-<td style="text-align: left;">Funciones temporales: prima ajustada, tasa de inversión y volatilidad (mensuales, anualizadas e interpoladas)</td>
+<td style="text-align: left;">Prima ajustada, tasa neta de inversión y volatilidad de la cartera: mensuales (<a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a>, <a href="#tbl-tasa_inversion" class="quarto-xref">Tabla&nbsp;<span>6.2</span></a>, <a href="#tbl-volatilidad_total" class="quarto-xref">Tabla&nbsp;<span>6.3</span></a>), anualizadas e interpoladas</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -1480,11 +1711,29 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <div id="ref-banxico2024expectativas" class="csl-entry" role="listitem">
 Banco de México. 2024. <em>Encuesta sobre las Expectativas de los Especialistas en Economía del Sector Privado</em>. Banco de México. <a href="https://www.banxico.org.mx">https://www.banxico.org.mx</a>.
 </div>
+<div id="ref-banxico_cetes28" class="csl-entry" role="listitem">
+Banco de México. 2025. <em><span>CETES</span> a 28 días: tasa de rendimiento en colocación primaria, subasta semanal, en por ciento anual (serie <span>SF43936</span>)</em>. Banco de México. <a href="https://www.banxico.org.mx/SieInternet/">https://www.banxico.org.mx/SieInternet/</a>.
+</div>
+<div id="ref-fred_gs10" class="csl-entry" role="listitem">
+Board of Governors of the Federal Reserve System. 2025. <em>Market Yield on <span>U.S.</span> Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis (<span>GS10</span>)</em>. Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/series/GS10">https://fred.stlouisfed.org/series/GS10</a>.
+</div>
 <div id="ref-cnsf2024panorama" class="csl-entry" role="listitem">
 CNSF. 2024. <em>Panorama Analítico del Sector de Seguros y Fianzas 2024</em>. Comisión Nacional de Seguros y Fianzas. <a href="https://sio.cnsf.gob.mx/">https://sio.cnsf.gob.mx/</a>.
 </div>
+<div id="ref-cnsf2024asegurados" class="csl-entry" role="listitem">
+Comisión Nacional de Seguros y Fianzas. 2024a. <em>Asegurados y reclamaciones por ramo y entidad federativa, 2024</em>.
+</div>
+<div id="ref-cnsf2024sesaterremoto" class="csl-entry" role="listitem">
+Comisión Nacional de Seguros y Fianzas. 2024b. <em>Sistema Estadístico del Sector Asegurador: Seguro de Terremoto, Suma Asegurada 2024</em>.
+</div>
+<div id="ref-cnsf2024sesahidro" class="csl-entry" role="listitem">
+Comisión Nacional de Seguros y Fianzas. 2025. <em>Sistema Estadístico del Seguro de Riesgos Hidrometeorológicos, 2024–2025</em>.
+</div>
 <div id="ref-conagua_datos" class="csl-entry" role="listitem">
 Comisión Nacional del Agua (CONAGUA). 2024. <em>Registro de fenómenos hidrometeorológicos y precipitaciones en la Ciudad de México</em>. Sitio web oficial. <a href="https://www.gob.mx/conagua">https://www.gob.mx/conagua</a>.
+</div>
+<div id="ref-inegi2024inpc" class="csl-entry" role="listitem">
+INEGI. 2024. <em>Índice Nacional de Precios al Consumidor (INPC)</em>. Instituto Nacional de Estadística y Geografía. <a href="https://www.inegi.org.mx/temas/inpc/">https://www.inegi.org.mx/temas/inpc/</a>.
 </div>
 <div id="ref-ssn_catalogo" class="csl-entry" role="listitem">
 Servicio Sismológico Nacional (SSN), Instituto de Geofísica, UNAM. 2024. <em>Catálogo de sismos: Reportes históricos y en tiempo real</em>. Sitio web oficial. <a href="https://www.ssn.unam.mx">https://www.ssn.unam.mx</a>.
