@@ -28,8 +28,29 @@ jupyter: python3
 ### Función de Primas Ajustadas por Inflación: $c(t)$. {#sec-Primas_ajustadas}
 
 ::: {style="text-align:justify"}
-La prima base para enero de 2024 se establece en $c_0 = 283.00$, derivada del consenso de fuentes sectoriales (AMIS, CNSF). El ajuste por inflación se realiza mediante capitalización compuesta: $$ c(t) = c_0 \prod_{i=1}^{t} \left(1 + \pi_i\right),
- $$ {#eq-ajuste_inflacion} donde $\pi_i$ representa la tasa de inflación mensual reportada por el @inegi2024inpc.
+La prima mensual por póliza para enero de 2024 se calcula a partir de
+una prima base de $850.00$ MXN, ajustada por la inflación mensual observada del
+INPC y por un recargo mensual $\delta$ que refleja el margen de
+seguridad de la aseguradora. 
+El ajuste se realiza mediante capitalización continua: 
+$$
+p_k=p_0 \exp\Big(\sum_{i=1}^{k}(\pi_i+\delta)\Big),\qquad p_0=850.00\ \text{MXN},\quad \delta=0.0015,
+$$ {#eq-primas-poliza} 
+donde $\pi_i$ es la variación mensual del INPC publicada por el INEGI [@inegi2024inpc] para enero de 2024 a diciembre de 2025. La prima total mensual de la cartera, expresada
+en dólares, es 
+$$
+c_k=\frac{N_{\text{pólizas}}\;p_k}{e_{\text{MXN/USD}}},\qquad N_{\text{pólizas}}=6{,}800,\quad e_{\text{MXN/USD}}=18.5,
+$$ {#eq-primas-totales} 
+y la tasa anual empleada en la simulación es $c(t)=12\,c_k$, interpolada linealmente entre meses.
+
+El número de pólizas $N_{\text{pólizas}}=6{,}800$ corresponde a una aseguradora
+mediana del ramo de vivienda. De acuerdo con la CNSF, en 2024 había 462,953 riesgos
+asegurados contra terremoto en la Ciudad de México [@cnsf2024asegurados], de los
+cuales el 68.4 % corresponde a vivienda [@cnsf2024sesaterremoto]; la cartera
+modelada representa así cerca del 2.1 % de las viviendas aseguradas contra
+terremoto en la CDMX (1.5 % del total de riesgos asegurados) y el 1.1 % de las
+ubicaciones de vivienda con cobertura hidrometeorológica [@cnsf2024sesahidro].
+Se mantiene constante durante el periodo de estudio.
 :::
 
 #### Datos de Inflación Mensual
@@ -38,69 +59,81 @@ La prima base para enero de 2024 se establece en $c_0 = 283.00$, derivada del co
 La @tbl-inflacion presenta las tasas de inflación utilizadas para el periodo enero 2024 -- diciembre 2025. Los datos de 2024 son observados, mientras que las proyecciones de 2025 se basan en el consenso de analistas del Banco de México @banxico2024expectativas.
 :::
 
-|   Mes    | Prima mensual ajustada (MXN) |
-|:--------:|:----------------------------:|
-| Ene 2024 |            283.00            |
-| Feb 2024 |            284.47            |
-| Mar 2024 |            285.55            |
-| Abr 2024 |            286.72            |
-| May 2024 |            288.01            |
-| Jun 2024 |            289.42            |
-| Jul 2024 |            291.02            |
-| Ago 2024 |            292.79            |
-| Sep 2024 |            294.49            |
-| Oct 2024 |            295.87            |
-| Nov 2024 |            297.12            |
-| Dic 2024 |            298.28            |
-| Ene 2025 |            299.32            |
-| Feb 2025 |            300.82            |
-| Mar 2025 |            301.93            |
-| Abr 2025 |            303.14            |
-| May 2025 |            304.47            |
-| Jun 2025 |            305.93            |
-| Jul 2025 |            307.55            |
-| Ago 2025 |            309.37            |
-| Sep 2025 |            311.10            |
-| Oct 2025 |            312.53            |
-| Nov 2025 |            313.81            |
-| Dic 2025 |            315.01            |
+| Mes | $\pi_k$ (%) | $p_k$ (MXN) | $c_k$ (USD) | Mes | $\pi_k$ (%) | $p_k$ (MXN) | $c_k$ (USD) |
+|:--------|--------:|--------:|--------:|:--------|--------:|--------:|--------:|
+| Ene 2024 | 0.89 | 858.89 | 315,699 | Ene 2025 | 0.29 | 906.00 | 333,015 |
+| Feb 2024 | 0.09 | 860.95 | 316,457 | Feb 2025 | 0.28 | 909.90 | 334,450 |
+| Mar 2024 | 0.29 | 864.75 | 317,853 | Mar 2025 | 0.31 | 914.10 | 335,992 |
+| Abr 2024 | 0.20 | 867.78 | 318,967 | Abr 2025 | 0.33 | 918.49 | 337,609 |
+| May 2024 | -0.19 | 867.43 | 318,840 | May 2025 | 0.28 | 922.45 | 339,064 |
+| Jun 2024 | 0.38 | 872.04 | 320,534 | Jun 2025 | 0.28 | 926.43 | 340,525 |
+| Jul 2024 | 1.05 | 882.57 | 324,404 | Jul 2025 | 0.27 | 930.33 | 341,958 |
+| Ago 2024 | 0.01 | 883.98 | 324,923 | Ago 2025 | 0.06 | 932.28 | 342,677 |
+| Sep 2024 | 0.05 | 885.75 | 325,573 | Sep 2025 | 0.23 | 935.83 | 343,982 |
+| Oct 2024 | 0.55 | 891.97 | 327,861 | Oct 2025 | 0.36 | 940.62 | 345,740 |
+| Nov 2024 | 0.44 | 897.25 | 329,801 | Nov 2025 | 0.66 | 948.27 | 348,552 |
+| Dic 2024 | 0.38 | 902.02 | 331,553 | Dic 2025 | 0.28 | 952.35 | 350,054 |
 
-: Tasas de inflación mensual en México (variación porcentual del INPC Enero 2024- Diciembre 2025). {#tbl-inflacion}
+: Inflación mensual observada del INPC $\pi_k$, prima mensual por póliza
+$p_k$ y prima mensual de la cartera $c_k$ (enero 2024 – diciembre 2025).
+{#tbl-inflacion}
+
 
 ::: {style="text-align:justify"}
-Aplicando @eq-ajuste_inflacion, las primas mensuales ajustadas evolucionan de $283.00$ en enero 2024 a $315.01$ en diciembre 2025, representando un incremento acumulado del $11.3\%$, consistente con la inflación proyectada
+Aplicando @eq-primas-poliza, las primas mensuales ajustadas evolucionan de $858.89$ en enero 2024 a $952.35$ MXN en diciembre 2025, representando un incremento acumulado del  $12.0\%$: $8.1\%$ de inflación observada y $3.7\%$ del recargo $\delta$ en 24 meses. La prima de la cartera pasa de USD $315{,}699$ a USD $350{,}054$ mensuales.
 :::
 
 ### Modelado de la tasa de inversión: $r(t)$. {#sec-inversion_mensual}
 
 ::: {style="text-align:justify"}
-Las aseguradoras mexicanas mantienen carteras conservadoras con asignación aproximada de $70\%$ en instrumentos locales (CETES, Mbonos) y $30\%$ en activos globales ([@cnsf2024panorama]). Siguiendo el marco regulatorio de la CNSF y la estructura conservadora de las carteras aseguradoras mexicanas (informe anual CNSF), modelamos $r(t)$ como combinación convexa ponderada:
+Las aseguradoras mexicanas mantienen carteras conservadoras con asignación aproximada de $70\%$ en instrumentos locales (CETES, Mbonos) y $30\%$ en activos globales ([@cnsf2024panorama]). La tasa de rendimiento neta de la cartera se modela como la combinación convexa $$ r(t) = w_l\, r_{\text{CETES}}(t) + w_g\, r_{\text{UST}}(t) - \kappa,\qquad w_l=0.70,\quad w_g=0.30,\quad \kappa=0.015,$$ {#eq-tasa_inversion} donde:
 
-$$r(t) = \rho \cdot r_{\text{CETES}}(t) + (1-\rho) \cdot r_{\text{USD}}(t)$$ {#eq-tasa_inversion}
+-   $r_{\text{CETES}}(t)$ es la tasa anual de los CETES a 28 días,
+    promedio mensual de las subastas semanales (Banco de México, serie
+    SF43936 [@banxico_cetes28]);
 
-- $\rho = 0.70$,
+-   $r_{\text{UST}}(t)$ es el rendimiento anual del bono del Tesoro de
+    EE.UU. a 10 años, promedio mensual (serie GS10 [@fred_gs10]);
 
-- $r_{\text{CETES}}(t)$ la tasa de CETES a 28 días mensualizada,
+-   $\kappa=1.5$ puntos porcentuales anuales descuenta costos operativos
+    y fiscales.
 
-- $r_{\text{USD}}(t)$ el rendimiento de bonos del Tesoro de EE.UU.,
+Los pesos $w_l,w_g$ son los mismos que se usan para la volatilidad en
+@sec-volatilidad_inversiones, de modo que $r(t)$ y $\sigma(t)$ describen
+la misma cartera. La tasa mensual es $r_k=r(t_k)/12$, y en la simulación
+se usa $r(t)=12\,r_k$, interpolada linealmente entre meses.
 
-- $\rho = 0.75$ refleja la asignación típica de carteras $(70-80\%)$ en activos locales según CNSF)
 
-Para el periodo 2024-2025, con tasas de Banxico estables en $11.0\%$ anual y bonos USD en $4.8\%$ anual:
+| Mes | CETES (%) | GS10 (%) | $r$ neta (% anual) | $r_k$ (% mensual) | Mes | CETES (%) | GS10 (%) | $r$ neta (% anual) | $r_k$ (% mensual) |
+|:-------|-------:|-------:|-------:|-------:|:-------|-------:|-------:|-------:|-------:|
+| Ene 2024 | 11.29 | 4.06 | 7.62 | 0.6351 | Ene 2025 | 9.86 | 4.63 | 6.79 | 0.5662 |
+| Feb 2024 | 11.05 | 4.21 | 7.50 | 0.6250 | Feb 2025 | 9.45 | 4.45 | 6.45 | 0.5376 |
+| Mar 2024 | 11.02 | 4.21 | 7.48 | 0.6229 | Mar 2025 | 9.10 | 4.28 | 6.16 | 0.5130 |
+| Abr 2024 | 10.97 | 4.54 | 7.54 | 0.6284 | Abr 2025 | 8.81 | 4.28 | 5.95 | 0.4959 |
+| May 2024 | 10.99 | 4.48 | 7.54 | 0.6282 | May 2025 | 8.30 | 4.42 | 5.64 | 0.4700 |
+| Jun 2024 | 10.97 | 4.31 | 7.47 | 0.6225 | Jun 2025 | 8.09 | 4.38 | 5.47 | 0.4561 |
+| Jul 2024 | 10.92 | 4.25 | 7.42 | 0.6182 | Jul 2025 | 7.67 | 4.39 | 5.18 | 0.4319 |
+| Ago 2024 | 10.76 | 3.87 | 7.19 | 0.5992 | Ago 2025 | 7.39 | 4.26 | 4.95 | 0.4124 |
+| Sep 2024 | 10.44 | 3.72 | 6.92 | 0.5769 | Sep 2025 | 7.29 | 4.12 | 4.84 | 0.4031 |
+| Oct 2024 | 10.24 | 4.10 | 6.90 | 0.5750 | Oct 2025 | 7.25 | 4.06 | 4.79 | 0.3995 |
+| Nov 2024 | 10.05 | 4.36 | 6.84 | 0.5702 | Nov 2025 | 7.19 | 4.09 | 4.76 | 0.3965 |
+| Dic 2024 | 9.85 | 4.39 | 6.71 | 0.5592 | Dic 2025 | 7.16 | 4.14 | 4.75 | 0.3962 |
 
-$$r(t) = 0.75 \cdot \frac{0.110}{12} + 0.25 \cdot \frac{0.048}{12} = 0.007875 \text{ mensual} \quad (9.45\% \text{ anual})$$
+: Tasa de CETES a 28 días, rendimiento del bono del Tesoro a 10 años y
+tasa neta de inversión de la cartera (enero 2024 – diciembre 2025). {#tbl-tasa_inversion}
 
-Este valor se ajusta a $0.78\%$ mensual para incorporar costos operativos y fiscales ($1.5$ p.p. anuales), resultando en un rendimiento neto anual de $8.9\%$.
+La tasa neta desciende de $7.62\%$ anual ($0.635\%$ mensual) en enero de
+2024 a $4.75\%$ anual ($0.396\%$ mensual) en diciembre de 2025,
+reflejando el ciclo de recortes de Banxico. 
 :::
 
 ### Modelado de la volatilidad de Inversiones $\sigma(t)$. {#sec-volatilidad_inversiones}
 
-#### Combinación Convexa de Volatilidades
-
 ::: {style="text-align:justify"}
-La volatilidad total se estima como combinación ponderada de componentes globales y locales:
-
-$$\sigma(t)F = w_g \cdot \sigma_g(t) + w_l \cdot \sigma_l,$$ {#eq-volatilidad}
+La volatilidad total se estima como combinación convexa de la volatilidad de rendimiento de los activos locales y globales, con los mismos pesos de @eq-tasa_inversion: 
+$$
+\sigma(t) = w_g\, \sigma_g(t) + w_l\, \sigma_l(t),\qquad w_g=0.30,\quad w_l=0.70.
+$$ {#eq-volatilidad}
 
 Los informes anuales de la CNSF sobre la composición de las inversiones del sector asegurador en México indican que, en promedio, las compañías mantienen:
 
@@ -108,76 +141,87 @@ Los informes anuales de la CNSF sobre la composición de las inversiones del sec
 
 - $70\%$ en instrumentos del mercado nacional.
 
-Dado que no hay datos mensuales oficiales públicos, se asume una asignación constante durante el periodo, basada en el último informe disponible (2023) con $w_g = 0\cdot30$, $w_l = 0\cdot70$.
+la volatilidad
+del rendimiento de cada bono se obtiene con su duración modificada $D$,
+mediante la aproximación de primer orden
+$\Delta P/P\approx -D\,\Delta y$.
 
-La componente local $\sigma_l(t)$ respecta a la Volatilidad de CETES a 28 días que es el activo de referencia para las inversiones conservadoras en México, estimada mediante desviación estándar móvil de 30 días de las tasas diarias de Banxico:
+**Componente local.** Para los CETES a 28 días (bono cupón cero, convención de 360 días: 
+$$
+\sigma_l(t_k)=D_{28}\,\sqrt{\tfrac{52}{12}}\;\mathrm{sd}\big(\Delta y^{\text{CETES}}_{\text{sem}}\big),\qquad D_{28}=\frac{28/360}{1+y\,28/360}\approx0.077,
+$$ {#eq-volatilidad_local} 
+donde la desviación estándar se calcula sobre los cambios semanales de la tasa de subasta en una ventana móvil de tres meses, y $\sqrt{52/12}$ lleva la escala semanal a mensual.
 
-$$\sigma_l(t) = 0.05\% \text{ mensual (constante)}$$
+**Componente global.** Para el bono del Tesoro a 10 años (cupón semestral a la par): 
+$$
+\sigma_g(t_k)=D_{10}\;\mathrm{sd}\big(\Delta \mathrm{GS10}_{\text{mens}}\big),\qquad D_{10}=\frac{1-(1+y/2)^{-20}}{y}\approx8.1,
+$$ {#eq-volatilidad_global} 
+con la desviación estándar de los cambios mensuales en una ventana móvil de tres meses (meses $k-2,k-1,k$).
 
-Mientras que la componente global $\sigma_g(t)$ es dada por la Volatilidad del índice ILS (Artemis.bm), calculada como desviación estándar móvil de $3$ meses de los rendimientos mensuales. Presenta estacionalidad marcada por la temporada de huracanes (junio-noviembre):
 
-|   Mes    | Volatilidad global $\sigma_g(t)$ |
-|:--------:|:--------------------------------:|
-| Ene 2024 |              0.08%               |
-| Feb 2024 |              0.09%               |
-| Mar 2024 |              0.10%               |
-| Abr 2024 |              0.11%               |
-| May 2024 |              0.12%               |
-| Jun 2024 |              0.15%               |
-| Jul 2024 |              0.18%               |
-| Ago 2024 |              0.35%               |
-| Sep 2024 |              0.30%               |
-| Oct 2024 |              0.25%               |
-| Nov 2024 |              0.20%               |
-| Dic 2024 |              0.18%               |
-| Ene 2025 |              0.16%               |
-| Feb 2025 |              0.14%               |
-| Mar 2025 |              0.13%               |
-| Abr 2025 |              0.14%               |
-| May 2025 |              0.16%               |
-| Jun 2025 |              0.20%               |
-| Jul 2025 |              0.25%               |
-| Ago 2025 |              0.22%               |
-| Sep 2025 |              0.28%               |
-| Oct 2025 |              0.24%               |
-|  Nov-25  |              0.20%               |
-| Dic 2025 |              0.18%               |
+::: {#prp-cota-volatilidad}
+## Cota de la volatilidad de la cartera
 
-: Tasas de volatilidad mensual en el mercado global, $\sigma_g(t)$ (Enero 2024- Diciembre 2025).  {#tbl-volatilidad_global}
-
-Los valores están expresados en forma decimal. Por ejemplo, $\sigma (Ene 2024) = 0.059\%=0.00059$ en notación decimal. Por tanto la volatilidad total mensual resultante es:
-
-|   Mes    | $\sigma_g$ | $\sigma_l$ | $\sigma(t)$ |
-|:--------:|:----------:|:----------:|:-----------:|
-| Ene 2024 |    0.08    |    0.05    |    0.059    |
-| Feb 2024 |    0.09    |    0.05    |    0.062    |
-| Mar 2024 |    0.10    |    0.05    |    0.065    |
-| Abr 2024 |    0.11    |    0.05    |    0.068    |
-| May 2024 |    0.12    |    0.05    |    0.071    |
-| Jun 2024 |    0.15    |    0.05    |    0.080    |
-| Jul 2024 |    0.18    |    0.05    |    0.089    |
-| Ago 2024 |    0.35    |    0.05    |    0.140    |
-| Sep 2024 |    0.30    |    0.05    |    0.125    |
-| Oct 2024 |    0.25    |    0.05    |    0.110    |
-| Nov 2024 |    0.20    |    0.05    |    0.095    |
-| Dic 2024 |    0.18    |    0.05    |    0.089    |
-| Ene 2025 |    0.16    |    0.05    |    0.083    |
-| Feb 2025 |    0.14    |    0.05    |    0.077    |
-| Mar 2025 |    0.13    |    0.05    |    0.074    |
-| Abr 2025 |    0.14    |    0.05    |    0.077    |
-| May 2025 |    0.16    |    0.05    |    0.083    |
-| Jun 2025 |    0.20    |    0.05    |    0.095    |
-| Jul 2025 |    0.25    |    0.05    |    0.110    |
-| Ago 2025 |    0.22    |    0.05    |    0.101    |
-| Sep 2025 |    0.28    |    0.05    |    0.119    |
-| Oct 2025 |    0.24    |    0.05    |    0.107    |
-|  Nov-25  |    0.20    |    0.05    |    0.095    |
-| Dic 2025 |    0.18    |    0.05    |    0.089    |
-
-: Tasas de volatilidad mensual en el mercado total, $\sigma$ (Enero 2024- Diciembre 2025).  {#tbl-volatilidad_total}
-
-con promedio anual $\bar \sigma= 0.092\%$ con picos superiores a $0.14\%$ en meses de alta actividad catastrófica.
+Sean $R_g,R_l$ los rendimientos de los activos global y local, con desviaciones $\sigma_g,\sigma_l$ y correlación $\rho\in[-1,1]$, y sea $\sigma_p$ la desviación del rendimiento de la cartera $w_gR_g+w_lR_l$, con $w_g,w_l\ge0$ y $w_g+w_l=1$. Entonces 
+$$
+\sigma_p\le w_g\sigma_g+w_l\sigma_l\le\max(\sigma_g,\sigma_l).
+$$
 :::
+
+::: proof
+$\sigma_p^2=w_g^2\sigma_g^2+w_l^2\sigma_l^2+2\rho\, w_gw_l\sigma_g\sigma_l\le(w_g\sigma_g+w_l\sigma_l)^2$,
+porque $\rho\le1$. La segunda desigualdad se cumple porque una combinación convexa no excede a su mayor término.
+:::
+
+::: {style="text-align:justify"}
+La @eq-volatilidad corresponde al caso $\rho=1$, es decir, es la cota
+superior de $\sigma_p$ y, por tanto, una elección conservadora. La
+@tbl-volatilidad_total presenta las tres volatilidades y verifica la
+cota mes a mes.
+:::
+
+| Mes | $\sigma_g$ | $\sigma_l$ | $\sigma_k$ | $\max(\sigma_g,\sigma_l)$ | Holgura | $\sqrt{12}\,\sigma_k$ (% anual) |
+|:----------|----------:|----------:|----------:|----------:|----------:|----------:|
+| Ene 2024 | 2.153 | 0.0147 | 0.6561 | 2.153 | 1.497 | 2.27 |
+| Feb 2024 | 2.723 | 0.0147 | 0.8273 | 2.723 | 1.896 | 2.87 |
+| Mar 2024 | 0.629 | 0.0147 | 0.1989 | 0.629 | 0.430 | 0.69 |
+| Abr 2024 | 1.316 | 0.0158 | 0.4059 | 1.316 | 0.910 | 1.41 |
+| May 2024 | 1.678 | 0.0159 | 0.5144 | 1.678 | 1.163 | 1.78 |
+| Jun 2024 | 2.116 | 0.0103 | 0.6421 | 2.116 | 1.474 | 2.22 |
+| Jul 2024 | 0.513 | 0.0119 | 0.1622 | 0.513 | 0.351 | 0.56 |
+| Ago 2024 | 1.338 | 0.0146 | 0.4115 | 1.338 | 0.926 | 1.43 |
+| Sep 2024 | 1.368 | 0.0154 | 0.4210 | 1.368 | 0.947 | 1.46 |
+| Oct 2024 | 3.171 | 0.0122 | 0.9599 | 3.171 | 2.211 | 3.33 |
+| Nov 2024 | 2.233 | 0.0075 | 0.6752 | 2.233 | 1.558 | 2.34 |
+| Dic 2024 | 1.427 | 0.0088 | 0.4343 | 1.427 | 0.993 | 1.50 |
+| Ene 2025 | 1.011 | 0.0200 | 0.3172 | 1.011 | 0.693 | 1.10 |
+| Feb 2025 | 1.680 | 0.0252 | 0.5217 | 1.680 | 1.158 | 1.81 |
+| Mar 2025 | 1.933 | 0.0269 | 0.5988 | 1.933 | 1.334 | 2.07 |
+| Abr 2025 | 0.816 | 0.0242 | 0.2618 | 0.816 | 0.554 | 0.91 |
+| May 2025 | 1.244 | 0.0210 | 0.3879 | 1.244 | 0.856 | 1.34 |
+| Jun 2025 | 0.759 | 0.0202 | 0.2417 | 0.759 | 0.517 | 0.84 |
+| Jul 2025 | 0.746 | 0.0204 | 0.2380 | 0.746 | 0.508 | 0.82 |
+| Ago 2025 | 0.573 | 0.0197 | 0.1856 | 0.573 | 0.387 | 0.64 |
+| Sep 2025 | 0.682 | 0.0199 | 0.2184 | 0.682 | 0.463 | 0.76 |
+| Oct 2025 | 0.355 | 0.0215 | 0.1216 | 0.355 | 0.234 | 0.42 |
+| Nov 2025 | 0.692 | 0.0272 | 0.2268 | 0.692 | 0.466 | 0.79 |
+| Dic 2025 | 0.476 | 0.0271 | 0.1617 | 0.476 | 0.314 | 0.56 |
+
+: Volatilidad global $\sigma_g$, local $\sigma_l$ y de la cartera
+$\sigma_k$ (en % mensual), con la verificación de la cota de
+@prp-cota-volatilidad (enero 2024 – diciembre 2025). En enero y febrero
+de 2024, $\sigma_l$ toma el valor de la primera ventana completa
+(enero–marzo). {#tbl-volatilidad_total}
+
+
+La volatilidad mensual promedio es $\bar\sigma=0.408\%$, equivalente a
+$1.41\%$ anual, con un máximo de $0.960\%$ mensual ($3.33\%$ anual) en
+octubre de 2024. La tasa anual empleada en la simulación es
+$\sigma(t)=\sqrt{12}\,\sigma_k$, interpolada linealmente entre meses.
+Para el pronóstico de enero de 2026 se conserva el último valor
+observado, $\sigma_{\text{ene}}=0.162\%$ mensual.
+:::
+
 
 ### Función de Costos de Saltos: Eventos Meteorológicos y Sísmicos. {#sec-funcion_costos_met_sis}
 
@@ -190,8 +234,6 @@ donde $N_{\text{meteo}}(t)$ sigue un proceso de Poisson no homogéneo con intens
 :::
 
 #### Estimación de la Intensidad de Siniestro.
-
-##### Componente Hidrometeorológico
 
 ::: {style="text-align:justify"}
 La intensidad mensual $\lambda_{\text{meteo}}(m)$ para el mes $m\in\{1,\dots,12\}$ está dada por
@@ -254,9 +296,7 @@ for m, c in zip(months, C_t_mill):
     print(f"{m}: ${c:.2f}M")
 print(f"Λ anual esperado: ${C_t_mill.sum():.2f}M")
 ```
-:::
 
-##### Componente Sísmico
 
 ::: {style="text-align:justify"}
 Para sismos se utiliza $\lambda_{\text{sismo}}=0.15$ eventos/año (un evento cada $\approx6.7$ años), derivado del catálogo del Servicio Sismológico Nacional (SSN @ssn_catalogo) para eventos de magnitud $M_w\ge6.0$ con epicentro a menos de $300$ km de la CDMX que generan siniestralidad asegurada. Dado que la ocurrencia de sismos no presenta estacionalidad estadísticamente significativa ($p$-valor $>0.15$ en la prueba de Kolmogorov–Smirnov de uniformidad mensual), se mantiene intensidad constante:
@@ -270,8 +310,6 @@ $$\lambda_{\text{sismo}}(m)=\frac{\lambda_{\text{sismo}}}{12}=0.0125\ \text{even
 Las severidades se modelan con distribuciones lognormales: respetan la positividad sin necesidad de truncar, son la familia habitual para montos de siniestro y capturan la cola derecha de las pérdidas catastróficas, a diferencia de una normal truncada (con la misma media y coeficiente de variación, $\mathbb P(Y>5\ \text{millones})$ es $0.70 \%$ bajo la lognormal y $0.01 \%$ bajo una normal truncada).
 :::
 
-##### Severidad meteorológica
-
 ::: {style="text-align:justify"}
 $$\ln Y_{\text{meteo}}\sim\mathcal N(\mu,\sigma^2)\ \text{condicionada a}\ Y_{\text{meteo}}>u,\qquad u=100{,}000\ \text{USD},$$
 
@@ -282,8 +320,6 @@ $$\mathbb E[Y_{\text{meteo}}]=e^{\mu+\sigma^2/2}\frac{1-\Phi(\alpha-\sigma)}{1-\
 La mediana de la distribución condicionada es de USD $329{,}127$ y $\mathbb P(Y>u)=83.8 \%$ para la lognormal sin condicionar.
 :::
 
-##### Severidad sísmica.
-
 ::: {style="text-align:justify"}
 $$\ln Y_{\text{sismo}}\sim\mathcal N(\mu_s,\sigma_s^2),\qquad \mu_s=\ln(\mathbb E[Y])-\tfrac12\sigma_s^2,\quad\sigma_s=\sqrt{\ln(1+\mathrm{CV}^2)} .$$
 
@@ -292,10 +328,16 @@ Se calibra por ajuste de momentos con media $\mathbb E[Y_{\text{sismo}}]=\text{U
 
 Con estos parámetros, el costo esperado anual de siniestros es
 
-$$\bar\Lambda=\lambda_{\text{meteo}} \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \mathbb E[Y_{\text{sismo}}]=6.0\times515{,}435+0.15\times1{,}750{,}000\approx\text{USD }3.355\ \text{millones},$$
+$$
+\bar\Lambda=\lambda_{\text{meteo}} \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \mathbb E[Y_{\text{sismo}}]=6.0\times515{,}435+0.15\times1{,}750{,}000\approx\text{USD }3.355\ \text{millones},
+$$
 
-(USD $3.093$ millones meteorológicos y $0.263$ millones sísmicos), frente a primas medias de USD $4.06$ millones/año: una razón siniestros/prima esperada de $82.6 \%$, de modo que se cumple la condición de ganancia neta $\bar c>\bar\Lambda$. La desviación estándar anual del proceso compensado $\tilde J$ es de $\approx$ USD $2.09$ millones.
-
+(USD $3.093$ millones meteorológicos y $0.263$ millones sísmicos),
+frente a primas medias de USD $3.98$ millones/año (@tbl-inflacion): una
+razón siniestros/prima esperada de $84.2\%$, de modo que se cumple la
+condición de ganancia neta $\bar c>\bar\Lambda$. La desviación estándar
+anual del proceso compensado $\tilde J$ es de $\approx$ USD $2.09$
+millones.
 
 
 ## .  {#sec-severidad}
@@ -444,14 +486,14 @@ $$
 dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{\text{meteo}}]-\lambda_{\text{sismo}} \ \mathbb E[Y_{\text{sismo}}]}_{\mu(t,X_{t^-})}\Big]dt+\underbrace{\sigma(t)X_{t^-}}_{\sigma(t,X_{t^-})} \ dW_t-d\tilde J_t,
 $$ {#eq-proce_reser_c_l_e}
 
-donde $\tilde J_t=J_t-\int_0^t\big[\lambda_{\text{meteo}}(s) \ \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \ \mathbb E[Y_{\text{sismo}}]\big]ds$ es el proceso de siniestros agregados compensado (@sec-severidad}}), $d\tilde J_t=\int y \ \tilde N_{\text{meteo}}(dt,dy)+\int y \ \tilde N_{\text{sismo}}(dt,dy)$. Como las severidades son independientes del estado, el valor esperado $\mathbb E[Y]$ son constantes y no condicionales a $\mathcal F_t$.
+donde $\tilde J_t=J_t-\int_0^t\big[\lambda_{\text{meteo}}(s) \ \mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}} \ \mathbb E[Y_{\text{sismo}}]\big]ds$ es el proceso de siniestros agregados compensado (@sec-severidad), $d\tilde J_t=\int y \ \tilde N_{\text{meteo}}(dt,dy)+\int y \ \tilde N_{\text{sismo}}(dt,dy)$. Como las severidades son independientes del estado, el valor esperado $\mathbb E[Y]$ son constantes y no condicionales a $\mathcal F_t$.
 
 La compensación separa el costo esperado de los siniestros, 
 $$\Lambda(t)=\lambda_{\text{meteo}}(t)\mathbb E[Y_{\text{meteo}}]+\lambda_{\text{sismo}}\mathbb E[Y_{\text{sismo}}],$$
 
 que se carga en la deriva, de su innovación de media cero, $d\tilde J_t$.
 
-Este modelo incorpora parámetros dependientes del tiempo, primas ajustadas por inflación (Sección 8.1.1), tasas de interés estocásticas (Sección 8.1.2), volatilidad mediante combinación convexa (Sección 8.1.3) y un proceso de saltos compuesto que modela siniestros catastróficos meteorológicos y sísmicos con intensidades estacionales (Sección 8.1.4).
+Este modelo incorpora parámetros dependientes del tiempo, primas ajustadas por inflación (@sec-Primas_ajustadas), tasas de interés estocásticas (@sec-inversion_mensual), volatilidad mediante combinación convexa (@sec-volatilidad_inversiones) y un proceso de saltos compuesto que modela siniestros catastróficos meteorológicos y sísmicos con intensidades estacionales (@sec-funcion_costos_met_sis).
 
 Dada la complejidad de la ecuación diferencial estocástica con saltos resultante, cuya solución analítica no es viable ante la no estacionariedad de los parámetros y la estructura de saltos, se requieren métodos numéricos robustos. Para la simulación, se discretiza con paso diario, $\Delta t=1/365$ años, y se consideran dos esquemas numéricos.
 
@@ -475,7 +517,7 @@ El pseudocódigo siguiente está pensado para ser puente conceptual entre la teo
 |  | $\Delta t$ | Paso de tiempo, $1/365$ años |
 |  | $M_{\text{hist}}$, $M_{\text{fc}}$ | Número de trayectorias Monte Carlo |
 |  | Semillas | $s_{\text{hist}}=2026$, $s_{\text{fc}}=2027$ |
-|  | $c_{\text{mens}}[k], r_{\text{mens}}[k], \sigma_{\text{mens}}[k]$ | Parámetros mensuales, $k=0,\dots,23$ (Secciones 8.1.1–8.1.3) |
+|  | $c_{\text{mens}}[k], r_{\text{mens}}[k], \sigma_{\text{mens}}[k]$ | Parámetros mensuales, $k=0,\dots,23$ (@sec-Primas_ajustadas, @sec-inversion_mensual y @sec-volatilidad_inversiones; @tbl-inflacion, @tbl-tasa_inversion y @tbl-volatilidad_total) |
 |  | $\lambda_{\text{meteo}},\ \phi[\cdot]$ | Intensidad anual meteorológica ($6.0$) y factor estacional normalizado |
 |  | $\lambda_{\text{sismo}}$ | Intensidad anual sísmica ($0.15$) |
 |  | $F_{\text{meteo}}$ | Lognormal$(\mu=12.5,\sigma=1.0)$ condicionada a $Y>100{,}000$ |
@@ -579,7 +621,7 @@ retornar median_hist, IC_hist, median_fc, IC_fc, saltos_hist, saltos_fc
 | Entrada | $U_0$ | Capital inicial (USD) |
 |  | $T$, $\Delta t$ | Horizonte (años) y paso de tiempo ($1/365$ para diario) |
 |  | $M$ | Número de trayectorias Monte Carlo |
-|  | $c(t), r(t), \sigma(t)$ | Funciones temporales: prima ajustada, tasa de inversión y volatilidad (mensuales, anualizadas e interpoladas) |
+|  | $c(t), r(t), \sigma(t)$ | Prima ajustada, tasa neta de inversión y volatilidad de la cartera: mensuales (@tbl-inflacion, @tbl-tasa_inversion, @tbl-volatilidad_total), anualizadas e interpoladas |
 |  | $\lambda_{\text{meteo}}(t)=\lambda_{\text{meteo}} \phi(t)$ | Intensidad estacional meteorológica ($\lambda_{\text{meteo}}=6.0$ eventos/año) |
 |  | $\lambda_{\text{sismo}}$ | Intensidad constante sísmica ($0.15$ eventos/año) |
 |  | $F_{\text{meteo}}, F_{\text{sismo}}$ | Severidades lognormales (como en el Algoritmo 1) |

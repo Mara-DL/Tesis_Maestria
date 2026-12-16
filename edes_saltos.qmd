@@ -158,7 +158,7 @@ $$+ \int_0^t \int_Z |\Delta R_s(z)|^2 \, N(ds, dz).$$ Aplicando valor esperado y
 + 2 \int_0^t \int_Z Y_s \, \Delta R_s(s,z) \tilde{N}(ds, dz)\right]
 \end{aligned}$$ $$\mathbb{E}\left[\int_0^t \int_Z |\Delta R_s(z)|^2 \, N(ds, dz)\right]$$ Dado que los valores esperados de las integrales respecto a $dW_s$ y $\widetilde{N}$ son martingalas, $$\mathbb{E}\left[ \int_0^t Y_s \, \Delta \sigma_s \, dW_s \right] = 0,$$ $$\mathbb{E} \left[  \int_0^t \int_Z Y_s \, \Delta R_s(z) \, \tilde{N}(ds, dz)\right]  = 0,$$ y puesto que $\mathbb{E}[N(ds,dz)] = \pi(dz)ds,$ se reduce a $$\mathbb{E}[|Y_t|^2] = \mathbb{E}\left[\int_0^t \left(2Y_s \, \Delta b(s) \, + |\Delta \sigma(s)|^2 + \int_Z |\Delta R_s(s,z)|^2 \, \pi ( dz)\right) ds\right].$$ Nótese que para el primer término, al aplicar la desigualdad de Cauchy-Schwarz $2Y_s\Delta b(s)\leq 2|Y_s||\Delta b(s)|,$ y por las hipótesis de Lipschitz
 
-$$|\Delta b(s) |\leq \widetilde{c}(s)|X_s|, \ \ |\Delta \sigma(s)|^2 + \int_z |\Delta R(s.z)|^2 \pi(dz) \leq \widetilde{c}(s)|X_s|^2.$$ Además usando la desigualdad $2ab \leq a^2 + b^2$, se tiene que $$2Y_s\Delta b(s) \leq 2|Y_s |\widetilde{c}(s)|X_s| \leq \widetilde{c}(s)(|Y_s|^2 + |X_s|^2),$$ aplicando valor esperado y tomando el supremo $$\mathbb{E}[|{Y_t}|^2] \leq \int_0^t \widetilde{c}(s) \left( \mathbb{E}[|{Y_s}|^2] + \mathbb{E}[|{X_s}|^2] \right) ds.$$ $$\mathbb{E}\!\left[ \sup_{0 \leq r \leq t} |{Y_r}|^2 \right] \leq \int_0^t \widetilde{c}(s) \left( \mathbb{E}\!\left[ \sup_{0 \leq r \leq s} |{Y_r}|^2 \right] + \!\left[ \sup_{0 \leq r \leq s} |{X_r}|^2 \right] \right) ds.$$
+$$|\Delta b(s) |\leq \widetilde{c}(s)|X_s|, \ \ |\Delta \sigma(s)|^2 + \int_z |\Delta R(s.z)|^2 \pi(dz) \leq \widetilde{c}(s)|X_s|^2.$$ Además usando la desigualdad $2ab \leq a^2 + b^2$, se tiene que $$2Y_s\Delta b(s) \leq 2|Y_s |\widetilde{c}(s)|X_s| \leq \widetilde{c}(s)(|Y_s|^2 + |X_s|^2),$$ aplicando valor esperado y tomando el supremo $$\mathbb{E}[|{Y_t}|^2] \leq \int_0^t \widetilde{c}(s) \left( \mathbb{E}[|{Y_s}|^2] + \mathbb{E}[|{X_s}|^2] \right) ds.$$ $$\mathbb{E}\!\left[ \sup_{0 \leq r \leq t} |{Y_r}|^2 \right] \leq \int_0^t \widetilde{c}(s) \left( \mathbb{E}\!\left[ \sup_{0 \leq r \leq s} |{Y_r}|^2 \right] + \!\left[ \sup_{0 \leq r \leq s} |{X_r}|^2 \right] \right) ds.$$ {#eq-3pdf}
 
 Como se ha eliminado la parte estocástica al tomar el valor esperado anteriormente, se procederá a obtener un acotamiento determinista.
 
@@ -166,7 +166,7 @@ Sea
 
 $$u(t) := \mathbb{E}\!\left[ \sup_{0 \leq r \leq t} |{Y_r}|^2 \right], \qquad v(t) := \mathbb{E}\!\left[ \sup_{0 \leq r \leq t} |{X_r}|^2 \right],$$
 
-entonces podemos reescribir @eq-3 como
+entonces podemos reescribir @eq-3pdf como
 
 $$u(t) \leq \int_0^t \widetilde{c}(s) \bigl( u(s) + v(s) \bigr) ds,$$
 
@@ -392,9 +392,9 @@ En el contexto actuarial, esta estructura matemática permite integrar de manera
 
 - $c(t) > 0$ es la tasa de prima neta tiempo-dependiente, ajustada por inflación y estacionalidad en la demanda (@sec-Primas_ajustadas);
 
-- $r(t)$ representa la tasa de interés instantánea de la cartera de inversiones, modelada como un proceso determinista que refleja la estructura de tasas de Banxico, los rendimientos de CETES y globales (ILS) (@sec-inversion_mensual) ;
+- $r(t)$ representa la tasa de interés instantánea de la cartera de inversiones, modelada como un proceso determinista que refleja la estructura de tasas de Banxico, los rendimientos de CETES y globales (bono del Tesoro de EE.UU.) (@sec-inversion_mensual) ;
 
-- $\sigma(t) > 0$ es la volatilidad tiempo-dependiente de las inversiones, estimada mediante una combinación convexa de la volatilidad de activos locales (CETES) y globales (ILS), ponderada por la composición de la cartera según reportes de la CNSF (@sec-volatilidad_inversiones);
+- $\sigma(t) > 0$ es la volatilidad tiempo-dependiente de las inversiones, estimada mediante una combinación convexa de la volatilidad de activos locales (CETES) y globales (bono del Tesoro de EE.UU.), ponderada por la composición de la cartera según reportes de la CNSF (@sec-volatilidad_inversiones);
 
 - $W(t)$ es un movimiento browniano estándar que modela el riesgo de mercado continuo;
 

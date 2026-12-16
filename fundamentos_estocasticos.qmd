@@ -24,20 +24,139 @@ ii) Continuidad por la derecha: Para todo $t \geq 0$ $$\mathcal{F}_t = \bigcap_{
 (Filtración natural). Sea $W = \{W_t\}_{t \geq 0}$ un movimiento browniano. La \emph{filtración natural} es $\mathcal{F}_t^W = \sigma(W_s : s \leq t)$. La filtración \emph{usual} asociada es $$\mathcal{F}_t = \bigcap_{s > t} \sigma(\mathcal{F}_s^W \cup \mathcal{N}),$$ donde $\mathcal{N}$ es la colección de todos los conjuntos $\mathbb{P}$-nulos.
 :::
 
-::: {#def-tiempo_paro}
-(Tiempo de paro). Una variable aleatoria $\tau : \Omega \to [0,\infty]$ es un \emph{tiempo de paro} respecto a $\{\ \mathcal{F} \}$ si $\{\tau \leq t\} \in \mathcal{F}_t$ para todo $t \geq 0$.
+::: {#def-filtracion_generada_por_el_movimiento_browniana}
+(Filtración generada por el movimiento
+browniano y la medida de Poisson). Sea $W$ un movimiento browniano y sea
+$N(dt,dz)$ una medida aleatoria de Poisson sobre
+$(0,\infty)\times Z$.
+
+La filtración natural conjunta se define mediante
+$$
+\mathcal F_t^0
+=
+\sigma\left(
+W_s,\,
+N((0,s]\times A):
+0\leq s\leq t,\,
+A\in\mathcal B(Z)
+\right).
+$$
+La filtración aumentada usualmente asociada se obtiene
+completando y regularizando por la derecha
+la familia $(\mathcal F_t^0)_{t\geq0}$.
 :::
 
-::: {#def-Tiempos_paro_controlados}
-(Tiempos de paro controlados). Un tiempo de paro $\{\tau < t\} \in \mathcal{F}_t$ para todo $t$. La continuidad por la derecha se deduce que $$\{\tau < t\} = \bigcup_{q \in \mathbb{Q}, q < t} \{\tau \leq q\} \in \mathcal{F}_t,$$
+::: {#def-tiempo_paro}
+(Tiempo de paro). Sea $(\Omega,\mathcal F,\mathbb P,\mathbb F)$ un espacio
+de probabilidad filtrado.
+
+Una variable aleatoria
+$$
+    \tau:\Omega\longrightarrow[0,\infty]
+$$
+se denomina tiempo de paro respecto de la filtración
+$\mathbb F=(\mathcal F_t)_{t\geq0}$ si
+$$
+    \{\omega\in\Omega:\tau(\omega)\leq t\}
+    \in\mathcal F_t,
+    \qquad t\geq0.
+$$
 :::
+
+::: {#prop-Medibilidad_del_evento}
+(Medibilidad del evento $\{\tau<t\}$). 
+Sea $\tau$ un tiempo de paro respecto de una filtración
+creciente $\mathbb F=(\mathcal F_t)_{t\geq0}$.
+Entonces
+$$
+    \{\tau<t\}\in\mathcal F_t,
+    \qquad t>0.
+$$
+:::
+
+:::: {.content-visible when-format="html"}
+::: proof
+Por la densidad de los números racionales en
+$\mathbb R$, se tiene
+$$
+    \{\tau<t\}
+    =
+    \bigcup_{\substack{q\in\mathbb Q\\0\leq q<t}}
+    \{\tau\leq q\}.
+$$
+
+Como $\tau$ es un tiempo de paro,
+$$
+    \{\tau\leq q\}\in\mathcal F_q.
+$$
+
+Además, dado que $q<t$ y la filtración es creciente,
+$$
+    \mathcal F_q\subseteq\mathcal F_t.
+$$
+
+Por consiguiente,
+$$
+    \{\tau\leq q\}\in\mathcal F_t
+$$
+para todo racional $q<t$. La unión es numerable,
+por lo que
+$$
+    \{\tau<t\}\in\mathcal F_t.
+$$
+:::
+::::
+
+:::: {.content-visible when-format="html"}
+::: proof
+Por la densidad de los números racionales en
+$\mathbb R$, se tiene
+$$
+    \{\tau<t\}
+    =
+    \bigcup_{\substack{q\in\mathbb Q\\0\leq q<t}}
+    \{\tau\leq q\}.
+$$
+
+Como $\tau$ es un tiempo de paro,
+$$
+    \{\tau\leq q\}\in\mathcal F_q.
+$$
+
+Además, dado que $q<t$ y la filtración es creciente,
+$$
+    \mathcal F_q\subseteq\mathcal F_t.
+$$
+
+Por consiguiente,
+$$
+    \{\tau\leq q\}\in\mathcal F_t
+$$
+para todo racional $q<t$. La unión es numerable,
+por lo que
+$$
+    \{\tau<t\}\in\mathcal F_t.
+$$
+:::
+::::
 
 ## Resultados de Teoría de la Medida y Análisis Funcional
 
 ::: {#lem-Fatou}
-*(Fatou).* Sea $\{f_n\}_{n \in \mathbb{N}}$ una sucesión de funciones medibles no negativas. Entonces:
+*(Fatou).* Sea $(X,\mathcal A,\mu)$ un espacio de medida y sea
+$(f_n)_{n\geq1}$ una sucesión de funciones medibles
+tales que
+$$
+    f_n:X\longrightarrow[0,\infty].
+$$
 
-$$\liminf_{n \to \infty} \int_X f_n \, d\mu \geq \int_X \liminf_{n \to \infty} f_n \, d\mu.$$
+Entonces
+$$
+    \int_X\liminf_{n\to\infty}f_n\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_Xf_n\,d\mu.
+$$
 :::
 
 :::: {.content-visible when-format="html"}
@@ -53,9 +172,27 @@ Ver demostración completa @applebaum2009levy Corolario 1.1.2.
 ::::
 
 ::: {#thm-con_monotona}
-*(Convergencia Monotona).* Sea $\{f_n\}_{n \in \mathbb{N}}$ una sucesión de funciones medibles no negativas tales que $0 \leq f_1 \leq f_2 \leq \cdots$ y $f_n \to f$ puntualmente. Entonces:
+*(Convergencia Monotona).* Sea $(X,\mathcal A,\mu)$ un espacio de medida y sea
+$(f_n)_{n\geq1}$ una sucesión de funciones medibles
+con valores en $[0,\infty]$.
 
-$$\lim_{n \to \infty} \int_X f_n \, d\mu = \int_X f \, d\mu.$$
+Supóngase que
+$$
+    0\leq f_n(x)\leq f_{n+1}(x)
+$$
+para todo $n\geq1$ y para $x\in X$ , y que
+$$
+    f_n(x)\longrightarrow f(x)
+$$
+casi en todas partes.
+
+Entonces
+$$
+    \lim_{n\to\infty}
+    \int_Xf_n\,d\mu
+    =
+    \int_Xf\,d\mu.
+$$
 :::
 
 :::: {.content-visible when-format="html"}
@@ -71,64 +208,229 @@ Ver demostración completa @applebaum2009levy Teorema 1.1.1
 ::::
 
 ::: {#thm-con_dom}
-(Convergencia Dominada). Sea $(X, \mathcal{A}, \mu)$ un espacio de medida y $\{f_n\}_{n\in\mathbb{N}}$ una sucesión de funciones $\mu$-medibles $f_n : X \to \mathbb{R}$. Supongamos que:
+(Convergencia Dominada). Sea $(X,\mathcal A,\mu)$ un espacio de medida y sea
+$(f_n)_{n\geq1}$ una sucesión de funciones medibles
+con valores reales o complejos.
 
-I.  $f_n(x) \to f(x)$ $\mu -\text{casi en todas partes,}$
+Supóngase que
+$$
+    f_n(x)\longrightarrow f(x)
+$$
+para $\mu$-casi todo $x\in X$, y que existe
+$g\in L^1(\mu)$ tal que
+$$
+    |f_n(x)|\leq g(x)
+$$
+para todo $n\geq1$ y para $\mu$-casi todo $x\in X$.
 
-II. existe una función $g \in L^1(X, \mathcal{A}, \mu)$ tal que $|f_n(x)| \leq g(x)$ para $\mu$-casi todo $x \in X$ y todo $n \in \mathbb{N}.$
-
-Entonces $f \in L^1(\mu)$ y
-
-$$\lim_{n \to \infty} \int_X f_n \, d\mu = \int_X f \, d\mu.$$
+Entonces $f\in L^1(\mu)$ y
+$$
+    \lim_{n\to\infty}
+    \int_X f_n\,d\mu
+    =
+    \int_X f\,d\mu.
+$$
 :::
 
 :::: {.content-visible when-format="html"}
-::: proof
-Ver demostración completa Teorema 1.34 [@rudin1987real] La idea central consiste en aplicar el Lema de Fatou a la sucesión $2g - |f_n - f| \geq 0$. $\quad \square$
+::: {.proof style="text-align:justify"}
+Como $f_n\to f$ casi en todas partes y
+$|f_n|\leq g$, se obtiene, pasando al límite,
+$$
+    |f|\leq g
+    \quad\mu\text{-casi en todas partes}.
+$$
+
+Por tanto,
+$$
+    \int_X|f|\,d\mu
+    \leq
+    \int_Xg\,d\mu<\infty,
+$$
+de donde $f\in L^1(\mu)$.
+
+Además, las funciones $g+f_n$ y $g-f_n$ son
+no negativas en el caso real. Por el lema de Fatou,
+$$
+    \int_X(g+f)\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_X(g+f_n)\,d\mu.
+$$
+
+Como $g$ es integrable,
+$$
+    \int_Xg\,d\mu+\int_Xf\,d\mu
+    \leq
+    \int_Xg\,d\mu+
+    \liminf_{n\to\infty}\int_Xf_n\,d\mu.
+$$
+
+Así,
+$$
+    \int_Xf\,d\mu
+    \leq
+    \liminf_{n\to\infty}\int_Xf_n\,d\mu.
+$$
+
+Aplicando nuevamente Fatou a $g-f_n$,
+$$
+    \int_X(g-f)\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_X(g-f_n)\,d\mu.
+$$
+
+De manera equivalente,
+$$
+    \limsup_{n\to\infty}
+    \int_Xf_n\,d\mu
+    \leq
+    \int_Xf\,d\mu.
+$$
+
+Combinando ambas desigualdades,
+$$
+    \limsup_{n\to\infty}
+    \int_Xf_n\,d\mu
+    \leq
+    \int_Xf\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_Xf_n\,d\mu.
+$$
+
+Por consiguiente,
+$$
+    \lim_{n\to\infty}
+    \int_Xf_n\,d\mu
+    =
+    \int_Xf\,d\mu.
+$$
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
-::: proof
-Ver demostración completa Teorema 1.34 [@rudin1987real] La idea central consiste en aplicar el Lema de Fatou a la sucesión $2g - |f_n - f| \geq 0$.
+::: {.proof style="text-align:justify"}
+Como $f_n\to f$ casi en todas partes y
+$|f_n|\leq g$, se obtiene, pasando al límite,
+$$
+    |f|\leq g
+    \quad\mu\text{-casi en todas partes}.
+$$
+
+Por tanto,
+$$
+    \int_X|f|\,d\mu
+    \leq
+    \int_Xg\,d\mu<\infty,
+$$
+de donde $f\in L^1(\mu)$.
+
+Además, las funciones $g+f_n$ y $g-f_n$ son
+no negativas en el caso real. Por el lema de Fatou,
+$$
+    \int_X(g+f)\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_X(g+f_n)\,d\mu.
+$$
+
+Como $g$ es integrable,
+$$
+    \int_Xg\,d\mu+\int_Xf\,d\mu
+    \leq
+    \int_Xg\,d\mu+
+    \liminf_{n\to\infty}\int_Xf_n\,d\mu.
+$$
+
+Así,
+$$
+    \int_Xf\,d\mu
+    \leq
+    \liminf_{n\to\infty}\int_Xf_n\,d\mu.
+$$
+
+Aplicando nuevamente Fatou a $g-f_n$,
+$$
+    \int_X(g-f)\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_X(g-f_n)\,d\mu.
+$$
+
+De manera equivalente,
+$$
+    \limsup_{n\to\infty}
+    \int_Xf_n\,d\mu
+    \leq
+    \int_Xf\,d\mu.
+$$
+
+Combinando ambas desigualdades,
+$$
+    \limsup_{n\to\infty}
+    \int_Xf_n\,d\mu
+    \leq
+    \int_Xf\,d\mu
+    \leq
+    \liminf_{n\to\infty}
+    \int_Xf_n\,d\mu.
+$$
+
+Por consiguiente,
+$$
+    \lim_{n\to\infty}
+    \int_Xf_n\,d\mu
+    =
+    \int_Xf\,d\mu.
+$$
 :::
 ::::
 
 ::: {#thm-aprox_fun_simp}
-Sea $(X, \mathcal{A}, \mu)$ un espacio de medida $\sigma$-finito. Entonces, el conjunto de funciones simples integrables es denso en $L^2(X, \mathcal{A}, \mu)$. Es decir, para toda $f \in L^2(\mu)$ existe una sucesión de funciones simples $\{\phi_n\}$ tal que $\|\phi_n - f\|_{L^2(\mu)} \to 0.$
+Sea $(X,\mathcal A,\mu)$ un espacio de medida. Las funciones simples
+medibles con soporte de medida finita son densas en $L^2(X,\mathcal A,\mu)$.
 :::
 
 :::: {.content-visible when-format="html"}
 ::: {.proof style="text-align:justify"}
-Sea $f \in L^2(\mu)$. Como $f$ es medible, existen funciones simples $\psi_n$ tales que $\psi_n \to f$ puntualmente y $|\psi_n| \leq |f|$ para todo $n$ (ver [@folland1999real], Prop. 2.20). Entonces,
-
-$$|\psi_n - f|^2 \leq 4|f|^2 \in L^1(\mu).$$
-
-Por el @thm-con_dom,
-
-$$\int_X |\psi_n - f|^2 \, d\mu \to 0.$$
-
-Luego, $\|\psi_n - f\|_{L^2(\mu)} \to 0$. Además, al truncar $\psi_n$ en conjuntos de medida finita (posible por ser $\mu$ $\sigma$-finita), podemos asumir que cada $\psi_n$ es integrable.$\quad \square$
+Para $g\ge0$ medible sea $g_n=\min\{n,\,2^{-n}\lfloor2^ng\rfloor\}$,
+simple y creciente a $g$. Dada $f\in L^2(\mu)$ real, sea
+$\psi_n=(f^+)_n-(f^-)_n$. Entonces $\psi_n$ es simple,
+$\psi_n\to f$ puntualmente y $|\psi_n|\le f^++f^-=|f|$. Así
+$|\psi_n-f|^2\le4|f|^2\in L^1(\mu)$ y, por el Teorema~\ref{thm:DCT},
+$\|\psi_n-f\|_{L^2}\to0$. Por último, si $c\neq0$ es un valor de
+$\psi_n$ sobre $A$, entonces
+$c^2\mu(A)\le\int\psi_n^2\,d\mu\le\int f^2\,d\mu<\infty$, de modo que
+cada $\psi_n$ tiene soporte de medida finita.
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
 ::: {.proof style="text-align:justify"}
-Sea $f \in L^2(\mu)$. Como $f$ es medible, existen funciones simples $\psi_n$ tales que $\psi_n \to f$ puntualmente y $|\psi_n| \leq |f|$ para todo $n$ (ver [@folland1999real], Prop. 2.20). Entonces,
-
-$$|\psi_n - f|^2 \leq 4|f|^2 \in L^1(\mu).$$
-
-Por el @thm-con_dom,
-
-$$\int_X |\psi_n - f|^2 \, d\mu \to 0.$$
-
-Luego, $\|\psi_n - f\|_{L^2(\mu)} \to 0$. Además, al truncar $\psi_n$ en conjuntos de medida finita (posible por ser $\mu$ $\sigma$-finita), podemos asumir que cada $\psi_n$ es integrable.
+Para $g\ge0$ medible sea $g_n=\min\{n,\,2^{-n}\lfloor2^ng\rfloor\}$,
+simple y creciente a $g$. Dada $f\in L^2(\mu)$ real, sea
+$\psi_n=(f^+)_n-(f^-)_n$. Entonces $\psi_n$ es simple,
+$\psi_n\to f$ puntualmente y $|\psi_n|\le f^++f^-=|f|$. Así
+$|\psi_n-f|^2\le4|f|^2\in L^1(\mu)$ y, por el Teorema~\ref{thm:DCT},
+$\|\psi_n-f\|_{L^2}\to0$. Por último, si $c\neq0$ es un valor de
+$\psi_n$ sobre $A$, entonces
+$c^2\mu(A)\le\int\psi_n^2\,d\mu\le\int f^2\,d\mu<\infty$, de modo que
+cada $\psi_n$ tiene soporte de medida finita.
 :::
 ::::
 
 ::: {style="text-align:justify"}
-En el contexto estocástico, aplicamos este resultado al espacio de medida $$(\Omega \times [0,T] \times Z, \; \mathcal{P} \otimes \mathcal{B}(Z), \; \mathbb{P} \otimes ds \otimes \nu),$$ que es $\sigma$-finito si $\nu$ lo es. Esto garantiza que cualquier proceso predecible cuadrado integrable puede aproximarse en $L^2$ por procesos simples.
+::: {#rem-Continuidad_de_la_norma}
+(Continuidad de la norma). En todo espacio normado, $\bigl|\|x_n\|-\|x\|\bigr|\le\|x_n-x\|$; en
+particular $x_n\to x$ implica $\|x_n\|\to\|x\|$.
+:::
 
+::: {#thm-espac_integra_prede}
+(Espacio de integrandos predecibles). 
+
+:::
 
 ::: {#thm-cont_norm_esp_Hil}
 Sea $H$ un espacio de Hilbert y $\{x_n\} \subset H$ una sucesión tal que $x_n \to x$ en norma. Entonces $\|x_n\| \to \|x\|$
@@ -172,13 +474,19 @@ En esta sección se introducen conceptos básicos de inferencia estadística nec
 
 ::: {style="text-align:justify"}
 ::: {#def-M_estimador}
-(M-estimador). Sea $(\Omega, \mathcal{F}, \mathbb{P})$ un espacio de probabilidad y sea $X_1, X_2, \cdots, X_n$ una muestra aleatoria independiente e idénticamente distribuida (i.i.d.) con función de distribución $\mathcal{F}_0$ perteneciente a una familia paramétrica $\{\mathcal{F}:\theta \in Theta \subseteq \mathbb{R}\}$. Sea $\rho: \mathbb{R}^d \times \mathbb{R}^n \rightarrow \mathbb{R}$ una función de pérdida (o función de contraste) tal que: 1. $\rho$ es medible con respecto a la $\sigma$-álgebra producto, 2. $\rho$ es convexa en el parámetro $\theta$ (para garantizar existencia y unicidad del mínimo), 3. $\mathbb{E}[|\rho(\theta, X)|] \infty$ para todo $\theta \in \Theta$.
-
-Un M-estimador (estimador de máxima similitud o estimador de mínimo contraste) $\hat{\theta}_n$ para el parámetro $\theta$ se define como:
-$$\hat{\theta}_n := \arg\min_{\theta \in \Theta} \frac{1}{n} \sum_{i=1}^{n} \rho(\theta, X_i).$$
-Alternativamente, cuando la función $\rho$ es diferenciable, el M-estimador puede definirse como la solución de la ecuación de estimación:
-$$ \sum_{i=1}^{n} \psi(\hat{\theta}_n, X_i) = 0,$$
-donde $\psi(\theta, x) = \nabla_\theta \rho(\theta, x)$ es la función de influencia o función score.
+(M-estimador). Sea $X_1,\dots,X_n$ una muestra i.i.d. con valores en $\mathcal X$ y sea
+$\Theta\subseteq\mathbb R^p$. Sea
+$\rho:\Theta\times\mathcal X\to\mathbb R$ medible (función de pérdida
+o de contraste). Un \emph{M-estimador} es cualquier
+$$
+  \widehat\theta_n\in\operatorname*{arg\,min}_{\theta\in\Theta}
+  Q_n(\theta),\qquad
+  Q_n(\theta)=\frac1n\sum_{i=1}^n\rho(\theta,X_i).
+$$
+Si $\rho(\cdot,x)$ es diferenciable y $\widehat\theta_n$ es interior,
+satisface la ecuación de estimación
+$\sum_{i=1}^n\psi(\widehat\theta_n,X_i)=0$ con
+$\psi=\nabla_\theta\rho$.
 :::
 :::
 
@@ -190,20 +498,16 @@ donde $\psi(\theta, x) = \nabla_\theta \rho(\theta, x)$ es la función de influe
 
 ::: {style="text-align:justify"}
 ::: {#def-regresion_cualitica}
-Sea $(\Omega, \mathcal{F}, \mathbb{P})$ un espacio de probabilidad y sea $\{(Y_i, \mathbf{X}_i)\}_{i=1}^n$ una muestra aleatoria i.i.d., donde $Y_i \in \mathbb{R}$ es la variable respuesta y $\mathbf{X}_i \in \mathbb{R}^p$ es un vector de covariables. Para un cuantil $\tau \in (0, 1)$, la función de pérdida cuantílica (también llamada función de pérdida asimétrica de Huber o función de pérdida "check") se define como:
-$$\rho_\tau(u) := u \cdot (\tau - \mathbf{1}_{\{u < 0\}}) = 
-    \begin{cases}
-        \tau |u|, & \text{si } u \geq 0, \\
-        (1 - \tau) |u|, & \text{si } u < 0.
-    \end{cases}$$
-Equivalentemente
-$$\rho_\tau(u) = |u| \cdot \bigl( \tau \cdot \mathbf{1}_{\{u \geq 0\}} + (1 - \tau) \cdot \mathbf{1}_{\{u < 0\}} \bigr).$$
-
-El estimador de regresión cuantílica $\hat{{\beta}}_n(\tau)$ para el $\tau$-ésimo cuantil condicional de $Y_i$ dado $\mathbf{X}_i$ se define como:
-$$\hat{{\beta}}_n(\tau) := \arg\min_{{\beta} \in \mathbb{R}^p} \sum_{i=1}^{n} \rho_\tau\bigl(Y_i - \mathbf{X}_i^\top {\beta}\bigr).$$
-
-El cuantil condicional estimado de $Y_i$ dado $\mathbf{X}_i = \mathbf{x}$ viene dado por:
-$$\hat{Q}_{Y\mid\mathbf{X}}(\tau \mid \mathbf{x}) = \mathbf{x}^\top \hat{{\beta}}_n(\tau).$$
+Sea $\tau\in(0,1)$. La \emph{función de pérdida cuantílica} (o función
+\emph{check} de Koenker y Bassett) es
+$\rho_\tau(u)=u\bigl(\tau-\mathbf 1_{\{u<0\}}\bigr)$, es decir,
+$\rho_\tau(u)=\tau u$ si $u\ge0$ y $\rho_\tau(u)=(\tau-1)u$ si $u<0$.
+Dada una muestra $(Y_i,\mathbf X_i)_{i=1}^n$, un estimador de regresión
+cuantílica es cualquier
+$\widehat\beta_n(\tau)\in\operatorname*{arg\,min}_{\beta\in\mathbb R^p}
+\sum_{i=1}^n\rho_\tau(Y_i-\mathbf X_i^\top\beta)$.
+La función objetivo es convexa y lineal a trozos, de modo que el
+minimizador existe pero no es necesariamente único.
 :::
 :::
 
@@ -211,7 +515,8 @@ $$\hat{Q}_{Y\mid\mathbf{X}}(\tau \mid \mathbf{x}) = \mathbf{x}^\top \hat{{\beta}
 
 ::: {style="text-align:justify"}
 ::: {#def-Proceso_Wiener}
-Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \geq 0}, \mathbb{P})$ un espacio de probabilidad filtrado. Un proceso de Wiener es un proceso estocástico $W = \{W(t)\}_{t \geq 0}$ que satisface las siguientes propiedades:
+Un proceso $W=(W_t)_{t\ge0}$ adaptado a $\mathbb F$ es un
+movimiento browniano estándar respecto de $\mathbb F$ si:
 
 1.  Condición inicial:\
     $$ W(0) = 0 \quad \text{casi seguramente}.$$
@@ -228,7 +533,6 @@ Sea $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t \geq 0}, \mathbb{P})$ un espacio
 
 5.  Adaptación:\
     El proceso $W$ es adaptado a la filtración $\{\mathcal{F}_t\}_{t \geq 0}$, es decir, $W(t)$ es $\mathcal{F}_t$-medible para todo $t \geq 0$.
-6. El proceso tiene variación cuadrática  $\langle W \rangle = t$, casi seguramente.
 :::
 :::
 
@@ -244,52 +548,117 @@ $$t \mapsto X_t(\omega)$$ satisface las siguientes dos propiedades:
 :::
 
 ::: {#def-Unicidad_trayectorias}
-Se dice que una EDE tiene solución única por trayectorias si para cualquier par de soluciones $\{x_t^i\}_{t\geq0}, i = 1,2,$ satisface la @eq-1 sobre el mismo espacio de probabilidad con el mismo movimiento browniano $\{W_t\}_{t\geq0}$ y una medida de Poisson $\widetilde{N}_t(dt,dz)$, $P(sup_{t\geq0} |x_t^1 - x_t^2|=0) =1$
+Sean $(\Omega,\mathcal F,\mathbb F,\mathbb P)$ con condiciones usuales,
+$W$ un $\mathbb F$-movimiento browniano, $N$ una $\mathbb F$-medida de
+Poisson compensada $\tilde N$, $x_0\in L^2(\mathcal F_0)$ y
+coeficientes $b,\sigma,R$. Un proceso càdlàg adaptado $x$ es una
+solución de
+$$
+  x_t=x_0+\int_0^tb(s,x_s)\,ds+\int_0^t\sigma(s,x_s)\,dW_s
+  +\int_0^t\!\!\int_ZR(s,x_{s-},z)\,\tilde N(ds,dz),\qquad t\ge0,
+$$
+si las integrales están bien definidas y la igualdad se cumple c.s.
+para todo $t$. Se dice que hay unicidad por trayectorias si
+para cualesquiera dos soluciones $x^1,x^2$ definidas sobre el mismo
+espacio filtrado, con el mismo $x_0$, el mismo $W$ y el mismo $N$,
+$$
+  \mathbb P\bigl(x^1_t=x^2_t\ \text{para todo }t\in[0,T]\bigr)=1
+  \qquad\text{para todo }T<\infty .
+$$
 :::
 
-::: {#thm-Modificacion_cadlag}
-Toda martingala local en un espacio filtrado que satisface las hipótesis usuales admite una versión cádlág.
 :::
 
-:::
-
-:::: {.content-visible when-format="html"}
-::: proof
-Ver demostración en @tudor2022procesos Teorema 2.5.17
-:::
-::::
-
-:::: {.content-visible when-format="pdf"}
-::: proof
-Ver demostración en @tudor2022procesos Teorema 2.5.17
-:::
-::::
 
 ## Desigualdades y Lemmas Clásicos
 
 ::: {#thm-des_Cauchy_Sch}
-Sean $X, Y \in L^2(\Omega, \mathcal{F}, \mathbb{P})$. Entonces $$\bigl| \mathbb{E}[XY] \bigr|^2 \leq \mathbb{E}[X^2] \, \mathbb{E}[Y^2].$$ Además, la igualdad se da si y solo si existen $a, b \in \mathbb{R}$, no ambos nulos, tales que $$\mathbb{P}(aX = bY) = 1.$$
+Sean $X,Y\in L^2(\Omega,\mathcal F,\mathbb P)$. Entonces
+$|\mathbb E[XY]|^2\le\mathbb E[X^2]\,\mathbb E[Y^2]$, y la igualdad
+se cumple si y solo si existen $a,b\in\mathbb R$ no ambos nulos con
+$\mathbb P(aX=bY)=1$.
 :::
 
 :::: {.content-visible when-format="html"}
 ::: {.proof style="text-align:justify"}
-Observemos que si $\mathbb{E}[Y^2] = 0$, entonces $Y = 0$ casi seguramente (c.s.), y ambas partes de la desigualdad son cero. Lo mismo ocurre si $\mathbb{E}[X^2] = 0$. Por lo tanto, nos resta probar que $$\mathbb{E}[X^2] > 0 \quad \text{y} \quad \mathbb{E}[Y^2] > 0$$ Para cualquier $\lambda \in \mathbb{R}$, consideremos la variable aleatoria $X - \lambda Y$. Como $(X - \lambda Y)^2 \geq 0$ c.s., se tiene $$\mathbb{E}[(X - \lambda Y)^2] \geq 0$$ Expandiendo la expresión: $$\mathbb{E}[(X - \lambda Y)^2] = \mathbb{E}[X^2] - 2\lambda \mathbb{E}[XY] + \lambda^2 \mathbb{E}[Y^2].$$ Definimos la función cuadrática $$f(\lambda) := \mathbb{E}[Y^2]\,\lambda^2 - 2\mathbb{E}[XY]\,\lambda + \mathbb{E}[X^2].$$ Entonces $f(\lambda) \geq 0$ para todo $\lambda \in \mathbb{R}$. Dado que $\mathbb{E}[Y^2] > 0$, el coeficiente principal es positivo. Un polinomio cuadrático $a\lambda^2 + b\lambda + c$ con $a > 0$ es no negativo en todo $\mathbb{R}$ si y solo si su discriminante es no positivo: $$\Delta = b^2 - 4ac \leq 0.$$ Aplicando esto con $a = \mathbb{E}[Y^2]$, $b = -2\mathbb{E}[XY]$, $c = \mathbb{E}[X^2]$, obtenemos: $$(-2\mathbb{E}[XY])^2 - 4\,\mathbb{E}[Y^2]\,\mathbb{E}[X^2] \leq 0
-\quad \Longrightarrow \quad
-4\,\mathbb{E}[XY]^2 \leq 4\,\mathbb{E}[X^2]\,\mathbb{E}[Y^2]$$ Dividiendo por $4$ y tomando valor absoluto (pues $\mathbb{E}[XY]$ puede ser negativo), concluimos: $$\bigl| \mathbb{E}[XY] \bigr|^2 \leq \mathbb{E}[X^2] \, \mathbb{E}[Y^2].$$ Ahora analizamos cuándo se cumple $$\bigl| \mathbb{E}[XY] \bigr|^2 = \mathbb{E}[X^2] \, \mathbb{E}[Y^2].$$ Esto equivale a que el discriminante sea exactamente cero, es decir, $\Delta = 0$. En tal caso, el polinomio $f(\lambda)$ tiene una raíz doble; es decir, existe tal que $\lambda_0 \in \mathbb{R}$ $$f(\lambda_0) = \mathbb{E}[(X - \lambda_0 Y)^2] = 0.$$ Pero $\mathbb{E}[Z^2] = 0$ implica $Z = 0$ c.s. Por lo tanto, $$ X - \lambda_0 Y = 0 \quad \text{c.s.} \quad \Longrightarrow \quad \mathbb{P}(X = \lambda_0 Y) = 1.$$ Esto muestra que existen constantes $a = 1$, $b = \lambda_0$ (no ambos nulos) tales que $\mathbb{P}(aX = bY) = 1$. Si en cambio $Y = 0$ c.s., tomamos $a = 0$, $b = 1$, y claramente $\mathbb{P}(0 \cdot X = 1 \cdot Y) = 1$.
-
-Recíprocamente, supongamos que existen $a, b \in \mathbb{R}$, no ambos nulos, tales que $\mathbb{P}(aX = bY) = 1.$ Si $a \neq 0$, entonces $X = \frac{b}{a} Y$ c.s., y entonces $$\mathbb{E}[XY] = \frac{b}{a} \mathbb{E}[Y^2], \qquad \mathbb{E}[X^2] = \left( \frac{b}{a} \right)^2 \mathbb{E}[Y^2],$$ de donde $$\mathbb{E}[X^2] \mathbb{E}[Y^2] = \left( \frac{b}{a} \right)^2 \mathbb{E}[Y^2]^2 = \bigl( \mathbb{E}[XY] \bigr)^2$$ Si $b \neq 0$, entonces $Y = \frac{a}{b} X$ c.s., y un cálculo análogo lleva a la misma conclusión. En ambos casos, se tiene igualdad en la desigualdad de Cauchy--Schwarz. $\quad \square$
+Si $\mathbb E[Y^2]=0$, entonces $Y=0$ c.s. y ambos lados son $0$; lo
+mismo si $\mathbb E[X^2]=0$. Supongamos ambos positivos. Para todo
+$\lambda\in\mathbb R$,
+$0\le\mathbb E[(X-\lambda Y)^2]=\mathbb E[Y^2]\lambda^2
+-2\mathbb E[XY]\lambda+\mathbb E[X^2]$.
+Un trinomio con coeficiente principal positivo es no negativo si y
+solo si su discriminante es $\le0$:
+$4\mathbb E[XY]^2-4\mathbb E[X^2]\mathbb E[Y^2]\le0$. La igualdad
+equivale a discriminante nulo, es decir, a una raíz doble $\lambda_0$
+con $\mathbb E[(X-\lambda_0Y)^2]=0$, o sea $X=\lambda_0Y$ c.s.
+Recíprocamente, si $aX=bY$ c.s. con $a\ne0$, entonces $X=(b/a)Y$ y
+$\mathbb E[X^2]\mathbb E[Y^2]=(b/a)^2\mathbb E[Y^2]^2=\mathbb E[XY]^2$;
+si $a=0$ entonces $bY=0$ con $b\neq 0$, luego $Y=0$ c.s.
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
 ::: {.proof style="text-align:justify"}
-Observemos que si $\mathbb{E}[Y^2] = 0$, entonces $Y = 0$ casi seguramente (c.s.), y ambas partes de la desigualdad son cero. Lo mismo ocurre si $\mathbb{E}[X^2] = 0$. Por lo tanto, nos resta probar que $$\mathbb{E}[X^2] > 0 \quad \text{y} \quad \mathbb{E}[Y^2] > 0$$ Para cualquier $\lambda \in \mathbb{R}$, consideremos la variable aleatoria $X - \lambda Y$. Como $(X - \lambda Y)^2 \geq 0$ c.s., se tiene $$\mathbb{E}[(X - \lambda Y)^2] \geq 0$$ Expandiendo la expresión: $$\mathbb{E}[(X - \lambda Y)^2] = \mathbb{E}[X^2] - 2\lambda \mathbb{E}[XY] + \lambda^2 \mathbb{E}[Y^2].$$ Definimos la función cuadrática $$f(\lambda) := \mathbb{E}[Y^2]\,\lambda^2 - 2\mathbb{E}[XY]\,\lambda + \mathbb{E}[X^2].$$ Entonces $f(\lambda) \geq 0$ para todo $\lambda \in \mathbb{R}$. Dado que $\mathbb{E}[Y^2] > 0$, el coeficiente principal es positivo. Un polinomio cuadrático $a\lambda^2 + b\lambda + c$ con $a > 0$ es no negativo en todo $\mathbb{R}$ si y solo si su discriminante es no positivo: $$\Delta = b^2 - 4ac \leq 0.$$ Aplicando esto con $a = \mathbb{E}[Y^2]$, $b = -2\mathbb{E}[XY]$, $c = \mathbb{E}[X^2]$, obtenemos: $$(-2\mathbb{E}[XY])^2 - 4\,\mathbb{E}[Y^2]\,\mathbb{E}[X^2] \leq 0
-\quad \Longrightarrow \quad
-4\,\mathbb{E}[XY]^2 \leq 4\,\mathbb{E}[X^2]\,\mathbb{E}[Y^2]$$ Dividiendo por $4$ y tomando valor absoluto (pues $\mathbb{E}[XY]$ puede ser negativo), concluimos: $$\bigl| \mathbb{E}[XY] \bigr|^2 \leq \mathbb{E}[X^2] \, \mathbb{E}[Y^2].$$ Ahora analizamos cuándo se cumple $$\bigl| \mathbb{E}[XY] \bigr|^2 = \mathbb{E}[X^2] \, \mathbb{E}[Y^2].$$ Esto equivale a que el discriminante sea exactamente cero, es decir, $\Delta = 0$. En tal caso, el polinomio $f(\lambda)$ tiene una raíz doble; es decir, existe tal que $\lambda_0 \in \mathbb{R}$ $$f(\lambda_0) = \mathbb{E}[(X - \lambda_0 Y)^2] = 0.$$ Pero $\mathbb{E}[Z^2] = 0$ implica $Z = 0$ c.s. Por lo tanto, $$ X - \lambda_0 Y = 0 \quad \text{c.s.} \quad \Longrightarrow \quad \mathbb{P}(X = \lambda_0 Y) = 1.$$ Esto muestra que existen constantes $a = 1$, $b = \lambda_0$ (no ambos nulos) tales que $\mathbb{P}(aX = bY) = 1$. Si en cambio $Y = 0$ c.s., tomamos $a = 0$, $b = 1$, y claramente $\mathbb{P}(0 \cdot X = 1 \cdot Y) = 1$.
-
-Recíprocamente, supongamos que existen $a, b \in \mathbb{R}$, no ambos nulos, tales que $\mathbb{P}(aX = bY) = 1.$ Si $a \neq 0$, entonces $X = \frac{b}{a} Y$ c.s., y entonces $$\mathbb{E}[XY] = \frac{b}{a} \mathbb{E}[Y^2], \qquad \mathbb{E}[X^2] = \left( \frac{b}{a} \right)^2 \mathbb{E}[Y^2],$$ de donde $$\mathbb{E}[X^2] \mathbb{E}[Y^2] = \left( \frac{b}{a} \right)^2 \mathbb{E}[Y^2]^2 = \bigl( \mathbb{E}[XY] \bigr)^2$$ Si $b \neq 0$, entonces $Y = \frac{a}{b} X$ c.s., y un cálculo análogo lleva a la misma conclusión. En ambos casos, se tiene igualdad en la desigualdad de Cauchy--Schwarz.
+Si $\mathbb E[Y^2]=0$, entonces $Y=0$ c.s. y ambos lados son $0$; lo
+mismo si $\mathbb E[X^2]=0$. Supongamos ambos positivos. Para todo
+$\lambda\in\mathbb R$,
+$0\le\mathbb E[(X-\lambda Y)^2]=\mathbb E[Y^2]\lambda^2
+-2\mathbb E[XY]\lambda+\mathbb E[X^2]$.
+Un trinomio con coeficiente principal positivo es no negativo si y
+solo si su discriminante es $\le0$:
+$4\mathbb E[XY]^2-4\mathbb E[X^2]\mathbb E[Y^2]\le0$. La igualdad
+equivale a discriminante nulo, es decir, a una raíz doble $\lambda_0$
+con $\mathbb E[(X-\lambda_0Y)^2]=0$, o sea $X=\lambda_0Y$ c.s.
+Recíprocamente, si $aX=bY$ c.s. con $a\ne0$, entonces $X=(b/a)Y$ y
+$\mathbb E[X^2]\mathbb E[Y^2]=(b/a)^2\mathbb E[Y^2]^2=\mathbb E[XY]^2$;
+si $a=0$ entonces $bY=0$ con $b\neq 0$, luego $Y=0$ c.s.
 :::
 ::::
+
+::: {#cor-v_C_D_M}
+(Versión condicional y desigualdad de Minkowski). Sea $\mathcal G\subseteq\mathcal F$ una sub-$\sigma$-álgebra y
+$X,Y\in L^2$. Entonces, c.s.,
+$$
+  \bigl(\mathbb E[XY\mid\mathcal G]\bigr)^2\le
+  \mathbb E[X^2\mid\mathcal G]\;\mathbb E[Y^2\mid\mathcal G].
+$$
+Además $\|X+Y\|_{L^2}\le\|X\|_{L^2}+\|Y\|_{L^2}$ y, por inducción,
+$\bigl\|\sum_{i=1}^nX_i\bigr\|_{L^2}\le\sum_{i=1}^n\|X_i\|_{L^2}$.
+:::
+:::: {.content-visible when-format="html"}
+::: {.proof style="text-align:justify"}
+Para cada $q\in\mathbb Q$, $\mathbb E[(X-qY)^2\mid\mathcal G]\ge0$ c.s.,
+es decir
+$\mathbb E[X^2\mid\mathcal G]-2q\,\mathbb E[XY\mid\mathcal G]
++q^2\mathbb E[Y^2\mid\mathcal G]\ge0$. Como $\mathbb Q$ es numerable,
+existe $\Omega_0$ de probabilidad $1$ donde esto vale para todo
+$q\in\mathbb Q$ y, por continuidad en $q$, para todo $q\in\mathbb R$.
+En $\Omega_0\cap\{\mathbb E[Y^2\mid\mathcal G]>0\}$ el discriminante es
+$\le0$; en $\Omega_0\cap\{\mathbb E[Y^2\mid\mathcal G]=0\}$ la
+desigualdad lineal en $q$ fuerza $\mathbb E[XY\mid\mathcal G]=0$.
+Para Minkowski:
+$\|X+Y\|^2=\|X\|^2+2\mathbb E[XY]+\|Y\|^2\le(\|X\|+\|Y\|)^2$ por el
+@thm-des_Cauchy_Sch
+:::
+::::
+
+:::: {.content-visible when-format="pdf"}
+::: {.proof style="text-align:justify"}
+Para cada $q\in\mathbb Q$, $\mathbb E[(X-qY)^2\mid\mathcal G]\ge0$ c.s.,
+es decir
+$\mathbb E[X^2\mid\mathcal G]-2q\,\mathbb E[XY\mid\mathcal G]
++q^2\mathbb E[Y^2\mid\mathcal G]\ge0$. Como $\mathbb Q$ es numerable,
+existe $\Omega_0$ de probabilidad $1$ donde esto vale para todo
+$q\in\mathbb Q$ y, por continuidad en $q$, para todo $q\in\mathbb R$.
+En $\Omega_0\cap\{\mathbb E[Y^2\mid\mathcal G]>0\}$ el discriminante es
+$\le0$; en $\Omega_0\cap\{\mathbb E[Y^2\mid\mathcal G]=0\}$ la
+desigualdad lineal en $q$ fuerza $\mathbb E[XY\mid\mathcal G]=0$.
+Para Minkowski:
+$\|X+Y\|^2=\|X\|^2+2\mathbb E[XY]+\|Y\|^2\le(\|X\|+\|Y\|)^2$ por el
+@thm-des_Cauchy_Sch
+:::
+::::
+
 
 ::: {#thm-D_C_S}
 *Para cualesquier* $x_1, x_2, \ldots, x_n \in \mathbb{R}$, se cumple:
@@ -335,155 +704,334 @@ $$2ab \leq a^2 + b^2.$$
 
 :::: {.content-visible when-format="html"}
 ::: {.proof style="text-align:justify"}
-Por la desigualdad *aritmético-geométric*a para números no negativos:
+Como $(a-b)^2\geq0$, se tiene
+$$
+    a^2-2ab+b^2\geq0.
+$$
+Reordenando queda,
+$$
+    2ab\leq a^2+b^2.
+$$
 
-$$\sqrt{a^2 b^2} \leq \frac{a^2 + b^2}{2} \implies |ab| \leq \frac{a^2 + b^2}{2} \implies 2ab \leq a^2 + b^2. \quad \square$$
+La igualdad se cumple exactamente cuando
+$$
+    (a-b)^2=0,
+$$
+es decir, cuando $a=b$.
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
 ::: {.proof style="text-align:justify"}
-Por la desigualdad *aritmético-geométric*a para números no negativos:
+Como $(a-b)^2\geq0$, se tiene
+$$
+    a^2-2ab+b^2\geq0.
+$$
+Reordenando queda,
+$$
+    2ab\leq a^2+b^2.
+$$
 
-$$\sqrt{a^2 b^2} \leq \frac{a^2 + b^2}{2} \implies |ab| \leq \frac{a^2 + b^2}{2} \implies 2ab \leq a^2 + b^2.$$
+La igualdad se cumple exactamente cuando
+$$
+    (a-b)^2=0,
+$$
+es decir, cuando $a=b$.
 :::
 ::::
 
 ::: {#lem-Borel_cantelli}
-(Borel–Cantelli). Si $\sum_{n=1}^\infty \mathbb{P}(A_n) < \infty$, entonces $\mathbb{P}(A_n \text{ i.o.}) = 0$.
-:::
-
-::: {#thm-Des_Doob}
-Si $M$ es una martingala en $L^2$, entonces $$\mathbb{E}\left[ \sup_{0 \leq s \leq t} M_s^2 \right] \leq 4 \mathbb{E}[M_t^2].$$
-:::
-
-::: {#thm-Desigualdad_Grönwall}
-Sea $u, \alpha: [0,T] \to \mathbb{R}_{+}$ funciones continuas, $\beta \in L^1([0,T])$, con $\beta \geq 0$, tales que $$u(t) \leq \alpha(t) + \int_0^t \beta(s) u(s) ds, \quad \forall t \in [0,T].$$ Entonces, $$u(t) \leq \alpha(t) \exp\left( \int_0^t \beta(s) ds \right).$$ En particular, si $\alpha \equiv 0$, entonces $u \equiv 0$.
+(Borel–Cantelli). Sea $(A_n)_{n\geq1}$ una sucesión de eventos
+en un espacio de probabilidad. Si
+$$
+    \sum_{n=1}^{\infty}\mathbb P(A_n)<\infty,
+$$
+entonces
+$$
+    \mathbb P(A_n\ \text{i.o.})=0,
+$$
+donde
+$$
+    \{A_n\ \text{i.o.}\}
+    =
+    \bigcap_{m=1}^{\infty}
+    \bigcup_{n=m}^{\infty}A_n.
+$$
 :::
 
 :::: {.content-visible when-format="html"}
 ::: {.proof style="text-align:justify"}
-Definimos la función auxiliar $$v(t) := \int_{0}^{t} \beta(s) u(s) \, ds, \quad t \in [0,T].$$ Dado que $\beta \in L^{1}([0,T])$ y $u \in C([0,T])$, el producto $\beta u$ pertenece a $L^{1}([0,T])$, y por lo tanto $v \in C([0,T])$. Además, $v$ es absolutamente continua y satisface $v(0) = 0$ y $$v'(t) = \beta(t) u(t) \quad \text{para casi todo } t \in [0,T].$$ Por hipótesis, $$u(t) \leq \alpha(t) + v(t), \quad \forall t \in [0,T],$$ y, sustituyendo en la derivada de $v$, obtenemos $$v'(t) \leq \beta(t) \bigl( \alpha(t) + v(t) \bigr) \quad \text{casi en todas partes en } [0,T].$$ Consideremos ahora la función $$w(t) := v(t) \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right), \quad t \in [0,T].$$ La función $w$ es absolutamente continua (pues $v$ y la exponencial lo son), y diferenciable casi en todas partes. Derivando se obtiene $$w'(t) = \Bigl[ v'(t) - \beta(t) v(t) \Bigr] \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right)
-\leq \beta(t) \alpha(t) \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right) \quad \text{c.t.p.}$$ Integrando desde $0$ hasta $t$ y usando que $w(0) = 0$, resulta $$w(t) \leq \int_{0}^{t} \beta(s) \alpha(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds.$$ Multiplicando ambos lados por $\exp\bigl(\int_{0}^{t} \beta(s) \, ds \bigr)$ obtenemos $$v(t) \leq \exp\!\left( \int_{0}^{t} \beta(s) \, ds \right) \int_{0}^{t} \beta(s) \alpha(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds.$$ Dado que $\alpha$ es no decreciente, para todo $s \in [0,t]$ se tiene $\alpha(s) \leq \alpha(t)$. Por lo tanto, $$\begin{align*}
-\int_{0}^{t} \beta(s) \alpha(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds
-\leq \alpha(t) \int_{0}^{t} \beta(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds\\
-=\alpha(t) \Bigl( 1 - \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right) \Bigr).
-\end{align*}$$ Sustituyendo en la expresión anterior para $v(t)$, se sigue que $$v(t) \leq \alpha(t) \Bigl( \exp\!\left( \int_{0}^{t} \beta(s) \, ds \right) - 1 \Bigr).$$ Finalmente, combinando con la desigualdad $u(t) \leq \alpha(t) + v(t)$, obtenemos $$u(t) \leq \alpha(t) + \alpha(t) \Bigl( \exp \left( \int_{0}^{t} \beta(s) \, ds \right) - 1 \Bigr)
-= \alpha(t) \exp \left( \int_{0}^{t} \beta(s), ds \right)$$, lo cual concluye la demostración. El caso $\alpha \equiv 0$ se deduce inmediatamente: la desigualdad implica $u(t) \leq 0$. Si además $u \geq 0$, entonces $u \equiv 0$ en \$\[0,T\]. \quad \square \$
+Para cada $m\geq1$, por subaditividad numerable,
+$$
+\mathbb P\left(
+    \bigcup_{n=m}^{\infty}A_n
+\right)
+\leq
+\sum_{n=m}^{\infty}\mathbb P(A_n).
+$$
+
+Como la serie converge, sus colas tienden a cero:
+$$
+    \lim_{m\to\infty}
+    \sum_{n=m}^{\infty}\mathbb P(A_n)=0.
+$$
+
+Además, los eventos
+$$
+    B_m=\bigcup_{n=m}^{\infty}A_n
+$$
+forman una sucesión decreciente.
+
+Por continuidad en la probabilidad desde
+arriba,
+$$
+\begin{aligned}
+\mathbb P(A_n\ \text{i.o.})
+&=
+\mathbb P\left(
+    \bigcap_{m=1}^{\infty}B_m
+\right)\\
+&=
+\lim_{m\to\infty}\mathbb P(B_m)\\
+&=0.
+\end{aligned}
+$$
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
 ::: {.proof style="text-align:justify"}
-Definimos la función auxiliar $$v(t) := \int_{0}^{t} \beta(s) u(s) \, ds, \quad t \in [0,T].$$ Dado que $\beta \in L^{1}([0,T])$ y $u \in C([0,T])$, el producto $\beta u$ pertenece a $L^{1}([0,T])$, y por lo tanto $v \in C([0,T])$. Además, $v$ es absolutamente continua y satisface $v(0) = 0$ y $$v'(t) = \beta(t) u(t) \quad \text{para casi todo } t \in [0,T].$$ Por hipótesis, $$u(t) \leq \alpha(t) + v(t), \quad \forall t \in [0,T],$$ y, sustituyendo en la derivada de $v$, obtenemos $$v'(t) \leq \beta(t) \bigl( \alpha(t) + v(t) \bigr) \quad \text{casi en todas partes en } [0,T].$$ Consideremos ahora la función $$w(t) := v(t) \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right), \quad t \in [0,T].$$ La función $w$ es absolutamente continua (pues $v$ y la exponencial lo son), y diferenciable casi en todas partes. Derivando se obtiene $$w'(t) = \Bigl[ v'(t) - \beta(t) v(t) \Bigr] \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right)
-\leq \beta(t) \alpha(t) \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right) \quad \text{c.t.p.}$$ Integrando desde $0$ hasta $t$ y usando que $w(0) = 0$, resulta $$w(t) \leq \int_{0}^{t} \beta(s) \alpha(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds.$$ Multiplicando ambos lados por $\exp\bigl(\int_{0}^{t} \beta(s) \, ds \bigr)$ obtenemos $$v(t) \leq \exp\!\left( \int_{0}^{t} \beta(s) \, ds \right) \int_{0}^{t} \beta(s) \alpha(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds.$$ Dado que $\alpha$ es no decreciente, para todo $s \in [0,t]$ se tiene $\alpha(s) \leq \alpha(t)$. Por lo tanto, $$\begin{align*}
-\int_{0}^{t} \beta(s) \alpha(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds
-\leq \alpha(t) \int_{0}^{t} \beta(s) \exp\!\left( -\int_{0}^{s} \beta(r) \, dr \right) ds\\
-=\alpha(t) \Bigl( 1 - \exp\!\left( -\int_{0}^{t} \beta(s) \, ds \right) \Bigr).
-\end{align*}$$ Sustituyendo en la expresión anterior para $v(t)$, se sigue que $$v(t) \leq \alpha(t) \Bigl( \exp\!\left( \int_{0}^{t} \beta(s) \, ds \right) - 1 \Bigr).$$ Finalmente, combinando con la desigualdad $u(t) \leq \alpha(t) + v(t)$, obtenemos $$u(t) \leq \alpha(t) + \alpha(t) \Bigl( \exp \left( \int_{0}^{t} \beta(s) \, ds \right) - 1 \Bigr)
-= \alpha(t) \exp \left( \int_{0}^{t} \beta(s), ds \right)$$, lo cual concluye la demostración. El caso $\alpha \equiv 0$ se deduce inmediatamente: la desigualdad implica $u(t) \leq 0$. Si además $u \geq 0$, entonces $u \equiv 0$ en $[0,T].$
+Para cada $m\geq1$, por subaditividad numerable,
+$$
+\mathbb P\left(
+    \bigcup_{n=m}^{\infty}A_n
+\right)
+\leq
+\sum_{n=m}^{\infty}\mathbb P(A_n).
+$$
+
+Como la serie converge, sus colas tienden a cero:
+$$
+    \lim_{m\to\infty}
+    \sum_{n=m}^{\infty}\mathbb P(A_n)=0.
+$$
+
+Además, los eventos
+$$
+    B_m=\bigcup_{n=m}^{\infty}A_n
+$$
+forman una sucesión decreciente.
+
+Por continuidad en la probabilidad desde
+arriba,
+$$
+\begin{aligned}
+\mathbb P(A_n\ \text{i.o.})
+&=
+\mathbb P\left(
+    \bigcap_{m=1}^{\infty}B_m
+\right)\\
+&=
+\lim_{m\to\infty}\mathbb P(B_m)\\
+&=0.
+\end{aligned}
+$$
+:::
+::::
+
+::: {#thm-Des_Doob}
+Sea $M$ una martingala càdlàg con $\mathbb E[M_t^2]<\infty$. Entonces
+$$
+  \mathbb E\Bigl[\sup_{0\le s\le t}M_s^2\Bigr]\le4\,\mathbb E[M_t^2],
+  \qquad
+  c^2\,\mathbb P\Bigl(\sup_{0\le s\le t}|M_s|\ge c\Bigr)\le
+  \mathbb E[M_t^2]\quad(c>0).
+$$
+:::
+
+
+:::: {.content-visible when-format="html"}
+::: {.proof style="text-align:justify"}
+La primera desigualdad es el caso $p=q=2$ de la desigualdad $L^p$ de
+Doob aplicada a la submartingala positiva $|M|$. Para la segunda, sea
+$\tau=\inf\{s:|M_s|\ge c\}\wedge t$, un tiempo de paro. Por continuidad por la derecha,
+$|M_\tau|\ge c$ en $\{\sup_{s\le t}|M_s|\ge c\}$ (usando
+$c-\varepsilon$ y haciendo $\varepsilon\downarrow0$ ). Por
+muestreo opcional, $M_\tau=\mathbb E[M_t\mid\mathcal F_\tau]$, y por
+Jensen condicional $M_\tau^2\le\mathbb E[M_t^2\mid\mathcal F_\tau]$.
+Entonces $\mathbb E[M_t^2]\ge\mathbb E[M_\tau^2]\ge
+c^2\,\mathbb P(\sup_{s\le t}|M_s|\ge c)$.
+
+:::
+::::
+
+::: {#thm-Desigualdad_Grönwall}
+Sean $u,\alpha:[0,T]\to[0,\infty)$ funciones
+medibles, con $u$ integrable y $\alpha$ no
+decreciente.
+
+Sea $\beta\in L^1(0,T)$ una función no negativa.
+Supóngase que
+$$
+    u(t)
+    \leq
+    \alpha(t)+
+    \int_0^t\beta(s)u(s)\,ds
+$$
+para casi todo $t\in[0,T]$.
+
+Entonces
+$$
+    u(t)
+    \leq
+    \alpha(t)
+    \exp\left(
+        \int_0^t\beta(s)\,ds
+    \right)
+$$
+para casi todo $t\in[0,T]$.
+:::
+
+:::: {.content-visible when-format="html"}
+::: {.proof style="text-align:justify"}
+Definamos $v(t)=\int_0^t\beta(s)u(s)\,ds.$
+Como $\beta u$ es integrable, $v$ es
+absolutamente continua y $v'(t)=\beta(t)u(t)$
+para casi todo $t\in[0,T]$.
+Por hipótesis,$ u(t)\leq\alpha(t)+v(t).$
+
+Como $\beta(t)\geq0$,
+$$
+    v'(t)
+    \leq
+    \beta(t)\bigl(\alpha(t)+v(t)\bigr)
+$$
+para casi todo $t$.
+
+Puesto que $\alpha$ es no decreciente, para $0\leq s\leq t$ se tiene
+$$
+    \alpha(s)\leq\alpha(t).
+$$
+
+Aplicando el factor integrante
+$$
+    \exp\left(-\int_0^t\beta(r)\,dr\right),
+$$
+se obtiene
+$$
+    v(t)
+    \leq
+    \alpha(t)
+    \left[
+        \exp\left(\int_0^t\beta(s)\,ds\right)-1
+    \right].
+$$
+Por consiguiente,
+$$
+\begin{aligned}
+u(t)
+&\leq \alpha(t)+v(t)\\
+&\leq
+\alpha(t)
+\exp\left(\int_0^t\beta(s)\,ds\right).
+\end{aligned}
+$$
+:::
+::::
+
+:::: {.content-visible when-format="pdf"}
+::: {.proof style="text-align:justify"}
+Definamos $v(t)=\int_0^t\beta(s)u(s)\,ds.$
+Como $\beta u$ es integrable, $v$ es
+absolutamente continua y $v'(t)=\beta(t)u(t)$
+para casi todo $t\in[0,T]$.
+Por hipótesis,$ u(t)\leq\alpha(t)+v(t).$
+
+Como $\beta(t)\geq0$,
+$$
+    v'(t)
+    \leq
+    \beta(t)\bigl(\alpha(t)+v(t)\bigr)
+$$
+para casi todo $t$.
+
+Puesto que $\alpha$ es no decreciente, para $0\leq s\leq t$ se tiene
+$$
+    \alpha(s)\leq\alpha(t).
+$$
+
+Aplicando el factor integrante
+$$
+    \exp\left(-\int_0^t\beta(r)\,dr\right),
+$$
+se obtiene
+$$
+    v(t)
+    \leq
+    \alpha(t)
+    \left[
+        \exp\left(\int_0^t\beta(s)\,ds\right)-1
+    \right].
+$$
+Por consiguiente,
+$$
+\begin{aligned}
+u(t)
+&\leq \alpha(t)+v(t)\\
+&\leq
+\alpha(t)
+\exp\left(\int_0^t\beta(s)\,ds\right).
+\end{aligned}
+$$
+:::
+::::
+
+::: {#lem-Desigualdad_Grönwall_discreto}
+Sean $h_0,\dots,h_{N-1}>0$ con $\sum_jh_j\le T$ y $h=\max_jh_j$;
+$a,b\ge0$, $\gamma>0$ y $u_0,\dots,u_N\ge0$ tales que
+$$
+  u_{n+1}\le(1+a\,h_n)\,u_n+b\,h_n^{1+\gamma},\qquad 0\le n<N.
+$$
+Entonces $u_n\le e^{aT}\bigl(u_0+bT\,h^{\gamma}\bigr)$ para todo
+$0\le n\le N$.
+:::
+
+:::: {.content-visible when-format="pdf"}
+::: {.proof style="text-align:justify"}
+Iterando, $u_n\le u_0\prod_{k<n}(1+ah_k)+b\sum_{j<n}h_j^{1+\gamma} \prod_{k=j+1}^{n-1}(1+ah_k)$. 
+Como $1+x\le e^x$ y $\sum_kh_k\le T$, cada producto es $\le e^{aT}$; además
+$\sum_jh_j^{1+\gamma}\le h^{\gamma}\sum_jh_j\le Th^\gamma$.
+:::
+::::
+
+:::: {.content-visible when-format="html"}
+::: {.proof style="text-align:justify"}
+Iterando, $u_n\le u_0\prod_{k<n}(1+ah_k)+b\sum_{j<n}h_j^{1+\gamma} \prod_{k=j+1}^{n-1}(1+ah_k)$. 
+Como $1+x\le e^x$ y $\sum_kh_k\le T$, cada producto es $\le e^{aT}$; además
+$\sum_jh_j^{1+\gamma}\le h^{\gamma}\sum_jh_j\le Th^\gamma$.
 :::
 ::::
 
 ## Medidas Aleatorias de Poisson. {#sec-medida_aleatoria_poisson}
 
-::: {#def-punto_absorbente}
-Sea $(Z, \mathcal{B}(Z))$ un espacio medible polaco o de Lusin. El punto absorbente es un elemento $\partial \notin Z$ que se añade al espacio de estados para formar:
-
-$$Z_\partial := Z \cup \{\partial\}.$$
-
-La $\sigma$-álgebra en $Z_\partial$ se define como:
-
-$$\mathcal{B}(Z_\partial) := \sigma\left(\mathcal{B}(Z) \cup \{\{\partial\}\}\right).$$
-
-Un proceso estocástico $\{X_t\}_{t \geq 0}$ con valores en $Z_\partial$ se dice que:
-
-1.  Es absorbido en $\partial$ si $X_t = \partial$ para todo $t \geq \tau$, donde $\tau = \inf\{s > 0 : X_s = \partial\}$ es el tiempo de absorción,
-2.  Permanece en $\partial$ una vez que llega: $X_t = \partial \implies X_s = \partial$ para todo $s \geq t$.
-:::
-
-::: {style="text-align:justify"}
-**Observación:** El punto absorbente se utiliza para:
-
-- Manejar procesos que pueden "explotar" en tiempo finito.
-- Definir procesos de Markov con muerte.
-- Extender funciones medibles $f: Z \to \mathbb{R}$ a $Z_\partial$ mediante $f(\partial) = 0$.
-
-$$f(\partial) = 0, \quad \int_{\{\partial\}} g(z) \, \nu(dz) = 0, \quad \text{y} \quad \partial + z = \partial \quad \forall z \in Z_\partial.$$
-:::
-
-::: {#def-proceso_puntual}
-(Proceso puntual). Sea $(Z, \mathcal{B}(Z))$ un espacio de Lusin (en particular, Hausdorff y con $\sigma$-álgebra de Borel estándar). Un proceso puntual es una aplicación medible $p : \Omega \times (0,\infty) \to Z \cup \{\partial\}$ tal que, para casi toda $\omega \in \Omega$, el conjunto $\{ t \in (0,T] : p(t,\omega) \in Z \}$ es finito para todo $T > 0$. Se asocia a $p$ su medida de conteo $N_p$, definida en $(0,\infty) \times Z$. Donde $\partial$ es un punto absorbente (@def-punto_absorbente) fuera de $Z$.
-:::
-
-::: {#def-saltos_aislados}
-(Saltos aislados). Sea $p: \Omega \times (0, \infty) \to Z \cup \{\partial\}$ un proceso puntual (@def-proceso_puntual). Decimos que $p$ tiene saltos aislados si para casi toda $\omega \in \Omega$ y todo $T > 0$, el conjunto de tiempos de salto:
-
-$$\mathcal{T}(\omega) \cap (0, T] := \{t \in (0, T] : p(t, \omega) \in Z\}$$
-
-es finito o, más generalmente, discreto sin puntos de acumulación en $(0, T]$. Esto significa que:
-
-1.  Para todo $t \in \mathcal{T}(\omega)$, existe $\varepsilon > 0$ tal que: $$(t - \varepsilon, t + \varepsilon) \cap \mathcal{T}(\omega) = \{t\}.$$
-
-2.  El ínfimo entre tiempos de salto consecutivos es positivo: $$\inf\{t_{i+1} - t_i : t_i, t_{i+1} \in \mathcal{T}(\omega) \cap (0, T]\} > 0 \quad \text{c.s.}$$
-
-3.  La suma sobre saltos está bien definida: $$\sum_{0 < s \leq t} f(s, p(s)) = \sum_{t_i \in \mathcal{T}(\omega) \cap (0, t]} f(t_i, p(t_i)) < \infty \quad \text{c.s.}$$
-:::
-
-::: {#def-2}
-(Conjunto de no salto $p^{-1}(\partial)$). Sea $p : \Omega \times (0,\infty) \to Z \cup {\partial}$ un proceso puntual de clase (QL), donde $Z$ es un espacio de Lusin y $\partial \notin Z$ es el punto absorbente (@def-punto_absorbente) que indica ausencia de salto, entonces $$p^{-1}(\partial) = \{ (\omega, t) \in \Omega \times (0,\infty) : p(t,\omega) = \partial \}$$ representa el conjunto de todos los pares $(\omega, t)$ en los que la trayectoria del sistema no experimenta un salto en el instante $t$.
-:::
-
-::: {#def-3}
-(Medida de conteo aleatoria $N_p$). La medida de conteo aleatoria asociada a $p$, denotada $N_p$, es una medida aleatoria sobre el espacio producto $(0,\infty) \times Z$, definida por $$N_p((0,t] \times U) := \sum_{0 < s \leq t} \mathbf{1}_U(p(s)), \quad \text{para todo } U \in \mathcal{B}(Z),  t > 0.$$
-:::
-
-::: {style="text-align:justify"}
-En la anterior expresión la suma $\sum_{0 < s \leq t}$ recorre todos los instantes $s$ en el intervalo $(0,t]$. 
-
-Aunque hay infinitos $s$ en principio, sólo en los tiempos donde ocurre un salto (es decir, cuando $p(s) \in Z$ el término $\mathbf{1}_U(p(s))$) puede ser distinto de cero. Gracias a la propiedad de que los saltos son aislados (@def-saltos_aislados), la suma es finita c.s. en cada intervalo $(0,t]$. 
-
-El indicador $\mathbf{1}_U(p(s))$, evalúa si el tamaño (o tipo) del salto en el instante $s$, que es $p(s) \in Z$, cae dentro del conjunto $U \subset Z$. Si $p(s) \in U$, el salto cuenta para $N_p((0,t] \times U)$; si no, no se cuenta. La medida $N_p((0,t] \times U)$ es simplemente el número de saltos del proceso $p$ que ocurren hasta el tiempo $t$ y cuyo valor (localización en $Z$) está en el conjunto $U$.
-
-Un caso particular y muy importante de proceso puntual es el proceso puntual de Poisson estacionario.
-:::
-
-::: {#def-Proc_pun_poiss_esta}
-(Proceso puntual de Poisson estacionario). Un proceso puntual de Poisson estacionario $k:\Omega\times(0,\infty) \rightarrow Z\cup\{\partial\}$ es un proceso puntual $\mathcal{F}_t$-adaptado, $\sigma$ -finito y de clase (QL) (cuasi-continuo por la izquierda).
-:::
-
-::: {style="text-align:justify"}
-El proceso de Poisson estacionario $k$ es un caso específico de proceso puntual que satisface propiedades adicionales (independencia, estacionariedad, distribución de Poisson). Por lo tanto, en este contexto, el proceso puntual $p$ del que hablamos en general se especializa al proceso $k$.
-:::
-
-::: {#def-Espacio_topológico_Hausdorff}
-(Espacio topológico Hausdorff). Sea $(Z, \tau)$ un espacio topológico, es decir, $Z$ es un conjunto no vacío y $\tau \subseteq \mathcal{P}(Z)$ es una colección de subconjuntos (llamados abiertos) que satisface
-
-- $\varnothing, Z \in \tau$,
-
-- La unión arbitraria de elementos de $\tau$ pertenece a $\tau$,
-
-- La intersección finita de elementos de $\tau$ pertenece a $\tau$.
-
-Se dice que $(Z, \tau)$ es un espacio Hausdorff (o $T_2$) si satisface la siguiente propiedad de separación: Para todo par de puntos distintos $x, y \in Z$, con $x \neq y$, existen abiertos $U, V \in \tau$ tales que: $$x \in U,\quad y \in V,\quad \text{y} \quad U \cap V = \varnothing.$$
-:::
-
-::: {.callout-caution collapse="true" style="text-align: justify" icon="false"}
-### Ejemplo (***Espacio topológicoHausdorff***)
-
-El espacio $Z= \mathbb{R}$ con topología euclidiana. Es métrico, y todo espacio métrico es Hausdorff.
-:::
-
-::: {#def-Espacio_Lusin}
-Un espacio de Lusin es un espacio topológico Hausdorff $Z$ que es imagen continua e inyectiva de un espacio polaco.
-
-- Su $\sigma$-álgebra de Borel es estándar (isomorfa a la de un espacio polaco).
-
-- Permite la aplicación de teoremas de selección medible, teoremas de convergencia, y garantiza regularidad de medidas.
-:::
-
 ::: {#def-med_alea_poisson}
-$N(dt,dz)$: medida aleatoria de Poisson en $\mathbb{R}_+ \times Z$, donde $Z$ es un espacio de Lusin(@def-Espacio_Lusin) (e.g., $\mathbb{R}^d \setminus \{0\}$), con medida de intensidad $\nu(dz)dt$, y $\nu$ es una medida de Lévy, i.e., $$\int_Z (1 \wedge |z|^2)\,\nu(dz) < \infty.$$ $\tilde{N}(dt,dz) = N(dt,dz) - \nu(dz)dt$: medida de Poisson compensada. Se asume que $W$ y $N$ son independientes entre sí y de $\mathcal{F}_0$
+Sea $(Z,\mathcal B(Z))$ un espacio medible (en este trabajo
+$Z\subseteq\mathbb R$ con la $\sigma$-álgebra de Borel) y $\mu$ una
+medida $\sigma$-finita sobre $\bigl((0,\infty)\times Z,
+\mathcal B((0,\infty))\otimes\mathcal B(Z)\bigr)$. Una
+\emph{medida aleatoria de Poisson con medida de intensidad $\mu$} es una
+aplicación $N(\omega,C)\in\{0,1,2,\dots\}\cup\{\infty\}$ tal que:
+
+1. para $\mathbb P$-casi todo $\omega$, $N(\omega,\cdot)$ es una
+  medida;
+2. si $\mu(C)<\infty$, entonces $N(C)$ tiene distribución de
+  Poisson de parámetro $\mu(C)$; si $\mu(C)=\infty$, $N(C)=\infty$ c.s.;
+3. si $C_1,\dots,C_k$ son disjuntos, las variables
+  $N(C_1),\dots,N(C_k)$ son independientes.
+
+Respecto de $\mathbb F$ se exige además que $N((0,t]\times A)$ sea
+$\mathcal F_t$-medible y que $N((s,t]\times A)$ sea independiente de
+$\mathcal F_s$ para $0\le s<t$ y $A\in\mathcal B(Z)$. La medida compensada es $\tilde N(C)=N(C)-\mu(C)$ para los conjuntos $C$ con $\mu(C)<\infty$.
 :::
 
 ::: {#def-1}
@@ -491,18 +1039,57 @@ $N(dt,dz)$: medida aleatoria de Poisson en $\mathbb{R}_+ \times Z$, donde $Z$ es
 :::
 
 ::: {#thm-orto_mo_corre}
-Sean $A, B \in \mathcal{B}([0,T]) \otimes \mathcal{B}(Z)$ con $A \cap B = \emptyset$. Entonces $$\mathbb{E}\big[ \widetilde{N}(A) \, \widetilde{N}(B) \big] = 0.$$
+(Covarianza de la medida compensada). Sean $A,B\in\mathcal B((0,T])\otimes\mathcal B(Z)$ con $\mu(A)<\infty$ y $\mu(B)<\infty$. Entonces $\tilde N(A),\tilde N(B)\in L^2(\mathbb P)$, $\mathbb E[\tilde N(A)]=0$ y
+$$
+  \mathbb E\bigl[\tilde N(A)\,\tilde N(B)\bigr]=\mu(A\cap B).
+$$
+En particular, si $A\cap B=\emptyset$ la covarianza es nula (y las
+variables son independientes), y $\operatorname{Var}\tilde N(A)=\mu(A)$.
 :::
 
 :::: {.content-visible when-format="html"}
 ::: {.proof style="text-align:justify"}
-Por definición de la medida compensada, $$\widetilde{N}(A) = N(A) - \mu(A), \quad \widetilde{N}(B) = N(B) - \mu(B),$$ donde $\mu = ds \otimes \nu$. Como $A \cap B = \emptyset$, los incrementos $N(A)$ y $N(B)$ son independientes (propiedad de la medida de Poisson). Luego, $$\mathbb{E}[N(A) N(B)] = \mathbb{E}[N(A)] \, \mathbb{E}[N(B)] = \mu(A) \mu(B).$$ Por lo tanto, $$\mathbb{E}[\widetilde{N}(A) \widetilde{N}(B)] = \mathbb{E}[N(A)N(B)] - \mu(A)\mu(B) - \mu(B)\mathbb{E}[N(A)] + \mu(A)\mu(B) = 0. \quad \square$$
+Si $P\sim\mathrm{Poi}(m)$ entonces $\mathbb E[P]=m$ y $\operatorname{Var}P=m$. Por la propiedad (2) de la @-med_alea_poisson, $N(C)\sim\mathrm{Poi}(\mu(C))$ si $\mu(C)<\infty$; luego $\tilde N(C)=N(C)-\mu(C)$ está en $L^2$, tiene media $0$ y $\mathbb E[\tilde N(C)^2]=\operatorname{Var}N(C)=\mu(C)$.
+Sean $C_1=A\setminus B$, $C_2=A\cap B$,
+$C_3=B\setminus A$. Son disjuntos, están contenidos en $A$ o en $B$, así que
+tienen medida finita, y $A=C_1\sqcup C_2$, $B=C_2\sqcup C_3$.
+Como $N$ es una medida (propiedad (i)) y $\mu$ también,
+$\tilde N(A)=\tilde N(C_1)+\tilde N(C_2)$ y
+$\tilde N(B)=\tilde N(C_2)+\tilde N(C_3)$.
+Dado
+$$
+  \mathbb E[\tilde N(A)\tilde N(B)]=\mathbb E[\tilde N(C_1)\tilde N(C_2)]
+  +\mathbb E[\tilde N(C_1)\tilde N(C_3)]+\mathbb E[\tilde N(C_2)^2]
+  +\mathbb E[\tilde N(C_2)\tilde N(C_3)].
+$$
+Cada término está bien definido (producto de dos elementos de $L^2$).
+Por la propiedad (3) de la @-med_alea_poisson, $N(C_1),N(C_2),N(C_3)$
+son independientes, luego también lo son $\tilde N(C_1),\tilde N(C_2), \tilde N(C_3)$ (funciones medibles de variables independientes), y para $i\ne j$ la independencia da $\mathbb E[\tilde N(C_i)\tilde N(C_j)]=\mathbb E[\tilde N(C_i)]\, \mathbb E[\tilde N(C_j)]=0$. El término restante vale $\mathbb E[\tilde N(C_2)^2]=\mu(C_2)=\mu(A\cap B)$.
+Si $A\cap B=\emptyset$ entonces $C_2=\emptyset$ y la covarianza es $0$; como $N(A),N(B)$ son independientes, $\tilde N(A),\tilde N(B)$ también. Con $B=A$ se obtiene
+$\operatorname{Var}\tilde N(A)=\mu(A)$.
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
 ::: {.proof style="text-align:justify"}
-Por definición de la medida compensada, $$\widetilde{N}(A) = N(A) - \mu(A), \quad \widetilde{N}(B) = N(B) - \mu(B),$$ donde $\mu = ds \otimes \nu$. Como $A \cap B = \emptyset$, los incrementos $N(A)$ y $N(B)$ son independientes (propiedad de la medida de Poisson). Luego, $$\mathbb{E}[N(A) N(B)] = \mathbb{E}[N(A)] \, \mathbb{E}[N(B)] = \mu(A) \mu(B).$$ Por lo tanto, $$\mathbb{E}[\widetilde{N}(A) \widetilde{N}(B)] = \mathbb{E}[N(A)N(B)] - \mu(A)\mu(B) - \mu(B)\mathbb{E}[N(A)] + \mu(A)\mu(B) = 0.$$
+Si $P\sim\mathrm{Poi}(m)$ entonces $\mathbb E[P]=m$ y $\operatorname{Var}P=m$. Por la propiedad (2) de la @-med_alea_poisson, $N(C)\sim\mathrm{Poi}(\mu(C))$ si $\mu(C)<\infty$; luego $\tilde N(C)=N(C)-\mu(C)$ está en $L^2$, tiene media $0$ y $\mathbb E[\tilde N(C)^2]=\operatorname{Var}N(C)=\mu(C)$.
+Sean $C_1=A\setminus B$, $C_2=A\cap B$,
+$C_3=B\setminus A$. Son disjuntos, están contenidos en $A$ o en $B$, así que
+tienen medida finita, y $A=C_1\sqcup C_2$, $B=C_2\sqcup C_3$.
+Como $N$ es una medida (propiedad (i)) y $\mu$ también,
+$\tilde N(A)=\tilde N(C_1)+\tilde N(C_2)$ y
+$\tilde N(B)=\tilde N(C_2)+\tilde N(C_3)$.
+Dado
+$$
+  \mathbb E[\tilde N(A)\tilde N(B)]=\mathbb E[\tilde N(C_1)\tilde N(C_2)]
+  +\mathbb E[\tilde N(C_1)\tilde N(C_3)]+\mathbb E[\tilde N(C_2)^2]
+  +\mathbb E[\tilde N(C_2)\tilde N(C_3)].
+$$
+Cada término está bien definido (producto de dos elementos de $L^2$).
+Por la propiedad (3) de la @-med_alea_poisson, $N(C_1),N(C_2),N(C_3)$
+son independientes, luego también lo son $\tilde N(C_1),\tilde N(C_2), \tilde N(C_3)$ (funciones medibles de variables independientes), y para $i\ne j$ la independencia da $\mathbb E[\tilde N(C_i)\tilde N(C_j)]=\mathbb E[\tilde N(C_i)]\, \mathbb E[\tilde N(C_j)]=0$. El término restante vale $\mathbb E[\tilde N(C_2)^2]=\mu(C_2)=\mu(A\cap B)$.
+Si $A\cap B=\emptyset$ entonces $C_2=\emptyset$ y la covarianza es $0$; como $N(A),N(B)$ son independientes, $\tilde N(A),\tilde N(B)$ también. Con $B=A$ se obtiene
+$\operatorname{Var}\tilde N(A)=\mu(A)$.
 :::
 ::::
 
@@ -530,33 +1117,128 @@ En la Isometría de Itô, el @thm-Fubinni_esperanzas permite escribir $$\mathbb{
 
 ### Definición del espacio $L^2_{\text{pred}}(\widetilde{N})$ y su norma.
 
-::: {#thm-den_esp_pro_simp_prede_L2}
-El conjunto $\mathcal{E}$ de procesos elementales simples predecibles es denso en el espacio de Hilbert
+::: {style="text-align:justify"}
+Sea $(\Omega,\mathcal F,(\mathcal F_t)_{t\geq 0},\mathbb P)$
+un espacio de probabilidad filtrado que satisface las condiciones
+usuales. Denotemos por $\mathcal P$ la $\sigma$-álgebra
+predecible sobre $\Omega\times[0,T]$.
 
-$$L^2_{\text{pred}}(\widetilde{N}) := \left\{ R : \mathbb{E}\!\left[ \int_0^T \int_Z R(s,z)^2 \, \nu(dz) ds \right] < \infty \right\}$$ dotado de la norma $$\|R\| := \left( \mathbb{E}\!\left[ \int_0^T \int_Z R(s,z)^2 \, \nu(dz) ds \right] \right)^{1/2}.$$
+Sea $(Z,\mathcal B(Z),\nu)$ un espacio de medida
+$\sigma$-finito. Consideramos la medida producto
+$$
+m(d\omega,dt,dz) = \mathbb P(d\omega)\,dt\,\nu(dz).
+$$
+
+Definimos
+$$
+L_{\mathrm{pred}}^2 = L^2\left( \Omega\times[0,T]\times Z,\, \mathcal P\otimes\mathcal B(Z),\, m \right).
+$$
+Es decir,
+$$
+L_{\mathrm{pred}}^2 = \left\{ R:\ R \text{ es } \mathcal P\otimes\mathcal B(Z)\text{-medible}, \quad \mathbb E\left[ \int_0^T\int_Z |R(t,z)|^2\nu(dz)dt \right]<\infty \right\},
+$$
+donde las funciones que coinciden $m$-casi en todas partes
+se identifican.
+La norma y el producto interno son
+$$
+\|R\|_{L_{\mathrm{pred}}^2}^2 = \mathbb E\left[ \int_0^T\int_Z |R(t,z)|^2\nu(dz)dt \right],
+$$
+y
+$$ \langle R,S\rangle = \mathbb E\left[ \int_0^T\int_Z R(t,z)S(t,z)\nu(dz)dt \right].
+$$
+:::
+
+::: {#thm-den_esp_pro_simp_prede_L2}
+Supongamos que $\nu$ es $\sigma$-finita. Entonces el conjunto de procesos elementales predecibles con soporte de medida finita en la variable de marcas es denso en $L {\mathrm{pred}}^2$.
 :::
 
 :::: {.content-visible when-format="html"}
 ::: {.proof style="text-align:justify"}
-Sea $R \in L^2_{\text{pred}}(\widetilde{N})$. Por el resultado anterior, existe una sucesión de funciones simples $\phi_n$ (no necesariamente predecibles) tal que $\|\phi_n - R\| \to 0$. 
+La $\sigma$-álgebra predecible $\mathcal P$ está generada por los conjuntos de la forma
+$$
+A\times(s,t],
+\qquad A\in\mathcal F_s,
+$$
+junto con los conjuntos de tiempo inicial $A_0\times\{0\}$, donde $A_0\in\mathcal F_0$.
+Como $\nu$ es $\sigma$-finita, existe una sucesión $(Z_j)_{j\geq1}$ de conjuntos medibles tal que
+$$
+Z_j\uparrow Z,
+\qquad \nu(Z_j)<\infty.
+$$
 
-Cada $\phi_n$ es $\mathcal{F} \otimes \mathcal{B}([0,T]) \otimes \mathcal{B}(Z)$-medible. 
-Dado que la $\sigma$-álgebra predecible $\mathcal{P}$ es generada por procesos adaptados y càglàd, y la filtración satisface las condiciones usuales, el espacio $L^2(\mathcal{P} \otimes \mathcal{B}(Z))$ es un subespacio cerrado de $L^2(\mathcal{F} \otimes \mathcal{B}([0,T]) \otimes \mathcal{B}(Z))$. 
+Consideremos la familia de rectángulos medibles
+$$
+C=A\times(s,t]\times B,
+$$
+donde
+$$
+A\in\mathcal F_s,\qquad
+B\in\mathcal B(Z),\qquad
+\nu(B)<\infty.
+$$
 
-Existe, por tanto, una proyección ortogonal de $\phi_n$ sobre este subespacio, sin embargo, basta observar que cualquier función simple puede aproximarse por funciones simples $\mathcal{P} \otimes \mathcal{B}(Z)$-medibles [@applebaum2009levy] más explícitamente, uno puede refinar la partición de $[0,T]$ y usar funciones constantes en intervalos $(t_{i-1}, t_i]$ con coeficientes $\mathcal{F}_{t_{i-1}}$-medibles. 
-Esto define una sucesión $\{R_n\} \subset \mathcal{E}$ tal que $\|R_n - R\| \to 0. \quad \square$
+Los indicadores de estos conjuntos son procesos elementales predecibles y pertenecen a $L_{\mathrm{pred}}^2$ cuando
+$$
+\mathbb P(A)(t-s)\nu(B)<\infty.
+$$
+
+La familia de estos rectángulos genera $\mathcal P\otimes\mathcal B(Z)$, después de restringir a una sucesión creciente de conjuntos de medida finita.
+Por el teorema de aproximación de funciones medibles por funciones simples en espacios de medida $\sigma$-finitos, las combinaciones lineales finitas de dichos indicadores son densas en
+$$
+L^2(\mathcal P\otimes\mathcal B(Z),m).
+$$
+
+Por consiguiente, para cada $R\in L_{\mathrm{pred}}^2$ existe una sucesión $(R_n)$ de procesos elementales predecibles tal que
+$$
+\|R_n-R\|_{L_{\mathrm{pred}}^2}
+\longrightarrow 0.
+$$
+Esto demuestra la densidad. $\quad \square$
 :::
 ::::
 
 :::: {.content-visible when-format="pdf"}
 ::: {.proof style="text-align:justify"}
-Sea $R \in L^2_{\text{pred}}(\widetilde{N})$. Por el resultado anterior, existe una sucesión de funciones simples $\phi_n$ (no necesariamente predecibles) tal que $\|\phi_n - R\| \to 0$. 
+La $\sigma$-álgebra predecible $\mathcal P$ está generada por los conjuntos de la forma
+$$
+A\times(s,t],
+\qquad A\in\mathcal F_s,
+$$
+junto con los conjuntos de tiempo inicial $A_0\times\{0\}$, donde $A_0\in\mathcal F_0$.
+Como $\nu$ es $\sigma$-finita, existe una sucesión $(Z_j)_{j\geq1}$ de conjuntos medibles tal que
+$$
+Z_j\uparrow Z,
+\qquad \nu(Z_j)<\infty.
+$$
 
-Cada $\phi_n$ es $\mathcal{F} \otimes \mathcal{B}([0,T]) \otimes \mathcal{B}(Z)$-medible. 
-Dado que la $\sigma$-álgebra predecible $\mathcal{P}$ es generada por procesos adaptados y càglàd, y la filtración satisface las condiciones usuales, el espacio $L^2(\mathcal{P} \otimes \mathcal{B}(Z))$ es un subespacio cerrado de $L^2(\mathcal{F} \otimes \mathcal{B}([0,T]) \otimes \mathcal{B}(Z))$. 
+Consideremos la familia de rectángulos medibles
+$$
+C=A\times(s,t]\times B,
+$$
+donde
+$$
+A\in\mathcal F_s,\qquad
+B\in\mathcal B(Z),\qquad
+\nu(B)<\infty.
+$$
 
-Existe, por tanto, una proyección ortogonal de $\phi_n$ sobre este subespacio, sin embargo, basta observar que cualquier función simple puede aproximarse por funciones simples $\mathcal{P} \otimes \mathcal{B}(Z)$-medibles [@applebaum2009levy] Más explícitamente, uno puede refinar la partición de $[0,T]$ y usar funciones constantes en intervalos $(t_{i-1}, t_i]$ con coeficientes $\mathcal{F}_{t_{i-1}}$-medibles. 
-Esto define una sucesión $\{R_n\} \subset \mathcal{E}$ tal que $\|R_n - R\| \to 0.$
+Los indicadores de estos conjuntos son procesos elementales predecibles y pertenecen a $L_{\mathrm{pred}}^2$ cuando
+$$
+\mathbb P(A)(t-s)\nu(B)<\infty.
+$$
+
+La familia de estos rectángulos genera $\mathcal P\otimes\mathcal B(Z)$, después de restringir a una sucesión creciente de conjuntos de medida finita.
+Por el teorema de aproximación de funciones medibles por funciones simples en espacios de medida $\sigma$-finitos, las combinaciones lineales finitas de dichos indicadores son densas en
+$$
+L^2(\mathcal P\otimes\mathcal B(Z),m).
+$$
+
+Por consiguiente, para cada $R\in L_{\mathrm{pred}}^2$ existe una sucesión $(R_n)$ de procesos elementales predecibles tal que
+$$
+\|R_n-R\|_{L_{\mathrm{pred}}^2}
+\longrightarrow 0.
+$$
+Esto demuestra la densidad. 
 :::
 ::::
 

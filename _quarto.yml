@@ -12,7 +12,7 @@ website:
     hypothesis: true
 
 book:
-  title: "Aproximación numérica de la solución para ecuaciones diferenciales estocasticas con saltos"
+  title: "Esquemas numéricos compensados para ecuaciones diferenciales estocásticas con difusión y saltos: convergencia fuerte y aplicación a un modelo de Cramér–Lundberg extendido"
   language: es
   date: "04/24/2026"
   output-file: "Tesis_Maestria_MDL"
