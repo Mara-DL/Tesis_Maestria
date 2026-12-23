@@ -459,6 +459,7 @@ window.Quarto = {
   <li><a href="#sec-es_umbral" id="toc-sec-es_umbral" class="nav-link" data-scroll-target="#sec-es_umbral"><span class="header-section-number">4.4.1</span> Estimador <span class="math inline">\(\hat{\lambda}_n\)</span> y elección del umbral <span class="math inline">\(\tau_n = \alpha \Delta_n^{\varpi}\)</span>.</a></li>
   <li><a href="#sec-Es_N_Pa_D_S_S_html" id="toc-sec-Es_N_Pa_D_S_S_html" class="nav-link" data-scroll-target="#sec-Es_N_Pa_D_S_S_html"><span class="header-section-number">4.4.2</span> Estimación no paramétrica de la distribución de severidad de los saltos.</a></li>
   <li><a href="#sec-Dis_tiem_entre_saltos_html" id="toc-sec-Dis_tiem_entre_saltos_html" class="nav-link" data-scroll-target="#sec-Dis_tiem_entre_saltos_html"><span class="header-section-number">4.4.3</span> Distribución de los tiempos entre saltos detectados.</a></li>
+  <li><a href="#sec-mediana_saltos" id="toc-sec-mediana_saltos" class="nav-link" data-scroll-target="#sec-mediana_saltos"><span class="header-section-number">4.4.4</span> La trayectoria mediana y la detección de saltos</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Mara-DL/Tesis_Maestria/edit/main/edes_saltos.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/Mara-DL/Tesis_Maestria/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/Mara-DL/Tesis_Maestria/blob/main/edes_saltos.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></nav>
@@ -683,8 +684,8 @@ x_t = x_0 &amp;+ \int_0^t b_N(s,x^N_s,\omega)\,ds
 <ul>
 <li><p><span class="math inline">\(N_m(t)\)</span>: Proceso de Poisson no homogéneo para eventos meteorológicos con intensidad <span class="math inline">\(\lambda_m(t)\)</span>,</p></li>
 <li><p><span class="math inline">\(N_s(t)\)</span>: Proceso de Poisson para eventos sísmicos con intensidad constante <span class="math inline">\(\lambda_s\)</span>,</p></li>
-<li><p><span class="math inline">\(Y_k^{(m)} \sim \text{TruncNormal}(\mu_m, \sigma_m^2)\)</span>: Severidad de siniestros meteorológicos,</p></li>
-<li><p><span class="math inline">\(Y_\ell^{(s)} \sim \text{TruncNormal}(\mu_s, \sigma_s^2)\)</span>: Severidad de siniestros sísmicos.</p></li>
+<li><p><span class="math inline">\(Y_k^{(m)}\)</span>: severidad de los siniestros meteorológicos, lognormal con parámetros <span class="math inline">\((\mu_m,\sigma_m)=(12.5,\,1.0)\)</span> condicionada a <span class="math inline">\(Y&gt;100{,}000\)</span> USD (<a href="modelo-actuarial.html#sec-funcion_costos_met_sis" class="quarto-xref"><span>Sección 6.1.4</span></a>),</p></li>
+<li><p><span class="math inline">\(Y_\ell^{(s)}\)</span>: severidad de los siniestros sísmicos, lognormal con media <span class="math inline">\(1.75\)</span> millones de USD y coeficiente de variación <span class="math inline">\(0.50\)</span>.</p></li>
 </ul>
 </div>
 </section>
@@ -1449,6 +1450,60 @@ IC_{1-\gamma}
 <p>Esta comparación constituye una validación <em>oracle</em> y no participa en la estimación de <span class="math inline">\(\widehat\lambda_h\)</span>, en la construcción de la distribución de <span class="math inline">\(\Delta\tau\)</span>, en la estimación de los modelos paramétricos ni en el cálculo de los intervalos bootstrap.</p>
 <p>Por tanto, el procedimiento de inferencia permanece basado exclusivamente en las detecciones obtenidas a partir de las trayectorias simuladas, reproduciendo la situación de aplicación a datos reales en la cual únicamente se dispone de la trayectoria observada y no de la causa física ni del instante verdadero de cada salto no observado.</p>
 </div>
+</section>
+</section>
+<section id="sec-mediana_saltos" class="level3" data-number="4.4.4">
+<h3 data-number="4.4.4" class="anchored" data-anchor-id="sec-mediana_saltos"><span class="header-section-number">4.4.4</span> La trayectoria mediana y la detección de saltos</h3>
+<div style="text-align:justify">
+<p>Los procedimientos de las secciones anteriores se aplican a los incrementos de una trayectoria. En la implementación también se calcula la mediana puntual de las <span class="math inline">\(N_{\mathrm{sim}}\)</span> trayectorias simuladas, <span id="eq-mediana-puntual"><span class="math display">\[
+\tilde U(t_i):=\operatorname{med}_{j}\,U^{(j)}(t_i),\qquad i=0,\dots,n,
+\tag{4.72}\]</span></span> que es el pronóstico robusto de la reserva. Los resultados siguientes establecen cuándo esa mediana contiene saltos y cuándo no.</p>
+<p>En lo que sigue, <span class="math inline">\(\Phi_t=\exp\bigl(\int_0^t(r(s)-\tfrac12\sigma^2(s))\,ds+\int_0^t\sigma(s)\,dW_s\bigr)\)</span> denota el factor de capitalización estocástico de la <a href="#eq-modelo_extendido" class="quarto-xref">Ecuación&nbsp;<span>4.10</span></a>. Como <span class="math inline">\(J\)</span> es de variación finita y <span class="math inline">\(\Phi\)</span> es continuo, la fórmula de integración por partes de Itô muestra que la solución de la <a href="#eq-modelo_extendido" class="quarto-xref">Ecuación&nbsp;<span>4.10</span></a> es <span id="eq-variacion-constantes"><span class="math display">\[
+U_t=\Phi_t\Bigl(U_0+\int_0^t\Phi_s^{-1}c(s)\,ds-\int_0^t\Phi_{s}^{-1}\,dJ_s\Bigr),
+\tag{4.73}\]</span></span> de modo que las trayectorias de <span class="math inline">\(U\)</span> solo son discontinuas en los instantes de salto de <span class="math inline">\(J\)</span>, y en ellos <span class="math inline">\(U_t-U_{t-}=-\Delta J_t\)</span>.</p>
+<div id="prp-mediana-continua" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.2 (Continuidad de la mediana no condicional)</strong></span> Sea <span class="math inline">\(U\)</span> la solución de la <a href="#eq-modelo_extendido" class="quarto-xref">Ecuación&nbsp;<span>4.10</span></a>, con <span class="math inline">\(J\)</span> un proceso de Poisson compuesto de intensidad acotada e independiente de <span class="math inline">\(W\)</span>, y sea <span class="math inline">\(F_t\)</span> la función de distribución de <span class="math inline">\(U_t\)</span>. Si en una vecindad de su mediana <span class="math inline">\(m_t\)</span> la función <span class="math inline">\(F_t\)</span> es continua y estrictamente creciente, entonces <span class="math inline">\(s\mapsto m_s\)</span> es continua en <span class="math inline">\(t\)</span>.</p>
+</div>
+<div class="proof" style="text-align:justify">
+<p><span class="proof-title"><em>Demostración</em>. </span>Para cada <span class="math inline">\(t\)</span> fijo, el proceso de conteo es continuo en probabilidad, <span class="math inline">\(\mathbb P(N_{t-}=N_t)=1\)</span> <span class="citation" data-cites="cont2004">(<a href="references.html#ref-cont2004" role="doc-biblioref">Cont y Tankov 2004, sec. 2.5</a>)</span>, de modo que <span class="math inline">\(\mathbb P(\Delta J_t\neq0)=0\)</span>. Por la <a href="#eq-variacion-constantes" class="quarto-xref">Ecuación&nbsp;<span>4.73</span></a>, <span class="math inline">\(U\)</span> solo es discontinuo en los saltos de <span class="math inline">\(J\)</span>, así que <span class="math inline">\(U_s\to U_t\)</span> c.s. cuando <span class="math inline">\(s\to t\)</span>, lo que implica <span class="math inline">\(F_s(x)\to F_t(x)\)</span> en todo punto de continuidad de <span class="math inline">\(F_t\)</span>. Sea <span class="math inline">\(\varepsilon&gt;0\)</span>. Como <span class="math inline">\(F_t\)</span> es continua y estrictamente creciente cerca de <span class="math inline">\(m_t\)</span>, se tiene <span class="math inline">\(F_t(m_t-\varepsilon)&lt;\tfrac12&lt;F_t(m_t+\varepsilon)\)</span>, y para <span class="math inline">\(s\)</span> suficientemente cercano a <span class="math inline">\(t\)</span> también <span class="math inline">\(F_s(m_t-\varepsilon)&lt;\tfrac12&lt;F_s(m_t+\varepsilon)\)</span>. Luego <span class="math inline">\(m_s\in[m_t-\varepsilon,\,m_t+\varepsilon]\)</span>.</p>
+</div>
+<p>La <a href="#prp-mediana-continua" class="quarto-xref">Proposición&nbsp;<span>4.2</span></a> implica que la mediana poblacional de la reserva no tiene saltos: cada trayectoria salta en instantes distintos, y la mediana registra solo su efecto promedio, el compensador <span class="math inline">\(\Lambda(t)\,dt\)</span>, que es continuo. Los incrementos de la mediana empírica (<a href="#eq-mediana-puntual" class="quarto-xref">Ecuación&nbsp;<span>4.72</span></a>) se componen entonces de la deriva y de un ruido de Monte Carlo pequeño.</p>
+<p>Esto explica el comportamiento de un umbral fijo <span class="math inline">\(|\ell_i|&gt;3\,\mathrm{sd}(\ell)\)</span> sobre los log-rendimientos <span class="math inline">\(\ell_i=\ln\tilde U(t_i)-\ln\tilde U(t_{i-1})\)</span>. Si <span class="math inline">\(\ell_i\approx\mu+\varepsilon_i\)</span>, con <span class="math inline">\(\mu&gt;0\)</span> la deriva y <span class="math inline">\(\varepsilon_i\)</span> aproximadamente <span class="math inline">\(N(0,s^2)\)</span>, entonces <span id="eq-umbral-no-centrado"><span class="math display">\[
+\mathbb P(\ell_i&gt;3s)=1-\Phi\!\left(3-\tfrac{\mu}{s}\right),\qquad
+\mathbb P(\ell_i&lt;-3s)=1-\Phi\!\left(3+\tfrac{\mu}{s}\right),
+\tag{4.74}\]</span></span> donde aquí <span class="math inline">\(\Phi\)</span> denota la función de distribución normal estándar. Con <span class="math inline">\(\mu/s&gt;0\)</span> el umbral marca casi exclusivamente picos hacia arriba, que son fluctuaciones de la deriva y no siniestros, y con <span class="math inline">\(\mu/s&gt;3\)</span> marca casi todos los días. El supuesto de que la deriva es despreciable frente al ruido <span class="citation" data-cites="ait2009testing">(<a href="references.html#ref-ait2009testing" role="doc-biblioref">Aı̈t-Sahalia y Jacod 2009</a>)</span> vale para el incremento de una trayectoria, de orden <span class="math inline">\(\sqrt{\Delta_n}\)</span>; en la mediana, el ruido se reduce mientras que la deriva se mantiene.</p>
+<p>Para que la mediana contenga los saltos se condiciona a una historia común de siniestros. Sea <span class="math inline">\(J^*\)</span> una realización del proceso de saltos del modelo, con las intensidades y severidades de la <a href="modelo-actuarial.html#sec-funcion_costos_met_sis" class="quarto-xref"><span>Sección 6.1.4</span></a>. Condicionalmente a <span class="math inline">\(J^*\)</span>, la <a href="#eq-variacion-constantes" class="quarto-xref">Ecuación&nbsp;<span>4.73</span></a> da <span class="math inline">\(U_t-U_{t-}=-\Delta J^*_t\)</span> para <em>todas</em> las realizaciones de <span class="math inline">\(W\)</span>; como la mediana es equivariante por traslación <span class="citation" data-cites="huber2009robust">(<a href="references.html#ref-huber2009robust" role="doc-biblioref">Huber y Ronchetti 2009</a>)</span>, la mediana condicional poblacional <span class="math inline">\(m^*_t:=\operatorname{med}(U_t\mid J^*)\)</span> satisface, con <span class="math inline">\(m^*_{t-}:=\operatorname{med}(U_{t-}\mid J^*)\)</span>, <span id="eq-salto-mediana-condicional"><span class="math display">\[
+m^*_t-m^*_{t-}=-\Delta J^*_t .
+\tag{4.75}\]</span></span> Es decir, los saltos de la mediana condicional son los siniestros del modelo, no un efecto del Monte Carlo. Para estimar <span class="math inline">\(m^*\)</span>, sean <span class="math inline">\(X^{(1)},\dots,X^{(M)}\)</span> trayectorias del esquema numérico conducidas por movimientos brownianos independientes y por la misma <span class="math inline">\(J^*\)</span>; se define la mediana condicional empírica <span class="math inline">\(\tilde X_n:=\operatorname{med}_k X^{(k)}_n\)</span> y el residuo sin deriva <span id="eq-residuo-mediana"><span class="math display">\[
+\tilde R_n:=
+\begin{cases}
+\tilde X_{n+1}-\tilde X_n-(c_n+r_n\tilde X_n)\,h, &amp; \text{Milstein compensado},\\[2pt]
+(1-r_nh)\,\tilde X_{n+1}-\tilde X_n-c_nh, &amp; \text{semi-implícito compensado}.
+\end{cases}
+\tag{4.76}\]</span></span></p>
+<div id="prp-mediana-condicional" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.3 (Saltos de la mediana condicional empírica)</strong></span> Bajo las hipótesis de los teoremas de convergencia fuerte de ambos esquemas (en particular, la condición de paso <span class="math inline">\(\max_n r_nh\le 1/2\)</span> del semi-implícito), para todo <span class="math inline">\(n\)</span> y todo <span class="math inline">\(M\ge1\)</span> se cumple <span class="math display">\[
+\tilde R_n=-\Delta J^*_n+\eta_n,
+\]</span> donde <span class="math inline">\(\eta_n\)</span> no depende de <span class="math inline">\(J^*\)</span> en el paso <span class="math inline">\(n\)</span>: <span class="math display">\[
+\eta_n=
+\begin{cases}
+\operatorname{med}_k\bigl(A^{(k)}_nX^{(k)}_n\bigr)-(1+r_nh)\,\tilde X_n, &amp; \text{Milstein, } A_n^{(k)}=1+r_nh+\sigma_n\Delta W^{(k)}_n+\tfrac12\sigma_n^2\bigl((\Delta W^{(k)}_n)^2-h\bigr),\\[2pt]
+\operatorname{med}_k\bigl(X^{(k)}_n(1+\sigma_n\Delta W^{(k)}_n)\bigr)-\tilde X_n, &amp; \text{semi-implícito}.
+\end{cases}
+\]</span> En particular, la mediana condicional empírica salta en los instantes de <span class="math inline">\(J^*\)</span> con tamaño <span class="math inline">\(\Delta J^*_n\)</span>, salvo el término <span class="math inline">\(\eta_n\)</span>.</p>
+</div>
+<div class="proof" style="text-align:justify">
+<p><span class="proof-title"><em>Demostración</em>. </span>La mediana empírica es equivariante por traslación, <span class="math inline">\(\operatorname{med}_k(a_k+b)=\operatorname{med}_k(a_k)+b\)</span>, y positivamente homogénea, <span class="math inline">\(\operatorname{med}_k(q\,a_k)=q\operatorname{med}_k(a_k)\)</span> para <span class="math inline">\(q&gt;0\)</span> <span class="citation" data-cites="huber2009robust">(<a href="references.html#ref-huber2009robust" role="doc-biblioref">Huber y Ronchetti 2009</a>)</span>. En el esquema de Milstein compensado (<a href="metodos-numericos.html#eq-milstein-modelo" class="quarto-xref">Ecuación&nbsp;<span>5.5</span></a>), los términos <span class="math inline">\(\pm\Lambda_nh\)</span> se cancelan y <span class="math inline">\(X^{(k)}_{n+1}=A^{(k)}_nX^{(k)}_n+c_nh-\Delta J^*_n\)</span>. Como <span class="math inline">\(c_nh-\Delta J^*_n\)</span> es común a todas las trayectorias, <span class="math inline">\(\tilde X_{n+1}=\operatorname{med}_k(A^{(k)}_nX^{(k)}_n)+c_nh-\Delta J^*_n\)</span>, y al restar <span class="math inline">\(\tilde X_n+(c_n+r_n\tilde X_n)h\)</span> se obtiene la expresión indicada. En el semi-implícito compensado, <span class="math inline">\(X^{(k)}_{n+1}=q_n\bigl[X^{(k)}_n(1+\sigma_n\Delta W^{(k)}_n)+c_nh-\Delta J^*_n\bigr]\)</span> con <span class="math inline">\(q_n=(1-r_nh)^{-1}\in(0,2]\)</span> por la condición de paso. Por homogeneidad y equivarianza, <span class="math inline">\((1-r_nh)\tilde X_{n+1}=\operatorname{med}_k\bigl(X^{(k)}_n(1+\sigma_n\Delta W^{(k)}_n)\bigr)+c_nh-\Delta J^*_n\)</span>, y al restar <span class="math inline">\(\tilde X_n+c_nh\)</span> se concluye.</p>
+</div>
+<p>La <a href="#prp-mediana-condicional" class="quarto-xref">Proposición&nbsp;<span>4.3</span></a> es exacta para la mediana empírica con <span class="math inline">\(M\)</span> finito y es la versión discreta de la <a href="#eq-salto-mediana-condicional" class="quarto-xref">Ecuación&nbsp;<span>4.75</span></a>. El término <span class="math inline">\(\eta_n\)</span> tiene media cercana a cero y una dispersión mucho menor que la del incremento difusivo de una trayectoria, porque la mediana de <span class="math inline">\(M\)</span> trayectorias promedia el ruido browniano mientras que el salto común se conserva íntegro.</p>
+<p><strong>Detector aplicado a la mediana.</strong> Sobre <span class="math inline">\(\tilde R_n\)</span> se aplica el umbral de la <a href="#eq-umbral-ponderado" class="quarto-xref">Ecuación&nbsp;<span>4.20</span></a>, <span class="math inline">\(\tau_n=\alpha\,\hat s_n\,\Delta_n^{\varpi}\)</span>, con tres adaptaciones respecto del detector por trayectoria de la <a href="#sec-es_umbral" class="quarto-xref"><span>Sección 4.4.1</span></a>:</p>
+<ol type="1">
+<li>se usa el residuo exacto del esquema (<a href="#eq-residuo-mediana" class="quarto-xref">Ecuación&nbsp;<span>4.76</span></a>), en unidades monetarias, en lugar del incremento relativo; para Milstein ambos difieren solo en el factor <span class="math inline">\(\tilde X_n\)</span>;</li>
+<li>la escala <span class="math inline">\(\hat s_n\)</span> se estima por variación bipotencia <span class="citation" data-cites="barndorffnielsen2004">(<a href="references.html#ref-barndorffnielsen2004" role="doc-biblioref">Barndorff-Nielsen y Shephard 2004</a>)</span> sobre la propia serie, en una ventana de <span class="math inline">\(\pm K\)</span> pasos que excluye los pares que contienen al incremento <span class="math inline">\(n\)</span> y los ya marcados, con dos iteraciones de truncamiento, pues la mediana es una sola serie y no hay trayectorias que agregar;</li>
+<li>la prueba es de una cola, <span class="math inline">\(\tilde R_n&lt;-\tau_n\)</span>, porque los siniestros solo reducen la reserva.</li>
+</ol>
+<p>Con <span class="math inline">\(\alpha=3\)</span> y <span class="math inline">\(\varpi=0.45\)</span> (<a href="#sec-es_umbral" class="quarto-xref"><span>Sección 4.4.1</span></a>) y paso diario, el umbral equivale a <span class="math inline">\(\gamma=\alpha\Delta_n^{\varpi-1/2}=4.03\)</span> desviaciones estándar del ruido local.</p>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -1465,13 +1520,19 @@ Akaike, Hirotugu. 1974. <span>«A New Look at the Statistical Model Identificati
 Andersen, Per Kragh, Ørnulf Borgan, Richard D. Gill, y Niels Keiding. 1993. <em>Statistical Models Based on Counting Processes</em>. Springer-Verlag.
 </div>
 <div id="ref-barndorffnielsen2004" class="csl-entry" role="listitem">
-Barndorff-Nielsen, Ole E., y Neil Shephard. 2004. <span>«Power and Bipower Variation with Stochastic Volatility and Jumps»</span>. <em>Journal of Financial Econometrics</em> 2 (1): 1-48.
+Barndorff-Nielsen, Ole E., y Neil Shephard. 2004. <span>«Power and Bipower Variation with Stochastic Volatility and Jumps»</span>. <em>Journal of Financial Econometrics</em> 2 (1): 1-37.
 </div>
 <div id="ref-brown2002" class="csl-entry" role="listitem">
 Brown, Emery N., Riccardo Barbieri, Valérie Ventura, Robert E. Kass, y Loren M. Frank. 2002. <span>«The Time-Rescaling Theorem and Its Application to Neural Spike Train Data Analysis»</span>. <em>Neural Computation</em> 14 (2): 325-46. <a href="https://doi.org/10.1162/08997660252741149">https://doi.org/10.1162/08997660252741149</a>.
 </div>
+<div id="ref-cont2004" class="csl-entry" role="listitem">
+Cont, Rama, y Peter Tankov. 2004. <em>Financial Modelling with Jump Processes</em>. Chapman &amp; Hall/CRC.
+</div>
 <div id="ref-Efrontibshirani1993" class="csl-entry" role="listitem">
 Efron, Bradley, y Robert J. Tibshirani. 1993. <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall/CRC.
+</div>
+<div id="ref-huber2009robust" class="csl-entry" role="listitem">
+Huber, Peter J., y Elvezio M. Ronchetti. 2009. <em>Robust Statistics</em>. 2nd ed. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9780470434697">https://doi.org/10.1002/9780470434697</a>.
 </div>
 <div id="ref-kaplanmeier1958" class="csl-entry" role="listitem">
 Kaplan, E. L., y Paul Meier. 1958. <span>«Nonparametric Estimation from Incomplete Observations»</span>. <em>Journal of the American Statistical Association</em> 53 (282): 457-81. <a href="https://doi.org/10.1080/01621459.1958.10501452">https://doi.org/10.1080/01621459.1958.10501452</a>.
@@ -1495,7 +1556,6 @@ Ramlau-Hansen, Henrik. 1983. <span>«Smoothing Counting Process Intensities by M
 Silverman, B. W. 1986. <em>Density Estimation for Statistics and Data Analysis</em>. Chapman; Hall.
 </div>
 </div>
-</section>
 </section>
 </section>
 
