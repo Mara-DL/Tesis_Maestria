@@ -1591,13 +1591,13 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>verificar <span class="op">|</span>media(dJt)<span class="op">|</span> <span class="op">&lt;</span> <span class="dv">3</span> · EE(dJt)          </span>
 <span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="co"># E[ΔJ~] = 0 (histórico y pronóstico)</span></span>
 <span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- FASE 4: detección de saltos (@sec-mediana_saltos) ----</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>gamma ← alfa · Δt<span class="op">^</span>(varpi − <span class="dv">1</span><span class="op">/</span><span class="dv">2</span>)                 <span class="co"># alfa = 3, varpi = 0.45 → 4.03</span></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>función RESIDUO(x):                             <span class="co"># residuo exacto del esquema, sin deriva</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- FASE 4: detección de saltos ----</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>gamma ← alfa · Δt<span class="op">^</span>(varpi − <span class="dv">1</span><span class="op">/</span><span class="dv">2</span>) <span class="co"># alfa = 3, varpi = 0.45 → 4.03</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>función RESIDUO(x): <span class="co"># residuo exacto del esquema, sin deriva</span></span>
 <span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    R[i] ← x[i<span class="op">+</span><span class="dv">1</span>] − x[i] − (c[i] <span class="op">+</span> r[i]·x[i])·Δt</span>
 <span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>función DETECTAR(x):</span>
 <span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    R ← RESIDUO(x)<span class="op">;</span>  marca ← falso</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    repetir <span class="dv">2</span> veces:                            <span class="co"># truncamiento iterado</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    repetir <span class="dv">2</span> veces:      <span class="co"># truncamiento iterado</span></span>
 <span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>        s[i] ← sqrt((π<span class="op">/</span><span class="dv">2</span>)·promedio{<span class="op">|</span>R[j]<span class="op">|</span>·<span class="op">|</span>R[j−<span class="dv">1</span>]<span class="op">|</span> : <span class="op">|</span>j − i<span class="op">|</span> ≤ <span class="dv">30</span>,</span>
 <span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>                    pares sin i ni marcas})     <span class="co"># bipotencia local</span></span>
 <span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>        marca[i] ← R[i]<span class="op">/</span>s[i] <span class="op">&lt;</span> −gamma           <span class="co"># una cola: pérdidas</span></span>
