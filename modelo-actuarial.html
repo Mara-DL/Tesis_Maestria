@@ -524,7 +524,7 @@ c_k=\frac{N_{\text{pólizas}}\;p_k}{e_{\text{MXN/USD}}},\qquad N_{\text{pólizas
 <section id="datos-de-inflación-mensual" class="level4" data-number="6.1.1.1">
 <h4 data-number="6.1.1.1" class="anchored" data-anchor-id="datos-de-inflación-mensual"><span class="header-section-number">6.1.1.1</span> Datos de Inflación Mensual</h4>
 <div style="text-align:justify">
-<p>La <a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a> presenta las tasas de inflación utilizadas para el periodo enero 2024 – diciembre 2025. Los datos de 2024 son observados, mientras que las proyecciones de 2025 se basan en el consenso de analistas del Banco de México <span class="citation" data-cites="banxico2024expectativas">Banco de México (<a href="references.html#ref-banxico2024expectativas" role="doc-biblioref">2024</a>)</span>.</p>
+<p>La <a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a> presenta las variaciones mensuales observadas del INPC, publicadas por el INEGI <span class="citation" data-cites="inegi2024inpc">(<a href="references.html#ref-inegi2024inpc" role="doc-biblioref">INEGI 2024</a>)</span>, para el periodo enero 2024 – diciembre 2025.</p>
 </div>
 <div id="tbl-inflacion" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -879,7 +879,7 @@ Tabla&nbsp;6.2: Tasa de CETES a 28 días, rendimiento del bono del Tesoro a 10 a
 </div>
 </figure>
 </div>
-<p>La tasa neta desciende de <span class="math inline">\(7.62\%\)</span> anual (<span class="math inline">\(0.635\%\)</span> mensual) en enero de 2024 a <span class="math inline">\(4.75\%\)</span> anual (<span class="math inline">\(0.396\%\)</span> mensual) en diciembre de 2025, reflejando el ciclo de recortes de Banxico.</p>
+<p>La tasa neta desciende de <span class="math inline">\(7.62\%\)</span> anual (<span class="math inline">\(0.635\%\)</span> mensual) en enero de 2024 a <span class="math inline">\(4.75\%\)</span> anual (<span class="math inline">\(0.396\%\)</span> mensual) en diciembre de 2025, reflejando el ciclo de recortes de Banxico; el promedio del periodo es de <span class="math inline">\(6.37\%\)</span> anual.</p>
 </div>
 </section>
 <section id="sec-volatilidad_inversiones" class="level3" data-number="6.1.3">
@@ -1276,8 +1276,8 @@ Dic: $0.12M
 \]</span></p>
 <p>(USD <span class="math inline">\(3.093\)</span> millones meteorológicos y <span class="math inline">\(0.263\)</span> millones sísmicos), frente a primas medias de USD <span class="math inline">\(3.98\)</span> millones/año (<a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a>): una razón siniestros/prima esperada de <span class="math inline">\(84.2\%\)</span>, de modo que se cumple la condición de ganancia neta <span class="math inline">\(\bar c&gt;\bar\Lambda\)</span>. La desviación estándar anual del proceso compensado <span class="math inline">\(\tilde J\)</span> es de <span class="math inline">\(\approx\)</span> USD <span class="math inline">\(2.09\)</span> millones.</p>
 <section id="sec-severidad" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="sec-severidad"><span class="header-section-number">6.2</span> .</h2>
-<p>Puesto que los saltos que salen de la reserva son exactamente los siniestros agrgados como se presenta en <a href="#sec-funcion_costos_met_sis" class="quarto-xref"><span>Sección 6.1.4</span></a> se tiene <span class="math inline">\(J_T\)</span> de la siguiente manera: <span id="eq-J_t"><span class="math display">\[
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-severidad"><span class="header-section-number">6.2</span> Proceso de siniestros agregado y su compensación</h2>
+<p>Puesto que los saltos que salen de la reserva son exactamente los siniestros agregados como se presenta en <a href="#sec-funcion_costos_met_sis" class="quarto-xref"><span>Sección 6.1.4</span></a> se tiene <span class="math inline">\(J_T\)</span> de la siguiente manera: <span id="eq-J_t"><span class="math display">\[
 J_t =  S(t) = S_{\text{meteo}}(t) + S_{\text{sismo}}(t) = \sum_{i=1}^{N_{\text{meteo}}(t)} Y_i^{\text{meteo}} + \sum_{j=1}^{N_{\text{sismo}}(t)} Y_j^{\text{sismo}}, \quad J_0 = 0.
 \tag{6.7}\]</span></span></p>
 <p>donde <span class="math inline">\(N_{\text{meteo}}(t)\)</span> y <span class="math inline">\(N_{\text{sismo}}(t)\)</span> son procesos de conteo de Poisson independientes, con intensidades <span class="math inline">\(\lambda_{\text{meteo}}(t)\)</span> (no homogénea) y <span class="math inline">\(\lambda_{\text{sismo}}\)</span> y <span class="math inline">\({Y_i^{\text{meteo}}}\)</span>, <span class="math inline">\({Y_j^{\text{sismo}}}\)</span> son sucesiones i.i.d. de severidades, independientes entre sí y de los procesos de conteo, con distribuciones <span class="math inline">\(F_{\text{meteo}}\)</span> y <span class="math inline">\(F_{\text{sismo}}\)</span> respectivamente.</p>
@@ -1453,48 +1453,68 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\alpha,\ \varpi,\ K\)</span></td>
+<td style="text-align: left;">Detector de la Fase 4: <span class="math inline">\(3.0\)</span>, <span class="math inline">\(0.45\)</span> y ventana de bipotencia de <span class="math inline">\(\pm30\)</span> días</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(N_{\text{esc}},\ M_{\text{cond}}\)</span></td>
+<td style="text-align: left;">Historias de siniestros <span class="math inline">\(J^*\)</span> (<span class="math inline">\(100\)</span>) y trayectorias por historia (<span class="math inline">\(1000\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Semillas Fase 4</td>
+<td style="text-align: left;"><span class="math inline">\(s_J=2028\)</span>, <span class="math inline">\(s_{\text{cond}}=2029\)</span>; sismo de estrés el día <span class="math inline">\(15\)</span> de enero de 2026</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(c_{\text{mens}}[k], r_{\text{mens}}[k], \sigma_{\text{mens}}[k]\)</span></td>
 <td style="text-align: left;">Parámetros mensuales, <span class="math inline">\(k=0,\dots,23\)</span> (<a href="#sec-Primas_ajustadas" class="quarto-xref"><span>Sección 6.1.1</span></a>, <a href="#sec-inversion_mensual" class="quarto-xref"><span>Sección 6.1.2</span></a> y <a href="#sec-volatilidad_inversiones" class="quarto-xref"><span>Sección 6.1.3</span></a>; <a href="#tbl-inflacion" class="quarto-xref">Tabla&nbsp;<span>6.1</span></a>, <a href="#tbl-tasa_inversion" class="quarto-xref">Tabla&nbsp;<span>6.2</span></a> y <a href="#tbl-volatilidad_total" class="quarto-xref">Tabla&nbsp;<span>6.3</span></a>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(\lambda_{\text{meteo}},\ \phi[\cdot]\)</span></td>
 <td style="text-align: left;">Intensidad anual meteorológica (<span class="math inline">\(6.0\)</span>) y factor estacional normalizado</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(\lambda_{\text{sismo}}\)</span></td>
 <td style="text-align: left;">Intensidad anual sísmica (<span class="math inline">\(0.15\)</span>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(F_{\text{meteo}}\)</span></td>
 <td style="text-align: left;">Lognormal<span class="math inline">\((\mu=12.5,\sigma=1.0)\)</span> condicionada a <span class="math inline">\(Y&gt;100{,}000\)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(F_{\text{sismo}}\)</span></td>
 <td style="text-align: left;">Lognormal<span class="math inline">\((\mu_s=14.2636,\sigma_s=0.4724)\)</span> (media <span class="math inline">\(1.75\)</span> M, CV <span class="math inline">\(0.50\)</span>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Derivados</td>
 <td style="text-align: left;"><span class="math inline">\(E_{\text{meteo}},E_{\text{sismo}}\)</span></td>
 <td style="text-align: left;">Medias exactas de <span class="math inline">\(F\)</span> (fórmula cerrada, verificadas por Monte Carlo)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Salida</td>
 <td style="text-align: left;"><span class="math inline">\(\text{mediana}_{\text{hist}},\ IC^{\text{hist}}_{5,95}\)</span></td>
 <td style="text-align: left;">Estadísticas del periodo histórico</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(\text{mediana}_{\text{fc}},\ IC^{\text{fc}}_{5,95}\)</span></td>
 <td style="text-align: left;">Estadísticas del pronóstico</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(\text{saltos}_{\text{hist}},\ \text{saltos}_{\text{fc}}\)</span></td>
-<td style="text-align: left;">Días marcados en la mediana</td>
+<td style="text-align: left;">Días de salto detectados en la mediana condicional a <span class="math inline">\(J^*\)</span> (histórico) y en el escenario de estrés (pronóstico)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(J^*,\ \text{med\_cond}\)</span></td>
+<td style="text-align: left;">Historias de siniestros y medianas condicionales (Fase 4)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -1571,14 +1591,36 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>verificar <span class="op">|</span>media(dJt)<span class="op">|</span> <span class="op">&lt;</span> <span class="dv">3</span> · EE(dJt)          </span>
 <span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="co"># E[ΔJ~] = 0 (histórico y pronóstico)</span></span>
 <span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Detección de saltos en la mediana ----</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>log_ret_hist ← ln(median_hist[<span class="dv">1</span>:] <span class="op">/</span> median_hist[:<span class="op">-</span><span class="dv">1</span>])</span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>tau_hist ← <span class="dv">3</span> · DesvEst(log_ret_hist)</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>saltos_hist ← {(t_i, median_hist[i]) <span class="op">|</span> <span class="op">|</span>log_ret_hist[i<span class="op">-</span><span class="dv">1</span>]<span class="op">|</span> <span class="op">&gt;</span> tau_hist}</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="co"># (mismo procedimiento para median_fc)</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>guardar X, U_forecast, c_hist, r_hist, sigma_hist, Jm, Js en archivo .npz</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>retornar median_hist, IC_hist, median_fc, IC_fc, saltos_hist, saltos_fc</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- FASE 4: detección de saltos (@sec-mediana_saltos) ----</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>gamma ← alfa · Δt<span class="op">^</span>(varpi − <span class="dv">1</span><span class="op">/</span><span class="dv">2</span>)                 <span class="co"># alfa = 3, varpi = 0.45 → 4.03</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>función RESIDUO(x):                             <span class="co"># residuo exacto del esquema, sin deriva</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    R[i] ← x[i<span class="op">+</span><span class="dv">1</span>] − x[i] − (c[i] <span class="op">+</span> r[i]·x[i])·Δt</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>función DETECTAR(x):</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    R ← RESIDUO(x)<span class="op">;</span>  marca ← falso</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    repetir <span class="dv">2</span> veces:                            <span class="co"># truncamiento iterado</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>        s[i] ← sqrt((π<span class="op">/</span><span class="dv">2</span>)·promedio{<span class="op">|</span>R[j]<span class="op">|</span>·<span class="op">|</span>R[j−<span class="dv">1</span>]<span class="op">|</span> : <span class="op">|</span>j − i<span class="op">|</span> ≤ <span class="dv">30</span>,</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>                    pares sin i ni marcas})     <span class="co"># bipotencia local</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>        marca[i] ← R[i]<span class="op">/</span>s[i] <span class="op">&lt;</span> −gamma           <span class="co"># una cola: pérdidas</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>    retornar {i <span class="op">+</span> <span class="dv">1</span> : marca[i]},  tamaño −R[i]</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) Diagnóstico: mediana NO condicional (continua; no tiene saltos)</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>reportar media<span class="op">/</span>desv.(ln<span class="op">-</span>rend. de median_hist) y DETECTAR(median_hist)</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) Por trayectoria: DETECTAR(X[m]), m = 1..M_hist; comparar con Jm + Js</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) Mediana condicional a una historia común de siniestros</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>para e ← <span class="dv">1</span> hasta N_esc:                         <span class="co"># N_esc = 100</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    J<span class="op">*</span>[e] ← Poisson(lam_m[i]·Δt), Poisson(lambda_sismo·Δt) y severidades</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    Xc ← U0_hist (M_cond <span class="op">=</span> <span class="dv">1000</span> copias)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    para i ← <span class="dv">0</span> hasta N_hist − <span class="dv">1</span>:</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>        ΔW ← √Δt · Normal(<span class="dv">0</span>,<span class="dv">1</span>)  (M_cond valores)</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>        dJ_tilde ← J<span class="op">*</span>[e][i] − Lambda[i]·Δt      <span class="co"># común a las M_cond copias</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>        Xc ← paso de Milstein compensado (Fase <span class="dv">1</span>) con ΔW y dJ_tilde</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>        med_cond[e][i<span class="op">+</span><span class="dv">1</span>] ← Mediana(Xc)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    saltos_hist[e] ← DETECTAR(med_cond[e])</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="co"># (d) Pronóstico: J*_fc ← sismo de tamaño E_sismo el día 15</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>saltos_fc ← DETECTAR(mediana condicional <span class="kw">del</span> pronóstico a J<span class="op">*</span>_fc)</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>guardar X, U_forecast, c_hist, r_hist, sigma_hist, Jm, Js, J<span class="op">*</span>, med_cond en archivo .npz</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>retornar median_hist, IC_hist, median_fc, IC_fc, saltos_hist, saltos_fc</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="pseudocódigo-esquema-semi-implícito-compensado-para-ede-con-difusión-y-salto" class="level3" data-number="6.4.2">
 <h3 data-number="6.4.2" class="anchored" data-anchor-id="pseudocódigo-esquema-semi-implícito-compensado-para-ede-con-difusión-y-salto"><span class="header-section-number">6.4.2</span> Pseudocódigo: Esquema Semi-Implícito Compensado para EDE con Difusión y Salto</h3>
@@ -1636,7 +1678,7 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 </tr>
 <tr class="even">
 <td style="text-align: left;">Verificación</td>
-<td style="text-align: left;">(H3)</td>
+<td style="text-align: left;">(H4)</td>
 <td style="text-align: left;"><span class="math inline">\(\max_i r(t_i) \Delta t&lt;1/2\)</span> (el programa se detiene si no se cumple)</td>
 </tr>
 <tr class="odd">
@@ -1654,6 +1696,11 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <td style="text-align: left;"><span class="math inline">\(IC_{5,95}[N+1]\)</span></td>
 <td style="text-align: left;">Intervalo de confianza al 90 %</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\text{saltos}\)</span></td>
+<td style="text-align: left;">Días de salto detectados en la mediana condicional a <span class="math inline">\(J^*\)</span> (Fase 4)</td>
+</tr>
 </tbody>
 </table>
 <div id="alg-semi-fase1" class="theorem algorithm">
@@ -1670,7 +1717,7 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    lam_m[i] ← lambda_meteo · phi[mes[i]]            <span class="co"># eventos/año</span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    Lambda[i] ← lam_m[i] · E_meteo <span class="op">+</span> lambda_sismo · E_sismo  <span class="co"># USD/año</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Verificación de la hipótesis (H3) ----</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Verificación de la hipótesis (H4) ----</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>si máx(r_i) · Δt ≥ <span class="dv">1</span><span class="op">/</span><span class="dv">2</span> entonces: DETENER con error  </span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>Inicializar U[M][N <span class="op">+</span> <span class="dv">1</span>] ← <span class="dv">0</span><span class="op">;</span>   U[·][<span class="dv">0</span>] ← U_0</span>
@@ -1698,19 +1745,20 @@ dX_t=\Big[\underbrace{c(t)+r(t)X_{t^-}-\lambda_{\text{meteo}}(t) \ \mathbb E[Y_{
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Diagnóstico de la compensación ----</span></span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>verificar <span class="op">|</span>media(Jm <span class="op">+</span> Js <span class="op">-</span> Lambda · Δt)<span class="op">|</span> <span class="op">&lt;</span> <span class="dv">3</span> · EE         <span class="co"># E[ΔJ~] = 0</span></span>
 <span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- FASE 4: detección de saltos en la trayectoria mediana ----</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>log_ret[i] ← ln(U_med[i] <span class="op">/</span> U_med[i <span class="op">-</span> <span class="dv">1</span>])    para i ← <span class="dv">1</span> hasta N</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>tau ← <span class="dv">3</span> · DesvEst(log_ret)</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>saltos ← {(t_i, U_med[i]) <span class="op">|</span> <span class="op">|</span>log_ret[i]<span class="op">|</span> <span class="op">&gt;</span> tau}</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>guardar U, U_forecast, c_i, r_i, sigma_i, Jm, Js en archivo .npz</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>retornar U_med, IC, saltos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- FASE 4: detección de saltos (igual que en el Algoritmo 2) ----</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Solo cambian el residuo y el paso usado en la mediana condicional:</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>función RESIDUO(x):</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    R[i] ← (<span class="dv">1</span> − r_i[i]·Δt)·x[i<span class="op">+</span><span class="dv">1</span>] − x[i] − c_i[i]·Δt</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) diagnóstico de U_med; (b) DETECTAR(U[m]); (c) mediana condicional</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co">#     a N_esc = 100 historias J* con M_cond = 1000 copias y el paso</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="co">#     semi-implícito de 2.3; (d) escenario de estrés del pronóstico</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>saltos ← DETECTAR(med_cond[e]),  e <span class="op">=</span> <span class="fl">1.</span>.N_esc</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>guardar U, U_forecast, c_i, r_i, sigma_i, Jm, Js, J<span class="op">*</span>, med_cond en archivo .npz</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>retornar U_med, IC, saltos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
-<div id="ref-banxico2024expectativas" class="csl-entry" role="listitem">
-Banco de México. 2024. <em>Encuesta sobre las Expectativas de los Especialistas en Economía del Sector Privado</em>. Banco de México. <a href="https://www.banxico.org.mx">https://www.banxico.org.mx</a>.
-</div>
 <div id="ref-banxico_cetes28" class="csl-entry" role="listitem">
 Banco de México. 2025. <em><span>CETES</span> a 28 días: tasa de rendimiento en colocación primaria, subasta semanal, en por ciento anual (serie <span>SF43936</span>)</em>. Banco de México. <a href="https://www.banxico.org.mx/SieInternet/">https://www.banxico.org.mx/SieInternet/</a>.
 </div>
